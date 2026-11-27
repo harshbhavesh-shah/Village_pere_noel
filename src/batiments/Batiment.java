@@ -4,13 +4,14 @@ import personnages.CategoriePersonnage;
 import personnages.Personnage;
 import personnages.TypePersonnage;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Batiment {
     private int superficie, capacite;
     private Proprete degreProprete;
-    private List<Personnage> personnages;
+    private List<Personnage> personnages = new ArrayList<>();
     private CategoriePersonnage categorieAutorise = null;
     private TypePersonnage[] typesAutorise;
 
