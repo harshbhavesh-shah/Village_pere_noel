@@ -1,19 +1,19 @@
 package nourritures;
 
-public enum Nourritures{
+public enum Nourritures {
     BISCUITS(3),
     CHOCOLATSCHAUD(5),
     GUIMAUVES(2),
     GRUAU(2),
     FRIANDISE(2);
 
-    private Integer nutrition;
+    private final int nutrition;
 
-    Nourritures(Integer nutrition){
+    Nourritures(int nutrition) {
         this.nutrition = nutrition;
     }
 
-    public Integer getNutrition(){
+    public int getNutrition() {
         return this.nutrition;
     }
 }
