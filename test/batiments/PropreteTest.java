@@ -11,7 +11,7 @@ class PropreteTest {
     @Test
     @DisplayName("Les niveaux de propreté sont dans l'ordre mauvais, correct, bon")
     void testValeurs() {
-        assertArrayEquals(new Proprete[]{Proprete.mauvais, Proprete.correct, Proprete.bon}, Proprete.values());
+        assertArrayEquals(new Proprete[]{Proprete.terrible, Proprete.mauvais, Proprete.correct, Proprete.bon, Proprete.excellent}, Proprete.values());
     }
 
     @Test
