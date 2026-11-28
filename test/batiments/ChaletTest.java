@@ -32,8 +32,8 @@ class ChaletTest {
     @Test
     @DisplayName("Le constructeur enregistre le sexe des occupants du chalet")
     void testConstructeur() {
-        assertEquals("M", chaletMasculin.sexe);
-        assertEquals("F", new Chalet(120, 6, "F").sexe);
+        assertEquals("M", chaletMasculin.getSexe());
+        assertEquals("F", new Chalet(120, 6, "F").getSexe());
         assertEquals(120, chaletMasculin.getSuperficie());
         assertEquals(6, chaletMasculin.getCapacite());
     }

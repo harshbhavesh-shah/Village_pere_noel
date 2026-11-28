@@ -6,23 +6,22 @@ import personnages.Personnage;
 import java.util.Arrays;
 
 public class Chalet extends Batiment{
-    String sexe;
+    private final String sexe;
 
     public Chalet(int superficie, int capacite, String sexe) {
         super(superficie, capacite, Proprete.bon);
         this.sexe = sexe;
     }
 
-    @Override
-    public void rejoindre(Personnage p){
-        if (categorieAutorise != null && categorieAutorise.isInstance(p)){
-            if (typesAutorise.length != 0 && Arrays.asList(typesAutorise).contains(p.getClass())){
-                if (this.sexe.equals(p.getSexe())) {
-                    personnages.add(p);
-                }
-            }
-        }
+    public String getSexe(){
+        return this.sexe;
     }
+
+    @Override
+    public boolean peutAccueillir(Personnage p) {
+        if (!super.peutAccueillir(p)) return false;
+        return sexe.equals(p.getSexe());     // on ajoute la condition de dortoir non mixte
+    } //rejoindre() défini dans la classe mere, appel peutAccueillir() directement
 
     @Override
     public void executerActivites() {
