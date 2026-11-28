@@ -9,4 +9,8 @@ public class Lycanthrope extends Creature implements EtreFantastique{
     public void etreFantastique(){
         augmenterMagie(2);
     }
+
+    @Override
+    public double getDangerosite() { return 1.5; }
 }
+
