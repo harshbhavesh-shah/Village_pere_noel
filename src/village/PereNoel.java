@@ -3,7 +3,7 @@ package village;
 import batiments.Batiment;
 import personnages.Personnage;
 
-public class PereNoel {
+public final class PereNoel {
 
     private static final PereNoel SINGLE_INSTANCE_PERE_NOEL= new PereNoel();
 

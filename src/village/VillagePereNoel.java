@@ -11,22 +11,31 @@ import java.util.Scanner;
 
 public class VillagePereNoel {
 
-    private final PereNoel pereNoel; // pereNoel = village.PereNoel.getInstance();
-    private final double superficieMax; //    Option: private static final int SUPERFICIE_MAX = 1000;
-    private final int capaciteAccueilMax ; //   Option: private static final int CAPACITE_ACCUEIL_MAX = 50;
+    private final PereNoel pereNoel;
+    private final double superficieMax;
+    private final int capaciteAccueilMax ;
     private final List<Batiment> batimentsActuels;
+
+    // Probabilités des événements aléatoires (par tour)
     private static final double PROBABILITE_CHANGE_ETAT_PERSONNAGE = 0.2;
     private static final double PROBABILITE_SALIR_BATIMENT = 0.1;
     private static final double PROBABILITE_AUGMENTER_RESERVE = 0.3;
     private static final double PROBABILITE_EMMETRE_SON = 0.3;
+
+    // Rencontres funèbres
     private static final double PROBABILITE_RENCONTRE_FUNEBRE = 0.1;
     private static final double CHANCE_DEVORER_EN_REPOS = 0.7;
     private static final double CHANCE_DEVORER_BRUYANT = 0.2;
 
+    // Variations d'état
     private static final int VARIATION_DE_FAIM = 2;
     private static final int VARIATION_DE_FATIGUE = 3;
 
-    private static final Random randomNG = new Random();
+    // Simulation de tour
+    private static final int NB_TOURS = 20;
+    private static final int ACTIONS_PAR_TOUR = 3;
+
+    private static final Random random = new Random();
 
     public VillagePereNoel(double superficieMax, int capaciteMax) {
         this.pereNoel = PereNoel.getInstance();
@@ -75,7 +84,7 @@ public class VillagePereNoel {
     private void modifierEtatPersonnages() {
         for (Batiment b : batimentsActuels) {
             for (Personnage p : b.getPersonnages()) {
-                if (randomNG.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) {
+                if (random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) {
                     p.augmenterFaim(VARIATION_DE_FAIM);
                     p.augmenterFatigue(VARIATION_DE_FATIGUE);
                 }
@@ -88,7 +97,7 @@ public class VillagePereNoel {
      */
     private void modifierProprete() {
         for (Batiment b : batimentsActuels) {
-            if (randomNG.nextDouble() < PROBABILITE_SALIR_BATIMENT) {
+            if (random.nextDouble() < PROBABILITE_SALIR_BATIMENT) {
                 b.augmenterSalete();
             }
         }
@@ -101,8 +110,8 @@ public class VillagePereNoel {
         for (Batiment b : batimentsActuels) {
             if (b instanceof Reserve reserve) {
                 for (Nourritures nourriture : Nourritures.values()) {
-                    if (randomNG.nextDouble() < PROBABILITE_AUGMENTER_RESERVE) {
-                        reserve.augmenterReserve(nourriture, 1 + randomNG.nextInt(3));
+                    if (random.nextDouble() < PROBABILITE_AUGMENTER_RESERVE) {
+                        reserve.augmenterReserve(nourriture, 1 + random.nextInt(3));
                     }
                 }
             }
@@ -115,7 +124,7 @@ public class VillagePereNoel {
     private void emettreSonsPersonnages() {
         for (Batiment b : batimentsActuels) {
             for (Personnage p : b.getPersonnages()) {
-                if (randomNG.nextDouble() < PROBABILITE_EMMETRE_SON) {
+                if (random.nextDouble() < PROBABILITE_EMMETRE_SON) {
                     p.emettreSon();
                 }
             }
@@ -140,17 +149,17 @@ public class VillagePereNoel {
                 else if (p instanceof Humanoide humanoide) listHumanoides.add(humanoide);
             }
             if (listCreatures.isEmpty() || listHumanoides.isEmpty()) continue;
-            if (randomNG.nextDouble() >= PROBABILITE_RENCONTRE_FUNEBRE) continue;
+            if (random.nextDouble() >= PROBABILITE_RENCONTRE_FUNEBRE) continue;
 
-            Creature predateur = listCreatures.get(randomNG.nextInt(listCreatures.size()));
-            Humanoide victime = listHumanoides.get(randomNG.nextInt(listHumanoides.size()));
+            Creature predateur = listCreatures.get(random.nextInt(listCreatures.size()));
+            Humanoide victime = listHumanoides.get(random.nextInt(listHumanoides.size()));
 
             double chance = 0;
             if (victime.estEnRepos()) chance = CHANCE_DEVORER_EN_REPOS;      // plus frequent : "surtout quand ils se reposent".
             else if (victime.estBruyant()) chance = CHANCE_DEVORER_BRUYANT;  // "dans une moindre mesure, quand ils sont bruyants"
             chance = Math.min(1.0, chance * predateur.getDangerosite());
 
-            if (randomNG.nextDouble() < chance) {
+            if (random.nextDouble() < chance) {
                 System.out.println(predateur + " dévore " + victime + " dans " + batiment + " !");
                 predateur.devorer(victime, batiment);
             }
@@ -297,8 +306,8 @@ public class VillagePereNoel {
 //        aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2, 0, 0, 7));
 //        ecole.rejoindre(new Esprit("Boreas", "M", 500, 0, 0, 20));
 
-        final int NB_TOURS = 20;
-        final int ACTIONS_PAR_TOUR = 3;
+//        final int NB_TOURS = 20;
+//        final int ACTIONS_PAR_TOUR = 3;
 
         for (int tour = 1; tour <= NB_TOURS; tour++) {
             System.out.println("===>> Tour " + tour + " <<===");
