@@ -6,8 +6,10 @@ public class Lycanthrope extends Creature implements EtreFantastique{
     }
 
     @Override
-    public void etreFantastique(){
+    public void etreFantastique() {
+        seMettreEnActivite();
         augmenterMagie(2);
+        System.out.println(getNom() + " se transforme en être fantastique.");
     }
 
     @Override

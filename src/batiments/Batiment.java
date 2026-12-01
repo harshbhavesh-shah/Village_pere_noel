@@ -85,13 +85,16 @@ public abstract class Batiment {
         public boolean rejoindre(Personnage p) {
             if (!peutAccueillir(p)) return false;
             personnages.add(p);
+            p.setBatiment(this);
             return true;
         }
 
     // Pour l'instant ne retire qu'une victime humanoide devoré du batiment, mais reste
     // générique à tous les personnages.
     public void retirerPersonnage(Personnage p) {
-        personnages.remove(p);
+        if (personnages.remove(p) && p.getBatiment() == this) {
+            p.setBatiment(null);
+        }
     }
 
     public abstract void executerActivites() ;
