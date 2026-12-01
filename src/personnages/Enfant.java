@@ -11,12 +11,16 @@ public class Enfant extends Humanoide implements SeDivertir{
     }
 
     @Override
-    public void seDivertir(){
+    public void seDivertir() {
+        seMettreEnActivite();
+        setTravail(false);
         augmenterMagie(2);
+        System.out.println(getNom() + " se divertit.");
     }
 
     @Override
-    public void seDeplacer(){
+    public void seDeplacer() {
+        super.seDeplacer();
         seDivertir();
     }
 }
