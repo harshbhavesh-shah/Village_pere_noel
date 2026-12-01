@@ -89,4 +89,5 @@ public abstract class Personnage {
     public void diminuerFatigue(int valeur){
         fatigue -= valeur;
     }
+    public abstract void percevoirFarce();
 }
