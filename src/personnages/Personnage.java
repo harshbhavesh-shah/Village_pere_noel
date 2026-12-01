@@ -1,11 +1,19 @@
 package personnages;
 
+import batiments.Batiment;
+import nourritures.Nourritures;
+
 public abstract class Personnage {
 
-    private String nom, sexe;
-    private int age, faim = 0, fatigue = 0, magie = 0;
+    private static final int RECUPERATION_REPOS = 2;
+
+    private final String nom;
+    private final String sexe;
+    private final int age;
+    private int faim = 0, fatigue = 0, magie = 0;
     private boolean enRepos;
     private boolean bruyant;
+    private Batiment batiment;
 
     public Personnage(String nom, String sexe, int age, int faim, int fatigue, int magie) {
         this.nom = nom;
@@ -16,35 +24,45 @@ public abstract class Personnage {
         this.magie = magie;
     }
 
-    public String getSexe() {
-        return sexe;
-    }
+    public String getNom() { return nom; }
+    public String getSexe() { return sexe; }
+    public int getAge() { return age; }
+    public int getFaim() { return faim; }
+    public int getFatigue() { return fatigue; }
+    public int getMagie() { return magie; }
+    public Batiment getBatiment() { return batiment; }
 
     public void emettreSon() {
         this.setBruyant(true);
     }
 
     public void seDeplacer() {
+        seMettreEnActivite();
     }
 
-    public void seRestaurer() {
+    public void seRestaurer(Nourritures nourriture) {
+        if (faim > 0) {
+            diminuerFaim(nourriture.getNutrition());
+        }
     }
 
     public void seReposer() {
         this.setEnRepos(true);
+        if (fatigue > 0) {
+            diminuerFatigue(RECUPERATION_REPOS);
+        }
     }
 
     public void seMettreEnActivite() {
         this.setEnRepos(false);
     }
 
+    public void setBatiment(Batiment batiment) { this.batiment = batiment; }
+    public boolean estEnRepos() { return enRepos; }
+    public boolean estBruyant() { return bruyant; }
+    protected void setBruyant(boolean bool) { bruyant = bool; }
     protected void setEnRepos(boolean bool) { enRepos = bool; }
 
-    protected void setBruyant(boolean bool) { bruyant = bool; }
-
-    public boolean estEnRepos() { return enRepos; }
-
-    public boolean estBruyant() { return bruyant; }
 
     public void resetBruyant() {
         this.bruyant = false;
@@ -64,5 +82,11 @@ public abstract class Personnage {
 
     public void augmenterFatigue(int valeur) {
         fatigue += valeur;
+    }
+    public void diminuerFaim(int valeur){
+        faim -= valeur;
+    }
+    public void diminuerFatigue(int valeur){
+        fatigue -= valeur;
     }
 }

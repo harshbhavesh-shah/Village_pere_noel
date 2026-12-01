@@ -87,7 +87,7 @@ class PersonnageTest {
         assertDoesNotThrow(() -> {
             personnage.emettreSon();
             personnage.seDeplacer();
-            personnage.seRestaurer();
+            personnage.seRestaurer(nourritures.Nourritures.BISCUITS);
             personnage.seReposer();
             personnage.seMettreEnActivite();
         });
