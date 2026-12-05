@@ -8,12 +8,13 @@ public class Fee extends Humanoide implements EtreFantastique, Travailler{
 
     @Override
     public void travailler() {
-        setTravail(true);
-        augmenterMagie(2);
+        executerTravail();
     }
 
     @Override
-    public void etreFantastique(){
+    public void etreFantastique() {
+        seMettreEnActivite();
+        setTravail(false);
         augmenterMagie(2);
     }
 }

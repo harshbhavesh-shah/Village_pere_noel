@@ -6,7 +6,9 @@ public class Esprit extends Creature implements EtreFantastique{
     }
 
     @Override
-    public void etreFantastique(){
+    public void etreFantastique() {
+        seMettreEnActivite();
         augmenterMagie(2);
+        System.out.println(getNom() + " se manifeste en être fantastique.");
     }
 }

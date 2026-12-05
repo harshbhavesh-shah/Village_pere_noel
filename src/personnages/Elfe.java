@@ -7,7 +7,6 @@ public class Elfe extends Humanoide implements Travailler{
 
     @Override
     public void travailler() {
-        setTravail(true);
-        augmenterMagie(2);
+        executerTravail();
     }
 }
