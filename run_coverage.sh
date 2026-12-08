@@ -4,8 +4,8 @@ set -uo pipefail
 JACOCO_VERSION="0.8.16"
 JUNIT_JAR="lib/junit-platform-console-standalone-1.14.0.jar"
 
-MIN_LINE_COVERAGE="0"
-MIN_BRANCH_COVERAGE="0"
+MIN_LINE_COVERAGE="90"
+MIN_BRANCH_COVERAGE="85"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"

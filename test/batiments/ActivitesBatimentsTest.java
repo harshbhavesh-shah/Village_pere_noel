@@ -10,16 +10,17 @@ import personnages.Lutin;
 import personnages.Personnage;
 import personnages.Renne;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
-import static support.Reflexion.magie;
 
 @DisplayName("Tests de la méthode executerActivites de chaque bâtiment")
 class ActivitesBatimentsTest {
 
+    // Les personnages sont ajoutés sans setBatiment : un lutin ne peut alors pas
+    // déclencher de farce aléatoire, les valeurs de magie restent prévisibles.
     private static <B extends Batiment> B peupler(B batiment, Personnage... personnages) {
-        for (Personnage personnage : personnages) {
-            batiment.getPersonnages().add(personnage);
-        }
+        batiment.getPersonnages().addAll(List.of(personnages));
         return batiment;
     }
 
@@ -34,11 +35,11 @@ class ActivitesBatimentsTest {
 
         peupler(new AireDeJeu(200, 25), enfant, lutin, esprit, elfe, renne).executerActivites();
 
-        assertEquals(14, magie(enfant));
-        assertEquals(14, magie(lutin));
-        assertEquals(12, magie(esprit));
-        assertEquals(10, magie(elfe));
-        assertEquals(10, magie(renne));
+        assertEquals(14, enfant.getMagie());
+        assertEquals(14, lutin.getMagie());
+        assertEquals(12, esprit.getMagie());
+        assertEquals(10, elfe.getMagie());
+        assertEquals(10, renne.getMagie());
     }
 
     @Test
@@ -55,10 +56,11 @@ class ActivitesBatimentsTest {
         assertTrue(fee.estAuTravail());
         assertFalse(elfe.estAuTravail());
         assertFalse(enfant.estAuTravail());
-        assertEquals(12, magie(lutin));
-        assertEquals(12, magie(fee));
-        assertEquals(10, magie(elfe));
-        assertEquals(10, magie(enfant));
+        assertEquals(12, lutin.getMagie());
+        assertEquals(1, lutin.getFatigue());
+        assertEquals(12, fee.getMagie());
+        assertEquals(10, elfe.getMagie());
+        assertEquals(10, enfant.getMagie());
     }
 
     @Test
@@ -70,9 +72,9 @@ class ActivitesBatimentsTest {
 
         peupler(new Boutique(100, 10), lutin, enfant, elfe).executerActivites();
 
-        assertEquals(12, magie(lutin));
-        assertEquals(14, magie(enfant));
-        assertEquals(10, magie(elfe));
+        assertEquals(12, lutin.getMagie());
+        assertEquals(14, enfant.getMagie());
+        assertEquals(10, elfe.getMagie());
     }
 
     @Test
@@ -86,9 +88,9 @@ class ActivitesBatimentsTest {
 
         assertTrue(elfe.estAuTravail());
         assertFalse(lutin.estAuTravail());
-        assertEquals(12, magie(elfe));
-        assertEquals(10, magie(lutin));
-        assertEquals(10, magie(enfant));
+        assertEquals(12, elfe.getMagie());
+        assertEquals(10, lutin.getMagie());
+        assertEquals(10, enfant.getMagie());
     }
 
     @Test
@@ -100,36 +102,50 @@ class ActivitesBatimentsTest {
 
         peupler(new Ecole(300, 40), fee, esprit, enfant).executerActivites();
 
-        assertEquals(12, magie(fee));
-        assertEquals(12, magie(esprit));
-        assertEquals(10, magie(enfant));
+        assertEquals(12, fee.getMagie());
+        assertEquals(12, esprit.getMagie());
+        assertEquals(10, enfant.getMagie());
     }
 
     @Test
-    @DisplayName("Chalet, Confiserie et Enclos : les activités s'exécutent sans changer la magie")
-    void testActivitesSansEffetSurLaMagie() {
+    @DisplayName("Chalet : seuls les humanoïdes se reposent")
+    void testChalet() {
         Elfe elfe = new Elfe("Bernard", "M", 350);
         Renne renne = new Renne("Rodolphe", "M", 5);
-        Enfant enfant = new Enfant("Léa", "F", 8);
+        elfe.augmenterFatigue(3);
+        renne.augmenterFatigue(3);
 
-        assertDoesNotThrow(() -> {
-            peupler(new Chalet(120, 6, "M"), elfe, renne).executerActivites();
-            peupler(new Confiserie(90, 12), elfe, enfant).executerActivites();
-            peupler(new Enclos(250, 8, Renne.class), renne).executerActivites();
-        });
+        peupler(new Chalet(120, 6, "M"), elfe, renne).executerActivites();
 
-        assertEquals(10, magie(elfe));
-        assertEquals(10, magie(renne));
-        assertEquals(10, magie(enfant));
+        assertTrue(elfe.estEnRepos());
+        assertEquals(1, elfe.getFatigue());
+        assertFalse(renne.estEnRepos());
+        assertEquals(3, renne.getFatigue());
+    }
+
+    @Test
+    @DisplayName("Enclos : tous les occupants se reposent")
+    void testEnclos() {
+        Renne renne = new Renne("Rodolphe", "M", 5);
+        Elfe elfe = new Elfe("Bernard", "M", 350);
+        renne.augmenterFatigue(3);
+
+        peupler(new Enclos(250, 8, Renne.class), renne, elfe).executerActivites();
+
+        assertTrue(renne.estEnRepos());
+        assertEquals(1, renne.getFatigue());
+        assertTrue(elfe.estEnRepos());
     }
 
     @Test
     @DisplayName("Maison du Père Noël, Tour de l'horloge et Réserve n'ont pas d'activité")
     void testBatimentsSansActivite() {
-        assertDoesNotThrow(() -> {
-            new MaisonPN(500).executerActivites();
-            new TourHorloge(50).executerActivites();
-            new Reserve(60, 10).executerActivites();
-        });
+        for (Batiment batiment : List.of(new MaisonPN(500), new TourHorloge(50), new Reserve(60, 10))) {
+            Elfe elfe = new Elfe("Bernard", "M", 350);
+            peupler(batiment, elfe).executerActivites();
+            assertEquals(10, elfe.getMagie());
+            assertEquals(0, elfe.getFatigue());
+            assertFalse(elfe.estEnRepos());
+        }
     }
 }

@@ -87,4 +87,26 @@ class ReserveTest {
         reserve.addNourriture(Nourritures.CHOCOLATSCHAUD);
         assertTrue(reserve.getStockDeNourriture().contains(Nourritures.CHOCOLATSCHAUD));
     }
+
+    @Test
+    @DisplayName("augmenterReserve ajoute plusieurs unités d'une nourriture")
+    void testAugmenterReserve() {
+        reserve.augmenterReserve(Nourritures.BISCUITS, 2);
+        assertEquals(List.of(Nourritures.BISCUITS, Nourritures.BISCUITS), reserve.getStockDeNourriture());
+    }
+
+    @Test
+    @DisplayName("augmenterReserve s'arrête à la capacité de stockage")
+    void testAugmenterReserveCapacite() {
+        reserve.augmenterReserve(Nourritures.GRUAU, 10);
+        assertEquals(3, reserve.getStockDeNourriture().size());
+    }
+
+    @Test
+    @DisplayName("augmenterReserve avec une quantité nulle ou négative n'ajoute rien")
+    void testAugmenterReserveQuantiteNulle() {
+        reserve.augmenterReserve(Nourritures.GRUAU, 0);
+        reserve.augmenterReserve(Nourritures.GRUAU, -2);
+        assertTrue(reserve.getStockDeNourriture().isEmpty());
+    }
 }

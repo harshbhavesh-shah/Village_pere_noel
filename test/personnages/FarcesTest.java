@@ -27,4 +27,12 @@ class FarcesTest {
     void testValueOfInconnu() {
         assertThrows(IllegalArgumentException.class, () -> Farces.valueOf("inconnue"));
     }
+
+    @Test
+    @DisplayName("Chaque farce a une description")
+    void testDescriptions() {
+        for (Farces farce : Farces.values()) {
+            assertFalse(farce.getDescription().isBlank());
+        }
+    }
 }
