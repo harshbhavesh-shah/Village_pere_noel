@@ -9,10 +9,20 @@ public enum Nourritures {
 
     private final int nutrition;
 
+    /**
+     * Définit une nourriture.
+     *
+     * @param nutrition la valeur nutritive
+     */
     Nourritures(int nutrition) {
         this.nutrition = nutrition;
     }
 
+    /**
+     * Donne la valeur nutritive de la nourriture.
+     *
+     * @return la valeur nutritive
+     */
     public int getNutrition() {
         return this.nutrition;
     }
