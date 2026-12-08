@@ -1,8 +1,8 @@
 package support;
 
-import personnages.Personnage;
-
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
 public final class Reflexion {
 
@@ -19,7 +19,27 @@ public final class Reflexion {
         }
     }
 
-    public static int magie(Personnage personnage) {
-        return (int) lire(personnage, Personnage.class, "magie");
+    public static void appeler(Object cible, String nomMethode) {
+        try {
+            Method methode = cible.getClass().getDeclaredMethod(nomMethode);
+            methode.setAccessible(true);
+            methode.invoke(cible);
+        } catch (InvocationTargetException e) {
+            throw new IllegalStateException("Échec de la méthode : " + nomMethode, e.getCause());
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Méthode inaccessible : " + nomMethode, e);
+        }
+    }
+
+    public static void appeler(Object cible, String nomMethode, int argument) {
+        try {
+            Method methode = cible.getClass().getDeclaredMethod(nomMethode, int.class);
+            methode.setAccessible(true);
+            methode.invoke(cible, argument);
+        } catch (InvocationTargetException e) {
+            throw new IllegalStateException("Échec de la méthode : " + nomMethode, e.getCause());
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Méthode inaccessible : " + nomMethode, e);
+        }
     }
 }

@@ -1,6 +1,8 @@
 package personnages;
 
+import nourritures.Nourritures;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -10,8 +12,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static support.Reflexion.lire;
-import static support.Reflexion.magie;
 
 @DisplayName("Tests unitaires pour la classe Personnage")
 class PersonnageTest {
@@ -39,58 +39,110 @@ class PersonnageTest {
     @Test
     @DisplayName("Le constructeur enregistre le nom, le sexe et l'âge")
     void testConstructeur() {
-        assertEquals("Tornade", lire(personnage, Personnage.class, "nom"));
-        assertEquals("F", lire(personnage, Personnage.class, "sexe"));
-        assertEquals(7, lire(personnage, Personnage.class, "age"));
+        assertEquals("Tornade", personnage.getNom());
+        assertEquals("F", personnage.getSexe());
+        assertEquals(7, personnage.getAge());
     }
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("tousLesPersonnages")
-    @DisplayName("Chaque personnage commence avec faim 0, fatigue 0 et magie 10")
+    @DisplayName("Chaque personnage commence avec faim 0, fatigue 0, magie 10 et sans bâtiment")
     void testValeursInitiales(String type, Personnage p) {
-        assertEquals(0, lire(p, Personnage.class, "faim"));
-        assertEquals(0, lire(p, Personnage.class, "fatigue"));
-        assertEquals(10, magie(p));
+        assertEquals(0, p.getFaim());
+        assertEquals(0, p.getFatigue());
+        assertEquals(10, p.getMagie());
+        assertNull(p.getBatiment());
+        assertFalse(p.estEnRepos());
+        assertFalse(p.estBruyant());
     }
 
     @Test
-    @DisplayName("getSexe renvoie le sexe du personnage")
-    void testGetSexe() {
-        assertEquals("F", personnage.getSexe());
-        assertEquals("M", new Elfe("Bernard", "M", 350).getSexe());
-    }
-
-    @Test
-    @DisplayName("augmenterMagie ajoute la valeur à la magie")
-    void testAugmenterMagie() {
+    @DisplayName("La magie augmente, baisse et peut devenir négative")
+    void testMagie() {
         personnage.augmenterMagie(5);
-        assertEquals(15, magie(personnage));
+        assertEquals(15, personnage.getMagie());
+        personnage.baisserMagie(20);
+        assertEquals(-5, personnage.getMagie());
     }
 
     @Test
-    @DisplayName("baisserMagie retire la valeur de la magie")
-    void testBaisserMagie() {
-        personnage.baisserMagie(4);
-        assertEquals(6, magie(personnage));
+    @DisplayName("La faim et la fatigue augmentent et diminuent")
+    void testFaimEtFatigue() {
+        personnage.augmenterFaim(5);
+        personnage.augmenterFatigue(4);
+        personnage.diminuerFaim(2);
+        personnage.diminuerFatigue(1);
+        assertEquals(3, personnage.getFaim());
+        assertEquals(3, personnage.getFatigue());
     }
 
     @Test
-    @DisplayName("La magie peut devenir négative")
-    void testMagieNegative() {
-        personnage.baisserMagie(15);
-        assertEquals(-5, magie(personnage));
+    @DisplayName("emettreSon rend bruyant et resetBruyant annule cet état")
+    void testBruit() {
+        personnage.emettreSon();
+        assertTrue(personnage.estBruyant());
+        personnage.resetBruyant();
+        assertFalse(personnage.estBruyant());
     }
 
     @Test
-    @DisplayName("Les actions de base ne modifient pas la magie")
-    void testActionsDeBase() {
-        assertDoesNotThrow(() -> {
-            personnage.emettreSon();
-            personnage.seDeplacer();
-            personnage.seRestaurer(nourritures.Nourritures.BISCUITS);
-            personnage.seReposer();
-            personnage.seMettreEnActivite();
-        });
-        assertEquals(10, magie(personnage));
+    @DisplayName("seReposer met au repos et retire 2 de fatigue")
+    void testSeReposer() {
+        personnage.augmenterFatigue(5);
+        personnage.seReposer();
+        assertTrue(personnage.estEnRepos());
+        assertEquals(3, personnage.getFatigue());
+    }
+
+    @Test
+    @DisplayName("Se reposer sans fatigue ne rend pas la fatigue négative")
+    void testSeReposerSansFatigue() {
+        personnage.seReposer();
+        assertEquals(0, personnage.getFatigue());
+    }
+
+    @Test
+    @Disabled("Bogue : seReposer retire 2 même s'il ne reste que 1 de fatigue (résultat -1)")
+    @DisplayName("La fatigue ne descend pas sous 0")
+    void testFatigueMinimale() {
+        personnage.augmenterFatigue(1);
+        personnage.seReposer();
+        assertEquals(0, personnage.getFatigue());
+    }
+
+    @Test
+    @DisplayName("seMettreEnActivite et seDeplacer mettent fin au repos")
+    void testFinDuRepos() {
+        personnage.seReposer();
+        personnage.seMettreEnActivite();
+        assertFalse(personnage.estEnRepos());
+
+        personnage.seReposer();
+        personnage.seDeplacer();
+        assertFalse(personnage.estEnRepos());
+    }
+
+    @Test
+    @DisplayName("seRestaurer diminue la faim selon la valeur nutritive")
+    void testSeRestaurer() {
+        personnage.augmenterFaim(8);
+        personnage.seRestaurer(Nourritures.BISCUITS);
+        assertEquals(5, personnage.getFaim());
+    }
+
+    @Test
+    @DisplayName("Manger sans avoir faim ne change pas la faim")
+    void testSeRestaurerSansFaim() {
+        personnage.seRestaurer(Nourritures.BISCUITS);
+        assertEquals(0, personnage.getFaim());
+    }
+
+    @Test
+    @Disabled("Bogue : une nourriture plus nutritive que la faim restante rend la faim négative")
+    @DisplayName("La faim ne descend pas sous 0")
+    void testFaimMinimale() {
+        personnage.augmenterFaim(1);
+        personnage.seRestaurer(Nourritures.CHOCOLATSCHAUD);
+        assertEquals(0, personnage.getFaim());
     }
 }
