@@ -30,7 +30,7 @@ class Lycanthrope {
     public Rang getRang() { return rang; }
     public int getFacteurImpetuosite() { return facteurImpetuosite; }
     public Meute getMeute() { return meute; }
-    public void Meute setMeute(Meute m) { this.meute = m;}
+    public void setMeute(Meute m) { this.meute = m;}
     public Forme getForme() { return forme; }
     public boolean estSolitaire() { return meute == null; }
 
