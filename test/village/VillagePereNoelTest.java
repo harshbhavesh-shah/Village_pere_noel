@@ -116,7 +116,7 @@ class VillagePereNoelTest {
         @DisplayName("Les réserves se remplissent de toutes les nourritures")
         void testAugmenterNourriture() {
             Reserve reserve = new Reserve(60, 100_000);
-            ajouter(village, reserve);
+            ajouter(village, new Atelier(400, 30), reserve);
 
             repeter("augmenterNourriture");
 
@@ -256,6 +256,23 @@ class VillagePereNoelTest {
             assertTrue(jouer("9\n0\n", 3).contains("Choix invalide"));
             assertTrue(jouer("1\n5\n0\n", 3, new Atelier(400, 30)).contains("Choix invalide"));
             assertTrue(jouer("3\n-1\n0\n", 3, new Atelier(400, 30)).contains("Choix invalide"));
+        }
+
+        @Test
+        @DisplayName("Un choix hors limites ne modifie rien")
+        void testChoixHorsLimites() {
+            Elfe elfe = new Elfe("Bernard", "M", 350);
+            Atelier atelier = installer(new Atelier(400, 30), elfe);
+            Boutique boutique = new Boutique(100, 10);
+            boutique.setDegreProprete(Proprete.terrible);
+
+            assertTrue(jouer("1\n-1\n0\n", 3, atelier, boutique).contains("Choix invalide"));
+            assertTrue(jouer("2\n7\n0\n", 3, atelier, boutique).contains("Choix invalide"));
+            assertTrue(jouer("3\n4\n0\n", 3, atelier, boutique).contains("Choix invalide"));
+            assertTrue(jouer("3\n0\n9\n0\n", 3, atelier, boutique).contains("Choix invalide"));
+
+            assertEquals(Proprete.terrible, boutique.getDegreProprete());
+            assertSame(atelier, elfe.getBatiment());
         }
 
         @Test
