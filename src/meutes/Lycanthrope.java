@@ -35,18 +35,18 @@ class Lycanthrope {
     public boolean estSolitaire() { return meute == null; }
 
     public void afficherCarac(){
-        system.out.println("Nom : " + nom)
-        system.out.println("Sexe : " + sex)
-        system.out.println("Age : " + categorieAge)
-        system.out.println("Force : " + force)
-        system.out.println("Facteur de domination : " + facteurDomination)
-        system.out.println("Rang : " + rang)
-        system.out.println("Facteur d'impetuosité : " + facteurImpetuosite)
-        system.out.println("Forme : " + forme)
+        system.out.println("Nom : " + nom);
+        system.out.println("Sexe : " + sex);
+        system.out.println("Age : " + categorieAge);
+        system.out.println("Force : " + force);
+        system.out.println("Facteur de domination : " + facteurDomination);
+        system.out.println("Rang : " + rang);
+        system.out.println("Facteur d'impetuosité : " + facteurImpetuosite);
+        system.out.println("Forme : " + forme);
         if (meute == null){
-            system.out.println("Solitaire : " + nom)
+            system.out.println("Solitaire : " + nom);
         } else {
-            system.out.println("Meute : " + meute)
+            system.out.println("Meute : " + meute);
         }
     }
 
@@ -60,7 +60,7 @@ class Lycanthrope {
 
     public void seSeparerMeute() {
         setMeute(null);
-        system.out.println(nom + " se sépare de " + meute)
+        system.out.println(nom + " se sépare de " + meute);
     }
 
     public void seTransforme() {
