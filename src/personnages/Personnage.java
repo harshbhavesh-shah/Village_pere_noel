@@ -8,6 +8,9 @@ public abstract class Personnage {
 
     private static final int RECUPERATION_REPOS = 2;
 
+    private static int DEFAULT_ID = 0;
+
+    private final int id;
     private final String nom;
     private final String sexe;
     private final int age;
@@ -33,6 +36,16 @@ public abstract class Personnage {
         this.faim = faim;
         this.fatigue = fatigue;
         this.magie = magie;
+        this.id = DEFAULT_ID++;
+    }
+
+    /**
+     * Donne l'identifiant unique du personnage
+     *
+     * @return (int) id
+     */
+    public int getId() {
+        return id;
     }
 
     /**
@@ -230,6 +243,6 @@ public abstract class Personnage {
     public abstract void percevoirFarce();
 
     public String toString() {
-        return Couleur.ANSI_BLUE + this.getClass().getSimpleName() + Couleur.ANSI_RESET;
+        return Couleur.ANSI_BLUE + this.getClass().getSimpleName() + Couleur.ANSI_CYAN + " (" + this.id + ")" + Couleur.ANSI_RESET;
     }
 }

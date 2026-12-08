@@ -15,6 +15,9 @@ public abstract class Batiment {
     protected Class<? extends Personnage> categorieAutorise = null;
     protected Class<? extends Personnage>[] typesAutorise;
 
+    private static int DEFAULT_ID = 0;
+    private final int id;
+
     /**
      * Construit un bâtiment sans occupant.
      *
@@ -26,6 +29,16 @@ public abstract class Batiment {
         this.superficie = superficie;
         this.capacite = capacite;
         this.degreProprete = degreProprete;
+        this.id = DEFAULT_ID++;
+    }
+
+    /**
+     * Donne l'identifiant unique du personnage
+     *
+     * @return (int) id
+     */
+    public int getId() {
+        return id;
     }
 
     /**
@@ -186,6 +199,6 @@ public abstract class Batiment {
     public abstract void executerActivites() ;
 
     public String toString(){
-        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + Couleur.ANSI_RESET;
+        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
     }
 }
