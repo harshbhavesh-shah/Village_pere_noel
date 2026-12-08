@@ -30,23 +30,23 @@ class Lycanthrope {
     public Rang getRang() { return rang; }
     public int getFacteurImpetuosite() { return facteurImpetuosite; }
     public Meute getMeute() { return meute; }
-    public Meute setMeute(Meute m) { this.meute = m;}
+    public void Meute setMeute(Meute m) { this.meute = m;}
     public Forme getForme() { return forme; }
     public boolean estSolitaire() { return meute == null; }
 
     public void afficherCarac(){
-        system.out.println("Nom : " + nom);
-        system.out.println("Sexe : " + sex);
-        system.out.println("Age : " + categorieAge);
-        system.out.println("Force : " + force);
-        system.out.println("Facteur de domination : " + facteurDomination);
-        system.out.println("Rang : " + rang);
-        system.out.println("Facteur d'impetuosité : " + facteurImpetuosite);
-        system.out.println("Forme : " + forme);
+        System.out.println("Nom : " + nom);
+        System.out.println("Sexe : " + sexe);
+        System.out.println("Age : " + categorieAge);
+        System.out.println("Force : " + force);
+        System.out.println("Facteur de domination : " + facteurDomination);
+        System.out.println("Rang : " + rang);
+        System.out.println("Facteur d'impetuosité : " + facteurImpetuosite);
+        System.out.println("Forme : " + forme);
         if (meute == null){
-            system.out.println("Solitaire : " + nom);
+            System.out.println("Solitaire : " + nom);
         } else {
-            system.out.println("Meute : " + meute);
+            System.out.println("Meute : " + meute);
         }
     }
 
@@ -59,12 +59,12 @@ class Lycanthrope {
     }
 
     public void seSeparerMeute() {
+        System.out.println(nom + " se sépare de " + meute);
         setMeute(null);
-        system.out.println(nom + " se sépare de " + meute);
     }
 
     public void seTransforme() {
-        if (this.forme == Loup){
+        if (this.forme == forme.LOUP){
             this.forme = forme.HUMAIN;
         } else {
             this.forme = forme.LOUP;
