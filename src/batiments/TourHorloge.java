@@ -1,5 +1,12 @@
 package batiments;
 
+import _systeme.Couleur;
+import personnages.Personnage;
+
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+
 public class TourHorloge extends Batiment{
 
     /**
@@ -17,5 +24,15 @@ public class TourHorloge extends Batiment{
     @Override
     public void executerActivites() {
 
+    }
+
+    public void analyser(List<Batiment> batiments){
+        int magieTotale = 0;
+        for(Batiment b: batiments){
+            for(Personnage p: b.getPersonnages()){
+                magieTotale += p.getMagie();
+            }
+        }
+        System.out.println(String.format(Couleur.ANSI_CYAN + "Quantité de magie : %d - Heure : %tT" + Couleur.ANSI_RESET, magieTotale , LocalTime.now()));
     }
 }

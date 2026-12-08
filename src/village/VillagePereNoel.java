@@ -269,7 +269,7 @@ public class VillagePereNoel {
 //      Scanner scanner = new Scanner(System.in);
         for (int i = 0; i < actionsMax; i++) {
             System.out.println("\n" + Couleur.ANSI_GREEN_BACKGROUND + " > " + Couleur.ANSI_RESET
-                    + Couleur.ANSI_GREEN + " Action " + (i + 1) + "/" + actionsMax + " : 1) examiner  2) demander entretien  3) transferer  0) finir le tour" + Couleur.ANSI_RESET);
+                    + Couleur.ANSI_GREEN + " Action " + (i + 1) + "/" + actionsMax + " : 1) Examiner  2) Demander entretien  3) Transferer  4) Interagir avec l'horloge  0) Finir le tour" + Couleur.ANSI_RESET);
             int choix = scanner.nextInt();
             if (choix == 0) break;
             switch (choix) {
@@ -291,6 +291,13 @@ public class VillagePereNoel {
                     System.out.println("Bâtiment de destination :");
                     Batiment destination = choisirBatiment();
                     if (destination != null) pereNoel.transfererPersonnage(p, source, destination);
+                }
+                case 4 -> {
+                    for(Batiment b : batimentsActuels){
+                        if(b instanceof TourHorloge tour){
+                            tour.analyser(batimentsActuels);
+                        }
+                    }
                 }
                 default -> System.out.println(Couleur.ANSI_RED + "Choix invalide" + Couleur.ANSI_RESET);
 
