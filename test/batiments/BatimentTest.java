@@ -10,6 +10,10 @@ import personnages.Lutin;
 import personnages.Personnage;
 import personnages.Renne;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests unitaires pour la classe Batiment")
@@ -31,6 +35,18 @@ class BatimentTest {
             public void executerActivites() {
             }
         };
+    }
+
+    private static String erreursDe(Runnable action) {
+        PrintStream sortieOriginale = System.err;
+        ByteArrayOutputStream tampon = new ByteArrayOutputStream();
+        System.setErr(new PrintStream(tampon, true, StandardCharsets.UTF_8));
+        try {
+            action.run();
+        } finally {
+            System.setErr(sortieOriginale);
+        }
+        return tampon.toString(StandardCharsets.UTF_8);
     }
 
     @BeforeEach
@@ -95,11 +111,11 @@ class BatimentTest {
     class MethodeRejoindre {
 
         @Test
-        @DisplayName("Sans catégorie autorisée, personne ne peut rejoindre")
+        @DisplayName("Sans catégorie autorisée, seul le type est vérifié")
         void testSansCategorie() {
             batiment.setTypesAutorise(types(Elfe.class));
-            batiment.rejoindre(elfe);
-            assertTrue(batiment.getPersonnages().isEmpty());
+            assertTrue(batiment.rejoindre(elfe));
+            assertFalse(batiment.rejoindre(lutin));
         }
 
         @Test
@@ -131,12 +147,37 @@ class BatimentTest {
         }
 
         @Test
-        @DisplayName("Avec une liste de types vide, personne ne peut rejoindre")
+        @DisplayName("Avec une liste de types vide, seule la catégorie est vérifiée")
         void testTypesVides() {
             batiment.setCategorieAutorise(Elfe.class);
             batiment.setTypesAutorise(types());
-            batiment.rejoindre(elfe);
+            assertTrue(batiment.rejoindre(elfe));
+            assertFalse(batiment.rejoindre(lutin));
+        }
+
+        @Test
+        @DisplayName("Sans aucune restriction, tout personnage peut rejoindre")
+        void testSansRestriction() {
+            assertTrue(batiment.rejoindre(elfe));
+            assertTrue(batiment.rejoindre(renne));
+        }
+
+        @Test
+        @DisplayName("Un refus affiche un message d'erreur et n'ajoute pas le personnage")
+        void testMessageDeRefus() {
+            batiment.setCategorieAutorise(Humanoide.class);
+
+            String erreurs = erreursDe(() -> assertFalse(batiment.rejoindre(renne)));
+
+            assertTrue(erreurs.contains("Erreur: " + renne + " ne peut rejoindre "));
             assertTrue(batiment.getPersonnages().isEmpty());
+            assertNull(renne.getBatiment());
+        }
+
+        @Test
+        @DisplayName("Une entrée acceptée n'affiche aucune erreur")
+        void testSansMessage() {
+            assertEquals("", erreursDe(() -> assertTrue(batiment.rejoindre(elfe))));
         }
 
         @Test

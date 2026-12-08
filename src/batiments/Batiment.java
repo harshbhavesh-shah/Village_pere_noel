@@ -74,7 +74,7 @@ public abstract class Batiment {
     /**
      * Donne les types de personnages autorisés à entrer.
      *
-     * @return les types autorisés, ou {@code null} s'ils ne sont pas définis
+     * @return les types autorisés, ou {@code null} s'il n'y a pas de restriction de type
      */
     public Class<? extends Personnage>[] getTypesAutorise() {
         return typesAutorise;
@@ -92,7 +92,7 @@ public abstract class Batiment {
     /**
      * Donne la catégorie de personnages autorisée à entrer.
      *
-     * @return la catégorie autorisée, ou {@code null} si elle n'est pas définie
+     * @return la catégorie autorisée, ou {@code null} s'il n'y a pas de restriction de catégorie
      */
     public Class<? extends Personnage> getCategorieAutorise() {
         return categorieAutorise;
@@ -134,13 +134,14 @@ public abstract class Batiment {
      * Vérifie si un personnage a le droit d'entrer, sans l'ajouter.
      *
      * @param p le personnage à vérifier
-     * @return {@code true} s'il n'est pas déjà présent, qu'il reste de la place et que sa catégorie et son type sont autorisés
+     * @return {@code true} s'il n'est pas déjà présent, qu'il reste de la place et qu'il respecte les restrictions de catégorie et de type définies
      */
     public boolean peutAccueillir(Personnage p) {
         if (personnages.contains(p)) return false;
         if (personnages.size() >= capacite) return false;
-        if (categorieAutorise == null || !categorieAutorise.isInstance(p)) return false;
-        if (typesAutorise == null || typesAutorise.length == 0) return false;
+        // Une restriction non définie ne bloque personne.
+        if (categorieAutorise != null && !categorieAutorise.isInstance(p)) return false;
+        if (typesAutorise == null || typesAutorise.length == 0) return true;
         for (Class<? extends Personnage> type : typesAutorise) {
             if (type.isInstance(p)) return true;
         }
@@ -154,12 +155,15 @@ public abstract class Batiment {
      * @param p le personnage qui veut entrer
      * @return {@code true} s'il a été ajouté, {@code false} sinon
      */
-        public boolean rejoindre(Personnage p) {
-            if (!peutAccueillir(p)) return false;
-            personnages.add(p);
-            p.setBatiment(this);
-            return true;
+    public boolean rejoindre(Personnage p) {
+        if (!peutAccueillir(p)) {
+            System.err.println("Erreur: " + p + " ne peut rejoindre " + this.getClass().getSimpleName());
+            return false;
         }
+        personnages.add(p);
+        p.setBatiment(this);
+        return true;
+    }
 
     // Pour l'instant ne retire qu'une victime humanoide devoré du batiment, mais reste
     // générique à tous les personnages.

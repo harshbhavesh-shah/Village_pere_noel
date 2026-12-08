@@ -57,10 +57,10 @@ class ChaletTest {
     }
 
     @Test
-    @DisplayName("Sans catégorie autorisée, personne ne peut rejoindre le chalet")
-    void testSansCategorie() {
-        chaletMasculin.rejoindre(elfeMasculin);
-        assertTrue(chaletMasculin.getPersonnages().isEmpty());
+    @DisplayName("Sans restriction définie, seul le sexe est vérifié")
+    void testSansRestriction() {
+        assertTrue(chaletMasculin.rejoindre(elfeMasculin));
+        assertFalse(chaletMasculin.rejoindre(elfeFeminin));
     }
 
     @Test
@@ -74,12 +74,11 @@ class ChaletTest {
     }
 
     @Test
-    @DisplayName("Avec une liste de types vide, personne ne peut rejoindre le chalet")
+    @DisplayName("Avec une liste de types vide, la catégorie et le sexe suffisent")
     void testTypesVides() {
         chaletMasculin.setCategorieAutorise(Elfe.class);
         chaletMasculin.setTypesAutorise(types());
-        chaletMasculin.rejoindre(elfeMasculin);
-        assertTrue(chaletMasculin.getPersonnages().isEmpty());
+        assertTrue(chaletMasculin.rejoindre(elfeMasculin));
     }
 
     @Test
