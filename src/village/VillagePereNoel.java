@@ -169,9 +169,8 @@ public class VillagePereNoel {
             chance = Math.min(1.0, chance * predateur.getDangerosite());
 
             if (random.nextDouble() < chance) {
-                System.out.println(Couleur.ANSI_RED_BACKGROUND + predateur + " dévore " + victime + " dans " + batiment + " !");
+                System.out.println(Couleur.ANSI_RED_BACKGROUND + predateur + " dévore " + victime + " dans " + batiment + " !" + Couleur.ANSI_RESET);
                 predateur.devorer(victime, batiment);
-                System.out.print(Couleur.ANSI_RESET);
             }
         }
     }
@@ -347,6 +346,7 @@ public class VillagePereNoel {
         for (int tour = 1; tour <= NB_TOURS; tour++) {
             System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + " <<===" + Couleur.ANSI_RESET);
 
+            village.afficherNombrePersonnages();
             village.reinitialiserEtatsTemporaires();
             village.modifierEtatPersonnages();
             village.modifierProprete();
