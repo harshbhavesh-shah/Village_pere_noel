@@ -226,4 +226,8 @@ public abstract class Personnage {
      * Fait réagir le personnage à une farce.
      */
     public abstract void percevoirFarce();
+
+    public String toString() {
+        return this.getClass().getSimpleName();
+    }
 }

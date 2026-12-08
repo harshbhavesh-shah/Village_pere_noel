@@ -2,6 +2,7 @@ package batiments;
 
 import personnages.Personnage;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -157,7 +158,7 @@ public abstract class Batiment {
      */
     public boolean rejoindre(Personnage p) {
         if (!peutAccueillir(p)) {
-            System.err.println("Erreur: " + p + " ne peut rejoindre " + this.getClass().getSimpleName());
+            System.err.println("Erreur: " + p + " ne peut rejoindre " + this);
             return false;
         }
         personnages.add(p);
@@ -182,4 +183,8 @@ public abstract class Batiment {
      * Fait réaliser aux occupants les activités propres au bâtiment.
      */
     public abstract void executerActivites() ;
+
+    public String toString(){
+        return this.getClass().getSimpleName();
+    }
 }
