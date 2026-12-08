@@ -1,5 +1,6 @@
 package batiments;
 
+import _systeme.Couleur;
 import personnages.Personnage;
 
 import java.awt.*;
@@ -185,6 +186,6 @@ public abstract class Batiment {
     public abstract void executerActivites() ;
 
     public String toString(){
-        return this.getClass().getSimpleName();
+        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + Couleur.ANSI_RESET;
     }
 }

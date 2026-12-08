@@ -1,5 +1,6 @@
 package village;
 
+import _systeme.Couleur;
 import batiments.Batiment;
 import personnages.Personnage;
 
@@ -40,7 +41,7 @@ public final class PereNoel {
      */
     public String examinerBatiment(Batiment batiment){
         StringBuilder sb = new StringBuilder();
-        sb.append("Batiment : ");
+        sb.append("\nBatiment : ");
         sb.append(batiment);
         sb.append("\n--Propriétés");
         sb.append(String.format("\n    Capacité : %d/%d", batiment.getPersonnages().size(), batiment.getCapacite()));

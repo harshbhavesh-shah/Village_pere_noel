@@ -1,5 +1,6 @@
 package village;
 
+import _systeme.Couleur;
 import batiments.*;
 import nourritures.Nourritures;
 import personnages.*;
@@ -168,8 +169,9 @@ public class VillagePereNoel {
             chance = Math.min(1.0, chance * predateur.getDangerosite());
 
             if (random.nextDouble() < chance) {
-                System.out.println(predateur + " dévore " + victime + " dans " + batiment + " !");
+                System.out.println(Couleur.ANSI_RED_BACKGROUND + predateur + " dévore " + victime + " dans " + batiment + " !");
                 predateur.devorer(victime, batiment);
+                System.out.print(Couleur.ANSI_RESET);
             }
         }
     }
@@ -201,7 +203,8 @@ public class VillagePereNoel {
             try {
                 return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.print("Entrez un nombre : ");
+                System.out.print(Couleur.ANSI_BLUE + "Entrez un nombre : ");
+                System.out.print(Couleur.ANSI_RESET);
             }
         }
     }
@@ -242,19 +245,17 @@ public class VillagePereNoel {
      *
      * @return le personnage choisi, ou {@code null} si le choix est invalide
      */
-    private Personnage choisirPersonnage() {
-        List<Personnage> personnageAChoisir = new ArrayList<>();
-        for (Batiment b : batimentsActuels) personnageAChoisir.addAll(b.getPersonnages());
-        for (int i = 0; i < personnageAChoisir.size(); i++) {
-            System.out.println(i + ") " + personnageAChoisir.get(i));
+    private Personnage choisirPersonnage(Batiment b) {
+        for (int i = 0; i < b.getPersonnages().size(); i++) {
+            System.out.println(i + ") " + b.getPersonnages().get(i));
         }
         System.out.print("Numéro du personnage : ");
         int choix = lireEntier();
-        if (choix < 0 || choix >= personnageAChoisir.size()) {
-            System.out.println("Choix invalide");
+        if (choix < 0 || choix >= b.getPersonnages().size()) {
+            System.out.println(Couleur.ANSI_RED + "Choix invalide" + Couleur.ANSI_RESET);
             return null;
         }
-        return personnageAChoisir.get(choix);
+        return b.getPersonnages().get(choix);
     }
     // Méthodes associées au menu/IHM
 
@@ -267,8 +268,8 @@ public class VillagePereNoel {
     private void tourPereNoel(int actionsMax) {
 //      Scanner scanner = new Scanner(System.in);
         for (int i = 0; i < actionsMax; i++) {
-            System.out.println("Action " + (i + 1) + "/" + actionsMax
-                    + " : 1) examiner  2) demander entretien  3) transferer  0) finir le tour");
+            System.out.println("\n" + Couleur.ANSI_GREEN_BACKGROUND + " > " + Couleur.ANSI_RESET
+                    + Couleur.ANSI_GREEN + " Action " + (i + 1) + "/" + actionsMax + " : 1) examiner  2) demander entretien  3) transferer  0) finir le tour" + Couleur.ANSI_RESET);
             int choix = scanner.nextInt();
             if (choix == 0) break;
             switch (choix) {
@@ -282,18 +283,16 @@ public class VillagePereNoel {
                     if (b != null) System.out.println(pereNoel.demanderEntretien(b));
                 }
                 case 3 -> {
-                    Personnage p = choisirPersonnage();
+                    System.out.println("Bâtiment source :");
+                    Batiment source = choisirBatiment();
+                    if (source == null) break;
+                    Personnage p = choisirPersonnage(source);
                     if (p == null) break;
-                    Batiment source = trouverBatimentDePersonnage(p);
-                    if (source == null) {
-                        System.out.println("Personnage introuvable");
-                        break;
-                    }
                     System.out.println("Bâtiment de destination :");
                     Batiment destination = choisirBatiment();
                     if (destination != null) pereNoel.transfererPersonnage(p, source, destination);
                 }
-                default -> System.out.println("Choix invalide");
+                default -> System.out.println(Couleur.ANSI_RED + "Choix invalide" + Couleur.ANSI_RESET);
 
             }
         }
@@ -339,7 +338,7 @@ public class VillagePereNoel {
         final int ACTIONS_PAR_TOUR = 3;
 
         for (int tour = 1; tour <= NB_TOURS; tour++) {
-            System.out.println("===>> Tour " + tour + " <<===");
+            System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + " <<===" + Couleur.ANSI_RESET);
 
             village.reinitialiserEtatsTemporaires();
             village.modifierEtatPersonnages();

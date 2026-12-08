@@ -2,6 +2,7 @@ package personnages;
 
 import batiments.Batiment;
 import nourritures.Nourritures;
+import _systeme.Couleur;
 
 public abstract class Personnage {
 
@@ -87,7 +88,7 @@ public abstract class Personnage {
      * Fait émettre un son : le personnage devient bruyant.
      */
     public void emettreSon() {
-        System.out.println(this + " emmets un son...");
+        System.out.println(this + Couleur.ANSI_PURPLE + " emmets un son..." + Couleur.ANSI_RESET);
         this.setBruyant(true);
     }
 
@@ -229,6 +230,6 @@ public abstract class Personnage {
     public abstract void percevoirFarce();
 
     public String toString() {
-        return this.getClass().getSimpleName();
+        return Couleur.ANSI_BLUE + this.getClass().getSimpleName() + Couleur.ANSI_RESET;
     }
 }
