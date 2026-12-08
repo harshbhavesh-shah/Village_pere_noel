@@ -49,7 +49,7 @@ public final class PereNoel {
         sb.append("\n--Personnage présents");
         int i = 0;
         for(Personnage p : batiment.getPersonnages()){
-            sb.append(String.format("\n    (%d) %s - Fatigue = %d - Faim = %d",i,p,p.getFatigue(),p.getFaim()));
+            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(),p.getFaim()));
             i++;
         }
         return sb.toString();
