@@ -27,12 +27,16 @@ public class TourHorloge extends Batiment{
     }
 
     public void analyser(List<Batiment> batiments){
+        System.out.println(String.format(Couleur.ANSI_CYAN + "Quantité de magie : %d - Heure : %tT" + Couleur.ANSI_RESET, compterMagie(batiments) , LocalTime.now()));
+    }
+
+    public int compterMagie(List<Batiment> batiments) {
         int magieTotale = 0;
-        for(Batiment b: batiments){
-            for(Personnage p: b.getPersonnages()){
+        for (Batiment b : batiments) {
+            for (Personnage p : b.getPersonnages()) {
                 magieTotale += p.getMagie();
             }
         }
-        System.out.println(String.format(Couleur.ANSI_CYAN + "Quantité de magie : %d - Heure : %tT" + Couleur.ANSI_RESET, magieTotale , LocalTime.now()));
+        return magieTotale;
     }
 }

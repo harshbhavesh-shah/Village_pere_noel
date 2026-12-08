@@ -357,6 +357,14 @@ public class VillagePereNoel {
             village.tourPereNoel(ACTIONS_PAR_TOUR);
 
             Thread.sleep(1000); //arrêt d'une seconde entre iterations
+
+            // Check victoire / défaite
+            int magieTotale = horloge.compterMagie(village.batimentsActuels);
+            if(magieTotale < 30){
+                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + magieTotale + "<30) - Vous avez Perdu !"); break;
+            } else if(magieTotale > 300){
+                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + magieTotale + ">300) - Vous avez Gagné !"); break;
+            }
         }
     }
 }
