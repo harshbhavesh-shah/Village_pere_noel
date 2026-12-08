@@ -70,3 +70,4 @@ class Lycanthrope {
             this.forme = forme.LOUP;
         }
     }
+}
