@@ -87,6 +87,7 @@ public abstract class Personnage {
      * Fait émettre un son : le personnage devient bruyant.
      */
     public void emettreSon() {
+        System.out.println(this + " emmets un son...");
         this.setBruyant(true);
     }
 
