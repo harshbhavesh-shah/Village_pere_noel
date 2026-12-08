@@ -50,9 +50,9 @@ public class VillagePereNoel {
         this.batimentsActuels = new ArrayList<>();
     }
 
-//    public void ajouterBatiment(Batiment b) {
-//        batimentsActuels.add(b);
-//    }
+    public void ajouterBatiment(Batiment b) {
+        batimentsActuels.add(b);
+    }
 
     /**
      *  Calcule le nombre de totaux de personnages présents au village du Père Noël.
@@ -273,8 +273,7 @@ public class VillagePereNoel {
             if (choix == 0) break;
             switch (choix) {
 
-                //TODO A modifier selon IHM, règles et comportement attendus du jeu.
-                 case 1 -> {
+                case 1 -> {
                     Batiment b = choisirBatiment();
                     if (b != null) System.out.println(pereNoel.examinerBatiment(b));
                 }
@@ -309,42 +308,35 @@ public class VillagePereNoel {
     public static void main(String[] args) throws InterruptedException {
         VillagePereNoel village = new VillagePereNoel(1000, 50);
 
-        // TODO:
-        //  1- Créer de nouveaux bâtiments et de nouveaux personnages pour les ajouter au village :
-        //  autant que souhaité, conformément aux règles à appliquer au jeu.
-        //  2- Completer les paramètres selon les règles de jeu.
-        //  Par exemple:
-        // --- Batiments ---
-//        Chalet chalet = new Chalet(/* ... */);
-//        Enclos enclos = new Enclos(/* ... */);
-//        Confiserie confiserie = new Confiserie(/* ... */);
-//        Atelier atelier = new Atelier(10,10);
-//        BureauDePoste poste = new BureauDePoste(/* ... */);
-//        Ecole ecole = new Ecole(/* ... */);
-//        Boutique boutique = new Boutique(/* ... */);
-//        AireDeJeu aire = new AireDeJeu(/* ... */);
-//        Reserve reserve = new Reserve(100, 50);
-//        MaisonPN maisonPN = new MaisonPN(/* ... */);
-//        TourHorloge tour = new TourHorloge(/* ... */);
-//
-//        for (Batiment b : List.of(chalet, enclos, confiserie, atelier, poste,
-//                ecole, boutique, aire, reserve /*, ... */)) {
-//            village.ajouterBatiment(b);
-//        }
-//
-//        // --- Personnages (nom, sexe, age, faim, fatigue, magie) ---
-//        atelier.rejoindre(new Lutin("Pixel", "M", 120, 0, 0, 10));
-//        poste.rejoindre(new Elfe("Elwen", "F", 200, 0, 0, 12));
-//        atelier.rejoindre(new Fee("Aurora", "F", 90, 0, 0, 15));
-//        aire.rejoindre(new Enfant("Léo", "M", 8, 0, 0, 5));
-//
-//        enclos.rejoindre(new Renne("Rudolph", "M", 6, 0, 0, 8));
-//        ecole.rejoindre(new Lycanthrope("Fenrir", "M", 40, 0, 0, 6));
-//        aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2, 0, 0, 7));
-//        ecole.rejoindre(new Esprit("Boreas", "M", 500, 0, 0, 20));
+        Chalet chalet = new Chalet(200,10,"M");
+        Enclos enclos = new Enclos(100,5, Renne.class);
+        Confiserie confiserie = new Confiserie(50,5);
+        Atelier atelier = new Atelier(50,10);
+        BureauDePoste poste = new BureauDePoste(30,3);
+        Ecole ecole = new Ecole(1000,30);
+        Boutique boutique = new Boutique(80,10);
+        AireDeJeu aire = new AireDeJeu(150,20);
+        Reserve reserve = new Reserve(100, 50);
+        MaisonPN maisonPN = new MaisonPN(50);
+        TourHorloge horloge = new TourHorloge(20);
 
-//        final int NB_TOURS = 20;
-//        final int ACTIONS_PAR_TOUR = 3;
+        for (Batiment b : List.of(chalet, enclos, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
+            village.ajouterBatiment(b);
+        }
+
+        // --- Personnages (nom, sexe, age) ---
+        atelier.rejoindre(new Lutin("Pixel", "M", 120));
+        poste.rejoindre(new Elfe("Elwen", "F", 200));
+        atelier.rejoindre(new Fee("Aurora", "F", 90));
+        aire.rejoindre(new Enfant("Léo", "M", 8));
+
+        enclos.rejoindre(new Renne("Rudolph", "M", 6));
+        ecole.rejoindre(new Lycanthrope("Fenrir", "M", 40));
+        aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2));
+        ecole.rejoindre(new Esprit("Boreas", "M", 500));
+
+        final int NB_TOURS = 20;
+        final int ACTIONS_PAR_TOUR = 3;
 
         for (int tour = 1; tour <= NB_TOURS; tour++) {
             System.out.println("===>> Tour " + tour + " <<===");
