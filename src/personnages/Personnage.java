@@ -84,10 +84,10 @@ public abstract class Personnage {
         fatigue += valeur;
     }
     public void diminuerFaim(int valeur){
-        faim -= valeur;
+        faim = Math.max(0, faim - valeur);
     }
     public void diminuerFatigue(int valeur){
-        fatigue -= valeur;
+        fatigue = Math.max(0, fatigue - valeur);
     }
     public abstract void percevoirFarce();
 }
