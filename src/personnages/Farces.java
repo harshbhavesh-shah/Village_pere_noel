@@ -8,10 +8,20 @@ public enum Farces {
 
     private final String description;
 
+    /**
+     * Définit une farce.
+     *
+     * @param description le texte affiché quand la farce est faite
+     */
     Farces(String description) {
         this.description = description;
     }
 
+    /**
+     * Donne la description de la farce.
+     *
+     * @return la description
+     */
     public String getDescription() {
         return description;
     }

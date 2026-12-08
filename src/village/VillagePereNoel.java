@@ -37,6 +37,12 @@ public class VillagePereNoel {
 
     private static final Random random = new Random();
 
+    /**
+     * Construit un village sans bâtiment.
+     *
+     * @param superficieMax la superficie maximale du village
+     * @param capaciteMax la capacité d'accueil maximale
+     */
     public VillagePereNoel(double superficieMax, int capaciteMax) {
         this.pereNoel = PereNoel.getInstance();
         this.superficieMax = superficieMax;
@@ -50,6 +56,8 @@ public class VillagePereNoel {
 
     /**
      *  Calcule le nombre de totaux de personnages présents au village du Père Noël.
+     *
+     * @return le nombre total de personnages
      */
     public int calculerNombrePersonnages() {
         int totalPersonnages = 0;
@@ -183,6 +191,11 @@ public class VillagePereNoel {
     // Ajouter boucles où neccesaires pour ressayer et gestion des exceptions, etc.
     private final Scanner scanner = new Scanner(System.in);
 
+    /**
+     * Lit un entier au clavier, en redemandant tant que la saisie est invalide.
+     *
+     * @return l'entier saisi
+     */
     private int lireEntier() {
         while (true) {
             try {
@@ -193,6 +206,11 @@ public class VillagePereNoel {
         }
     }
 
+    /**
+     * Demande à l'utilisateur de choisir un bâtiment.
+     *
+     * @return le bâtiment choisi, ou {@code null} si le choix est invalide
+     */
     private Batiment choisirBatiment() {
         for (int i = 0; i < batimentsActuels.size(); i++) {
             System.out.println(i + ") " + batimentsActuels.get(i));
@@ -206,6 +224,12 @@ public class VillagePereNoel {
         return batimentsActuels.get(choix);
     }
 
+    /**
+     * Cherche le bâtiment où se trouve un personnage.
+     *
+     * @param p le personnage recherché
+     * @return le bâtiment, ou {@code null} si le personnage est introuvable
+     */
     private Batiment trouverBatimentDePersonnage(Personnage p) {
         for (Batiment b : batimentsActuels) {
             if (b.getPersonnages().contains(p)) return b;
@@ -213,6 +237,11 @@ public class VillagePereNoel {
         return null;
     }
 
+    /**
+     * Demande à l'utilisateur de choisir un personnage.
+     *
+     * @return le personnage choisi, ou {@code null} si le choix est invalide
+     */
     private Personnage choisirPersonnage() {
         List<Personnage> personnageAChoisir = new ArrayList<>();
         for (Batiment b : batimentsActuels) personnageAChoisir.addAll(b.getPersonnages());
@@ -232,6 +261,8 @@ public class VillagePereNoel {
     /**
      *  Passer la main au Père Noël (et donc à l’utilisateur) pour qu'il s'occupe du village du Père
      *  Noël (son nombre d’actions par intervalle est limité).
+     *
+     * @param actionsMax le nombre maximal d'actions du tour
      */
     private void tourPereNoel(int actionsMax) {
 //      Scanner scanner = new Scanner(System.in);
@@ -269,6 +300,12 @@ public class VillagePereNoel {
         }
     }
 
+    /**
+     * Lance la simulation du village, tour par tour.
+     *
+     * @param args les arguments de la ligne de commande (non utilisés)
+     * @throws InterruptedException si la pause entre deux tours est interrompue
+     */
     public static void main(String[] args) throws InterruptedException {
         VillagePereNoel village = new VillagePereNoel(1000, 50);
 

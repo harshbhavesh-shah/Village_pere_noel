@@ -7,9 +7,17 @@ public final class PereNoel {
 
     private static final PereNoel SINGLE_INSTANCE_PERE_NOEL= new PereNoel();
 
+    /**
+     * Constructeur privé : il n'existe qu'un seul Père Noël.
+     */
     private PereNoel(){
     }
 
+    /**
+     * Donne l'unique instance du Père Noël.
+     *
+     * @return le Père Noël
+     */
     public static PereNoel getInstance() {
         return SINGLE_INSTANCE_PERE_NOEL;
     }
@@ -24,10 +32,12 @@ public final class PereNoel {
 //    }
 
 
-//    /** Examine un bâtiment (en affichant les caractéristiques du bâtiment ainsi ses personnages).
-//     * @param batiment
-//     * @return String
-//     */
+    /**
+     * Examine un bâtiment (en affichant les caractéristiques du bâtiment ainsi ses personnages).
+     *
+     * @param batiment le bâtiment à examiner
+     * @return la description du bâtiment et de ses personnages
+     */
     public String examinerBatiment(Batiment batiment){
         StringBuilder sb = new StringBuilder();
         sb.append("Batiment ").append(batiment.getClass().getSimpleName());
@@ -36,10 +46,12 @@ public final class PereNoel {
         return sb.toString();
     }
 
-//    /** Demande l’entretien d’un bâtiment.
-//     * @param batiment
-//     * @return String
-//     */
+    /**
+     * Demande l’entretien d’un bâtiment.
+     *
+     * @param batiment le bâtiment à entretenir
+     * @return un message indiquant si le bâtiment a été nettoyé
+     */
     public String demanderEntretien(Batiment batiment){
         System.out.printf("Il faut entretenir le batiment " + batiment + " svp!");
         if (batiment.seEntretenir()){
@@ -50,6 +62,13 @@ public final class PereNoel {
         return "Le batiment " + batiment + " n'est pas sale ou est vide";
     }
 
+    /**
+     * Transfère un personnage d'un bâtiment à un autre, s'il y est admis.
+     *
+     * @param p le personnage à transférer
+     * @param source le bâtiment de départ
+     * @param destination le bâtiment d'arrivée
+     */
     public void transfererPersonnage(Personnage p, Batiment source, Batiment destination) {
         if (destination.peutAccueillir(p)) {
             source.retirerPersonnage(p);

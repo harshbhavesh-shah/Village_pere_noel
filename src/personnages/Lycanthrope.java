@@ -1,10 +1,20 @@
 package personnages;
 
 public class Lycanthrope extends Creature implements EtreFantastique{
+    /**
+     * Construit un lycanthrope.
+     *
+     * @param nom le nom du personnage
+     * @param sexe le sexe du personnage
+     * @param age l'âge du personnage
+     */
     public Lycanthrope(String nom, String sexe, int age) {
         super(nom, sexe, age, 0, 0, 10);
     }
 
+    /**
+     * Transforme le lycanthrope et augmente sa magie.
+     */
     @Override
     public void etreFantastique() {
         seMettreEnActivite();
@@ -12,6 +22,11 @@ public class Lycanthrope extends Creature implements EtreFantastique{
         System.out.println(getNom() + " se transforme en être fantastique.");
     }
 
+    /**
+     * Donne la dangerosité du lycanthrope, supérieure aux autres créatures.
+     *
+     * @return le coefficient de dangerosité
+     */
     @Override
     public double getDangerosite() { return 1.5; }
 }

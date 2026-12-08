@@ -6,19 +6,42 @@ public abstract class Humanoide extends Personnage{
     private static final int GAINM = 2;
     private static final int FATIGUEGAIN = 1;
 
+    /**
+     * Construit un humanoïde, qui n'est pas au travail.
+     *
+     * @param nom le nom du personnage
+     * @param sexe le sexe du personnage
+     * @param age l'âge du personnage
+     * @param faim le niveau de faim initial
+     * @param fatigue le niveau de fatigue initial
+     * @param magie le niveau de magie de Noël initial
+     */
     public Humanoide(String nom, String sexe, int age, int faim, int fatigue, int magie) {
         super(nom, sexe, age, faim, fatigue, magie);
         this.auTravail = false;
     }
 
+    /**
+     * Indique si l'humanoïde travaille.
+     *
+     * @return {@code true} s'il est au travail
+     */
     public boolean estAuTravail() {
         return auTravail;
     }
 
+    /**
+     * Modifie l'état de travail.
+     *
+     * @param auTravail {@code true} si l'humanoïde travaille
+     */
     public void setTravail(boolean auTravail) {
         this.auTravail = auTravail;
     }
 
+    /**
+     * Réagit à une farce : la magie augmente si l'humanoïde ne travaille pas.
+     */
     @Override
     public void percevoirFarce() {
         if (!estAuTravail()) {
@@ -29,6 +52,11 @@ public abstract class Humanoide extends Personnage{
         }
     }
     
+    /**
+     * Fait travailler l'humanoïde s'il n'est pas trop fatigué : sa magie et sa fatigue augmentent.
+     *
+     * @return {@code true} s'il a travaillé, {@code false} s'il est trop fatigué
+     */
     protected boolean executerTravail() {
         if (getFatigue() > FATIGUEMAX) {
             setTravail(false);
@@ -43,6 +71,9 @@ public abstract class Humanoide extends Personnage{
         return true;
     }
 
+    /**
+     * Déplace l'humanoïde, qui quitte alors son travail.
+     */
     @Override
     public void seDeplacer() {
         super.seDeplacer();
