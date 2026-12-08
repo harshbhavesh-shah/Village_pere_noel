@@ -10,6 +10,9 @@ import personnages.Lutin;
 import personnages.Personnage;
 import personnages.Renne;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -106,24 +109,50 @@ class BatimentTest {
         }
 
         @Test
-        @DisplayName("Sans catégorie autorisée, personne ne peut rejoindre")
+        @DisplayName("Sans catégorie autorisée, seul le type est vérifié")
         void testSansCategorie() {
             ouvrir(batiment, null, Elfe.class);
-            assertRefuse(elfe);
+            assertRefuse(lutin);
+            assertTrue(batiment.rejoindre(elfe));
         }
 
         @Test
-        @DisplayName("Sans types autorisés, personne ne peut rejoindre")
+        @DisplayName("Sans types autorisés, seule la catégorie est vérifiée")
         void testSansTypes() {
             batiment.setCategorieAutorise(Humanoide.class);
-            assertRefuse(elfe);
+            assertRefuse(renne);
+            assertTrue(batiment.rejoindre(elfe));
         }
 
         @Test
-        @DisplayName("Avec une liste de types vide, personne ne peut rejoindre")
+        @DisplayName("Une liste de types vide ne restreint pas les types")
         void testTypesVides() {
             ouvrir(batiment, Humanoide.class);
-            assertRefuse(elfe);
+            assertTrue(batiment.rejoindre(elfe));
+            assertTrue(batiment.rejoindre(lutin));
+        }
+
+        @Test
+        @DisplayName("Sans aucune restriction, tout personnage peut rejoindre")
+        void testSansRestriction() {
+            assertTrue(batiment.rejoindre(elfe));
+            assertTrue(batiment.rejoindre(renne));
+        }
+
+        @Test
+        @DisplayName("Un refus affiche un message d'erreur")
+        void testMessageDeRefus() {
+            batiment.setCategorieAutorise(Humanoide.class);
+
+            String erreurs = erreursDe(() -> assertRefuse(renne));
+
+            assertTrue(erreurs.contains("Erreur: " + renne + " ne peut rejoindre "));
+        }
+
+        @Test
+        @DisplayName("Une entrée acceptée n'affiche aucune erreur")
+        void testSansMessage() {
+            assertEquals("", erreursDe(() -> assertTrue(batiment.rejoindre(elfe))));
         }
 
         @Test

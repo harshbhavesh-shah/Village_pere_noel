@@ -2,7 +2,6 @@ package personnages;
 
 import nourritures.Nourritures;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -102,7 +101,6 @@ class PersonnageTest {
     }
 
     @Test
-    @Disabled("Bogue : seReposer retire 2 même s'il ne reste que 1 de fatigue (résultat -1)")
     @DisplayName("La fatigue ne descend pas sous 0")
     void testFatigueMinimale() {
         personnage.augmenterFatigue(1);
@@ -138,7 +136,6 @@ class PersonnageTest {
     }
 
     @Test
-    @Disabled("Bogue : une nourriture plus nutritive que la faim restante rend la faim négative")
     @DisplayName("La faim ne descend pas sous 0")
     void testFaimMinimale() {
         personnage.augmenterFaim(1);

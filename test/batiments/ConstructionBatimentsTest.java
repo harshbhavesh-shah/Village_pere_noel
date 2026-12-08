@@ -1,6 +1,5 @@
 package batiments;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import personnages.Humanoide;
@@ -67,7 +66,6 @@ class ConstructionBatimentsTest {
     }
 
     @Test
-    @Disabled("Bogue connu : l'enclos ne définit pas de catégorie autorisée, donc rejoindre refuse tout le monde")
     @DisplayName("Un renne peut rejoindre un enclos à rennes")
     void testRenneRejointEnclos() {
         Enclos enclos = new Enclos(250, 8, Renne.class);
@@ -75,7 +73,6 @@ class ConstructionBatimentsTest {
     }
 
     @Test
-    @Disabled("À compléter (TODO de Batiment) : aucun type autorisé n'est défini, donc rejoindre refuse tout le monde")
     @DisplayName("Un lutin peut rejoindre un atelier")
     void testLutinRejointAtelier() {
         assertTrue(new Atelier(400, 30).rejoindre(new Lutin("Fizzy", "M", 80)));

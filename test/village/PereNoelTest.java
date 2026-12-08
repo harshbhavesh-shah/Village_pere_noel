@@ -6,6 +6,7 @@ import batiments.Proprete;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import personnages.Elfe;
+import personnages.Fee;
 import personnages.Humanoide;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -81,7 +82,8 @@ class PereNoelTest {
     void testTransfertRefuse() {
         Elfe elfe = new Elfe("Bernard", "M", 350);
         Atelier source = installer(new Atelier(400, 30), elfe);
-        Boutique destination = new Boutique(100, 10);
+        // la boutique n'admet que les fées : le transfert de l'elfe doit être refusé
+        Boutique destination = ouvrir(new Boutique(100, 10), Humanoide.class, Fee.class);
 
         String sortie = capturer(() -> pereNoel.transfererPersonnage(elfe, source, destination));
 
