@@ -42,7 +42,10 @@ public final class PereNoel {
         StringBuilder sb = new StringBuilder();
         sb.append("Batiment : ");
         sb.append(batiment);
-        sb.append("\n  Personnage présents --- ");
+        sb.append("\n--Propriétés");
+        sb.append(String.format("\n    Capacité : %d/%d", batiment.getPersonnages().size(), batiment.getCapacite()));
+        sb.append("\n    Propreté : " + batiment.getDegreProprete());
+        sb.append("\n--Personnage présents");
         int i = 0;
         for(Personnage p : batiment.getPersonnages()){
             sb.append(String.format("\n    (%d) %s - Fatigue = %d - Faim = %d",i,p,p.getFatigue(),p.getFaim()));
@@ -58,7 +61,6 @@ public final class PereNoel {
      * @return un message indiquant si le bâtiment a été nettoyé
      */
     public String demanderEntretien(Batiment batiment){
-        System.out.printf("Il faut entretenir le batiment " + batiment + " svp!");
         if (batiment.seEntretenir()){
             //augmente la propreté par le degréDePropreté suivant dans l'enum
             // et return true si le bâtiment était nettoyé
