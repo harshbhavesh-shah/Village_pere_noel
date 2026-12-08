@@ -54,7 +54,14 @@ class ChaletTest {
     @DisplayName("Les règles d'accès communes s'appliquent aussi au chalet")
     void testReglesCommunes() {
         assertFalse(chaletMasculin.rejoindre(new Lutin("Fizzy", "M", 80)));
-        assertFalse(new Chalet(120, 6, "M").rejoindre(elfeMasculin));
         assertTrue(chaletMasculin.getPersonnages().isEmpty());
+    }
+
+    @Test
+    @DisplayName("Sans restriction définie, seul le sexe est vérifié")
+    void testSansRestriction() {
+        Chalet chalet = new Chalet(120, 6, "M");
+        assertFalse(chalet.rejoindre(elfeFeminin));
+        assertTrue(chalet.rejoindre(elfeMasculin));
     }
 }
