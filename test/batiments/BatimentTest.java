@@ -10,7 +10,10 @@ import personnages.Lutin;
 import personnages.Personnage;
 import personnages.Renne;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
+import static support.Peuplement.ouvrir;
 
 @DisplayName("Tests unitaires pour la classe Batiment")
 class BatimentTest {
@@ -20,13 +23,8 @@ class BatimentTest {
     private Lutin lutin;
     private Renne renne;
 
-    @SafeVarargs
-    private static Class<? extends Personnage>[] types(Class<? extends Personnage>... types) {
-        return types;
-    }
-
-    private static Batiment nouveauBatiment() {
-        return new Batiment(150, 20, Proprete.bon) {
+    private static Batiment nouveauBatiment(int capacite) {
+        return new Batiment(150, capacite, Proprete.bon) {
             @Override
             public void executerActivites() {
             }
@@ -35,7 +33,7 @@ class BatimentTest {
 
     @BeforeEach
     void setUp() {
-        batiment = nouveauBatiment();
+        batiment = nouveauBatiment(20);
         elfe = new Elfe("Buddy", "M", 30);
         lutin = new Lutin("Barnabé", "M", 25);
         renne = new Renne("Comète", "F", 4);
@@ -51,6 +49,7 @@ class BatimentTest {
             assertEquals(150, batiment.getSuperficie());
             assertEquals(20, batiment.getCapacite());
             assertEquals(Proprete.bon, batiment.getDegreProprete());
+            assertTrue(batiment.getPersonnages().isEmpty());
         }
 
         @Test
@@ -61,91 +60,173 @@ class BatimentTest {
         }
 
         @Test
-        @DisplayName("setDegreProprete modifie le degré de propreté")
-        void testSetDegreProprete() {
+        @DisplayName("Les setters modifient la propreté, la catégorie et les types")
+        void testSetters() {
             batiment.setDegreProprete(Proprete.mauvais);
+            ouvrir(batiment, Humanoide.class, Elfe.class, Lutin.class);
+
             assertEquals(Proprete.mauvais, batiment.getDegreProprete());
-        }
-
-        @Test
-        @DisplayName("setCategorieAutorise modifie la catégorie autorisée")
-        void testSetCategorieAutorise() {
-            batiment.setCategorieAutorise(Humanoide.class);
             assertEquals(Humanoide.class, batiment.getCategorieAutorise());
-        }
-
-        @Test
-        @DisplayName("setTypesAutorise modifie les types autorisés")
-        void testSetTypesAutorise() {
-            Class<? extends Personnage>[] autorises = types(Elfe.class, Lutin.class);
-            batiment.setTypesAutorise(autorises);
-            assertArrayEquals(autorises, batiment.getTypesAutorise());
-        }
-
-        @Test
-        @DisplayName("Un nouveau bâtiment a une liste de personnages vide")
-        void testListeVideParDefaut() {
-            assertNotNull(batiment.getPersonnages());
-            assertTrue(batiment.getPersonnages().isEmpty());
+            assertArrayEquals(new Class<?>[]{Elfe.class, Lutin.class}, batiment.getTypesAutorise());
         }
     }
 
     @Nested
-    @DisplayName("Méthode rejoindre(Personnage)")
-    class MethodeRejoindre {
+    @DisplayName("Méthodes peutAccueillir et rejoindre")
+    class Acces {
+
+        private void assertRefuse(Personnage p) {
+            assertFalse(batiment.peutAccueillir(p));
+            assertFalse(batiment.rejoindre(p));
+            assertFalse(batiment.getPersonnages().contains(p));
+            assertNull(p.getBatiment());
+        }
+
+        @Test
+        @DisplayName("Un personnage autorisé rejoint le bâtiment et le connaît")
+        void testRejoindreAutorise() {
+            ouvrir(batiment, Humanoide.class, Elfe.class);
+
+            assertTrue(batiment.peutAccueillir(elfe));
+            assertTrue(batiment.rejoindre(elfe));
+            assertEquals(List.of(elfe), batiment.getPersonnages());
+            assertSame(batiment, elfe.getBatiment());
+        }
 
         @Test
         @DisplayName("Sans catégorie autorisée, personne ne peut rejoindre")
         void testSansCategorie() {
-            batiment.setTypesAutorise(types(Elfe.class));
-            batiment.rejoindre(elfe);
-            assertTrue(batiment.getPersonnages().isEmpty());
+            ouvrir(batiment, null, Elfe.class);
+            assertRefuse(elfe);
         }
 
         @Test
-        @DisplayName("Un personnage dont la classe et le type sont autorisés rejoint le bâtiment")
-        void testRejoindreAutorise() {
-            batiment.setCategorieAutorise(Elfe.class);
-            batiment.setTypesAutorise(types(Elfe.class));
-            batiment.rejoindre(elfe);
-            assertEquals(1, batiment.getPersonnages().size());
-            assertTrue(batiment.getPersonnages().contains(elfe));
-        }
-
-        @Test
-        @DisplayName("Un personnage d'une autre catégorie est refusé")
-        void testCategorieDifferente() {
-            batiment.setCategorieAutorise(Elfe.class);
-            batiment.setTypesAutorise(types(Elfe.class, Renne.class));
-            batiment.rejoindre(renne);
-            assertTrue(batiment.getPersonnages().isEmpty());
-        }
-
-        @Test
-        @DisplayName("Un personnage de la bonne catégorie mais d'un type non autorisé est refusé")
-        void testTypeNonAutorise() {
-            batiment.setCategorieAutorise(Lutin.class);
-            batiment.setTypesAutorise(types(Elfe.class));
-            batiment.rejoindre(lutin);
-            assertTrue(batiment.getPersonnages().isEmpty());
+        @DisplayName("Sans types autorisés, personne ne peut rejoindre")
+        void testSansTypes() {
+            batiment.setCategorieAutorise(Humanoide.class);
+            assertRefuse(elfe);
         }
 
         @Test
         @DisplayName("Avec une liste de types vide, personne ne peut rejoindre")
         void testTypesVides() {
-            batiment.setCategorieAutorise(Elfe.class);
-            batiment.setTypesAutorise(types());
-            batiment.rejoindre(elfe);
-            assertTrue(batiment.getPersonnages().isEmpty());
+            ouvrir(batiment, Humanoide.class);
+            assertRefuse(elfe);
         }
 
         @Test
-        @DisplayName("Un elfe rejoint un bâtiment réservé aux humanoïdes")
-        void testCategorieParente() {
-            batiment.setCategorieAutorise(Humanoide.class);
-            batiment.setTypesAutorise(types(Elfe.class));
+        @DisplayName("Un personnage d'une autre catégorie est refusé")
+        void testCategorieDifferente() {
+            ouvrir(batiment, Humanoide.class, Elfe.class, Renne.class);
+            assertRefuse(renne);
+        }
+
+        @Test
+        @DisplayName("Un personnage d'un type non autorisé est refusé")
+        void testTypeNonAutorise() {
+            ouvrir(batiment, Humanoide.class, Elfe.class);
+            assertRefuse(lutin);
+        }
+
+        @Test
+        @DisplayName("Un personnage déjà présent n'est pas ajouté deux fois")
+        void testDoublon() {
+            ouvrir(batiment, Humanoide.class, Elfe.class);
             batiment.rejoindre(elfe);
-            assertTrue(batiment.getPersonnages().contains(elfe));
+
+            assertFalse(batiment.rejoindre(elfe));
+            assertEquals(1, batiment.getPersonnages().size());
+        }
+
+        @Test
+        @DisplayName("Un bâtiment plein refuse les nouveaux arrivants")
+        void testCapacite() {
+            batiment = ouvrir(nouveauBatiment(1), Humanoide.class, Elfe.class, Lutin.class);
+            batiment.rejoindre(elfe);
+
+            assertRefuse(lutin);
+            assertEquals(1, batiment.getPersonnages().size());
+        }
+    }
+
+    @Nested
+    @DisplayName("Méthode retirerPersonnage")
+    class Retrait {
+
+        @Test
+        @DisplayName("Le personnage retiré n'a plus de bâtiment")
+        void testRetrait() {
+            ouvrir(batiment, Humanoide.class, Elfe.class);
+            batiment.rejoindre(elfe);
+
+            batiment.retirerPersonnage(elfe);
+
+            assertTrue(batiment.getPersonnages().isEmpty());
+            assertNull(elfe.getBatiment());
+        }
+
+        @Test
+        @DisplayName("Retirer un absent ne modifie pas son bâtiment")
+        void testRetraitAbsent() {
+            Batiment autre = ouvrir(nouveauBatiment(5), Humanoide.class, Elfe.class);
+            autre.rejoindre(elfe);
+
+            batiment.retirerPersonnage(elfe);
+
+            assertSame(autre, elfe.getBatiment());
+        }
+
+        @Test
+        @DisplayName("Le retrait d'un ancien bâtiment conserve le bâtiment actuel")
+        void testRetraitAncienBatiment() {
+            Batiment nouveau = nouveauBatiment(5);
+            batiment.getPersonnages().add(elfe);
+            elfe.setBatiment(nouveau);
+
+            batiment.retirerPersonnage(elfe);
+
+            assertTrue(batiment.getPersonnages().isEmpty());
+            assertSame(nouveau, elfe.getBatiment());
+        }
+    }
+
+    @Nested
+    @DisplayName("Propreté et entretien")
+    class Entretien {
+
+        @Test
+        @DisplayName("augmenterSalete baisse la propreté d'un niveau")
+        void testSalir() {
+            batiment.augmenterSalete();
+            assertEquals(Proprete.correct, batiment.getDegreProprete());
+        }
+
+        @Test
+        @DisplayName("Un bâtiment vide est nettoyé d'un niveau")
+        void testEntretien() {
+            batiment.setDegreProprete(Proprete.terrible);
+
+            assertTrue(batiment.seEntretenir());
+            assertEquals(Proprete.mauvais, batiment.getDegreProprete());
+        }
+
+        @Test
+        @DisplayName("Un bâtiment occupé n'est pas nettoyé")
+        void testOccupe() {
+            batiment.setDegreProprete(Proprete.mauvais);
+            batiment.getPersonnages().add(elfe);
+
+            assertFalse(batiment.seEntretenir());
+            assertEquals(Proprete.mauvais, batiment.getDegreProprete());
+        }
+
+        @Test
+        @DisplayName("Un bâtiment à la propreté excellente n'a pas besoin d'entretien")
+        void testDejaPropre() {
+            batiment.setDegreProprete(Proprete.excellent);
+
+            assertFalse(batiment.seEntretenir());
+            assertEquals(Proprete.excellent, batiment.getDegreProprete());
         }
     }
 }
