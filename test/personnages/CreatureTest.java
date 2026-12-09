@@ -51,9 +51,9 @@ class CreatureTest {
     @DisplayName("Un renne n'est ni fantastique, ni travailleur, ni divertissable")
     void testRenneSansInterface() {
         Renne renne = new Renne("Rodolphe", "M", 5);
-        assertFalse(renne instanceof EtreFantastique);
-        assertFalse(renne instanceof Travailler);
-        assertFalse(renne instanceof SeDivertir);
+        assertFalse(EtreFantastique.class.isInstance(renne));
+        assertFalse(PeutTravailler.class.isInstance(renne));
+        assertFalse(PeutSeDivertir.class.isInstance(renne));
     }
 
     @ParameterizedTest(name = "{0}")

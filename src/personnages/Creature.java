@@ -2,7 +2,7 @@ package personnages;
 
 import batiments.Batiment;
 
-public abstract class Creature extends Personnage {
+public abstract non-sealed class Creature extends Personnage {
     /**
      * Construit une créature.
      *

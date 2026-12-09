@@ -1,6 +1,6 @@
 package personnages;
 
-public class Elfe extends Humanoide implements Travailler{
+public final class Elfe extends Humanoide implements PeutTravailler{
     /**
      * Construit un elfe.
      *

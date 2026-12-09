@@ -1,6 +1,6 @@
 package personnages;
 
-public class Lycanthrope extends Creature implements EtreFantastique{
+public final class Lycanthrope extends Creature implements EtreFantastique{
     /**
      * Construit un lycanthrope.
      *

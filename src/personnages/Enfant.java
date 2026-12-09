@@ -1,6 +1,6 @@
 package personnages;
 
-public class Enfant extends Humanoide implements SeDivertir{
+public final class Enfant extends Humanoide implements PeutSeDivertir{
     /**
      * Construit un enfant.
      *

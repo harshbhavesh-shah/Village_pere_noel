@@ -1,6 +1,6 @@
 package personnages;
 
-public class Esprit extends Creature implements EtreFantastique{
+public final class Esprit extends Creature implements EtreFantastique{
     /**
      * Construit un esprit.
      *
