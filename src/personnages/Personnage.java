@@ -3,7 +3,7 @@ package personnages;
 import batiments.Batiment;
 import nourritures.Nourritures;
 
-public abstract class Personnage {
+public abstract sealed class Personnage permits Humanoide, Creature {
 
     private static final int RECUPERATION_REPOS = 2;
 

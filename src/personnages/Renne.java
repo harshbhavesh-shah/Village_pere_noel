@@ -1,6 +1,6 @@
 package personnages;
 
-public class Renne extends Creature {
+public final class Renne extends Creature {
     /**
      * Construit un renne.
      *

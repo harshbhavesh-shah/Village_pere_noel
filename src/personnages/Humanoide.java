@@ -1,6 +1,6 @@
 package personnages;
 
-public abstract class Humanoide extends Personnage{
+public abstract non-sealed class Humanoide extends Personnage{
     private boolean auTravail;
     public static final int FATIGUEMAX = 3;
     private static final int GAINM = 2;

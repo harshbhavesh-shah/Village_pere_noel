@@ -112,9 +112,9 @@ class HumanoideTest {
         @DisplayName("Un elfe sait travailler mais ne se divertit pas et n'est pas fantastique")
         void testInterfaces() {
             Elfe elfe = new Elfe("Bernard", "M", 350);
-            assertInstanceOf(Travailler.class, elfe);
-            assertFalse(elfe instanceof SeDivertir);
-            assertFalse(elfe instanceof EtreFantastique);
+            assertInstanceOf(PeutTravailler.class, elfe);
+            assertFalse(PeutSeDivertir.class.isInstance(elfe));
+            assertFalse(EtreFantastique.class.isInstance(elfe));
         }
 
         @Test
@@ -135,8 +135,8 @@ class HumanoideTest {
         @DisplayName("Un lutin travaille, se divertit et est fantastique")
         void testInterfaces() {
             Lutin lutin = new Lutin("Fizzy", "M", 80);
-            assertInstanceOf(Travailler.class, lutin);
-            assertInstanceOf(SeDivertir.class, lutin);
+            assertInstanceOf(PeutTravailler.class, lutin);
+            assertInstanceOf(PeutSeDivertir.class, lutin);
             assertInstanceOf(EtreFantastique.class, lutin);
         }
 
@@ -232,9 +232,9 @@ class HumanoideTest {
         @DisplayName("Une fée travaille et est fantastique mais ne se divertit pas")
         void testInterfaces() {
             Fee fee = new Fee("Clochette", "F", 120);
-            assertInstanceOf(Travailler.class, fee);
+            assertInstanceOf(PeutTravailler.class, fee);
             assertInstanceOf(EtreFantastique.class, fee);
-            assertFalse(fee instanceof SeDivertir);
+            assertFalse(PeutSeDivertir.class.isInstance(fee));
         }
 
         @Test
@@ -263,9 +263,9 @@ class HumanoideTest {
         @DisplayName("Un enfant se divertit mais ne travaille pas")
         void testInterfaces() {
             Enfant enfant = new Enfant("Léa", "F", 8);
-            assertInstanceOf(SeDivertir.class, enfant);
-            assertFalse(enfant instanceof Travailler);
-            assertFalse(enfant instanceof EtreFantastique);
+            assertInstanceOf(PeutSeDivertir.class, enfant);
+            assertFalse(PeutTravailler.class.isInstance(enfant));
+            assertFalse(EtreFantastique.class.isInstance(enfant));
         }
 
         @Test

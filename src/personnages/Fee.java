@@ -1,6 +1,6 @@
 package personnages;
 
-public class Fee extends Humanoide implements EtreFantastique, Travailler{
+public final class Fee extends Humanoide implements EtreFantastique, PeutTravailler{
 
     /**
      * Construit une fée.

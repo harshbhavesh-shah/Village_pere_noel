@@ -2,7 +2,7 @@ package personnages;
 
 import nourritures.Nourritures;
 
-public class BonshommeDeNeige extends Creature implements EtreFantastique{
+public final class BonshommeDeNeige extends Creature implements EtreFantastique{
     /**
      * Construit un bonhomme de neige.
      *

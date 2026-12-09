@@ -3,7 +3,7 @@ package personnages;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class Lutin extends Humanoide implements EtreFantastique, SeDivertir, Travailler{
+public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDivertir, PeutTravailler{
 
     private static final double PROBABILITE_FARCE = 0.1;
     private static final Random RANDOM = new Random();
