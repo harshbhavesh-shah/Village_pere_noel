@@ -340,9 +340,6 @@ public class VillagePereNoel {
         aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2));
         ecole.rejoindre(new Esprit("Boreas", "M", 500));
 
-        final int NB_TOURS = 20;
-        final int ACTIONS_PAR_TOUR = 3;
-
         for (int tour = 1; tour <= NB_TOURS; tour++) {
             System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + " <<===" + Couleur.ANSI_RESET);
 
