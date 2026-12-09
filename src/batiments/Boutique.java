@@ -2,7 +2,7 @@ package batiments;
 
 import personnages.Humanoide;
 import personnages.Personnage;
-import personnages.SeDivertir;
+import personnages.PeutSeDivertir;
 
 public class Boutique extends Batiment{
     /**
@@ -22,7 +22,7 @@ public class Boutique extends Batiment{
     @Override
     public void executerActivites() {
         for (Personnage personnage : getPersonnages()) {
-            if (personnage instanceof SeDivertir persoDivertissable) {
+            if (personnage instanceof PeutSeDivertir persoDivertissable) {
                 persoDivertissable.seDivertir();
             }
         }

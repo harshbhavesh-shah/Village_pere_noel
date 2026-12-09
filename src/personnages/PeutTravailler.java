@@ -1,6 +1,6 @@
 package personnages;
 
-public interface Travailler{
+public interface PeutTravailler{
     /**
      * Fait travailler le personnage.
      */

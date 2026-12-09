@@ -1,6 +1,6 @@
 package personnages;
 
-public interface SeDivertir{
+public interface PeutSeDivertir{
     /**
      * Fait se divertir le personnage.
      */
