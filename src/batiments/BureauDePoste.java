@@ -20,7 +20,7 @@ public class BureauDePoste extends Batiment{
     @Override
     public void executerActivites() {
         for (Personnage personnage : getPersonnages()) {
-            if (personnage instanceof Travailler persoTravailleur) {
+            if (personnage instanceof PeutTravailler persoTravailleur) {
                 if (persoTravailleur instanceof Elfe) {
                     persoTravailleur.travailler();
                 }

@@ -1,7 +1,6 @@
 package batiments;
 
 import personnages.Personnage;
-import personnages.SeDivertir;
 
 public class Enclos extends Batiment{
 

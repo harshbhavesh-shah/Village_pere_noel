@@ -21,7 +21,7 @@ public class Atelier extends Batiment{
     @Override
     public void executerActivites() {
         for (Personnage personnage : getPersonnages()) {
-            if (personnage instanceof Travailler persoTravailleur) {
+            if (personnage instanceof PeutTravailler persoTravailleur) {
                 if (persoTravailleur instanceof Lutin || persoTravailleur instanceof Fee) {
                     persoTravailleur.travailler();
                 }

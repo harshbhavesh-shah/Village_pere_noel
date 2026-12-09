@@ -2,7 +2,6 @@ package batiments;
 
 import personnages.EtreFantastique;
 import personnages.Personnage;
-import personnages.Travailler;
 
 public class Ecole extends Batiment{
     /**

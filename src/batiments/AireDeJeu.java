@@ -2,7 +2,7 @@ package batiments;
 
 import personnages.EtreFantastique;
 import personnages.Personnage;
-import personnages.SeDivertir;
+import personnages.PeutSeDivertir;
 
 public class AireDeJeu extends Batiment{
     /**
@@ -21,7 +21,7 @@ public class AireDeJeu extends Batiment{
     @Override
     public void executerActivites() {
         for (Personnage personnage : getPersonnages()){
-            if (personnage instanceof SeDivertir persoDivertissable){
+            if (personnage instanceof PeutSeDivertir persoDivertissable){
                 persoDivertissable.seDivertir();
             }
             if (personnage instanceof EtreFantastique persoFantastique){
