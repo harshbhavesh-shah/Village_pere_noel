@@ -1,7 +1,9 @@
 package batiments;
 
+import _systeme.Couleur;
 import personnages.Personnage;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -12,6 +14,9 @@ public abstract class Batiment {
     protected List<Personnage> personnages = new ArrayList<>();
     protected Class<? extends Personnage> categorieAutorise = null;
     protected Class<? extends Personnage>[] typesAutorise;
+
+    private static int DEFAULT_ID = 0;
+    private final int id;
 
     /**
      * Construit un bâtiment sans occupant.
@@ -24,6 +29,16 @@ public abstract class Batiment {
         this.superficie = superficie;
         this.capacite = capacite;
         this.degreProprete = degreProprete;
+        this.id = DEFAULT_ID++;
+    }
+
+    /**
+     * Donne l'identifiant unique du personnage
+     *
+     * @return (int) id
+     */
+    public int getId() {
+        return id;
     }
 
     /**
@@ -157,7 +172,7 @@ public abstract class Batiment {
      */
     public boolean rejoindre(Personnage p) {
         if (!peutAccueillir(p)) {
-            System.err.println("Erreur: " + p + " ne peut rejoindre " + this.getClass().getSimpleName());
+            System.err.println("Erreur: " + p + " ne peut rejoindre " + this);
             return false;
         }
         personnages.add(p);
@@ -182,4 +197,8 @@ public abstract class Batiment {
      * Fait réaliser aux occupants les activités propres au bâtiment.
      */
     public abstract void executerActivites() ;
+
+    public String toString(){
+        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
+    }
 }

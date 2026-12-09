@@ -1,5 +1,6 @@
 package village;
 
+import _systeme.Couleur;
 import batiments.Batiment;
 import personnages.Personnage;
 
@@ -40,9 +41,17 @@ public final class PereNoel {
      */
     public String examinerBatiment(Batiment batiment){
         StringBuilder sb = new StringBuilder();
-        sb.append("Batiment ").append(batiment.getClass().getSimpleName());
-        sb.append(batiment.toString());
-        sb.append(batiment.getPersonnages());
+        sb.append("\nBatiment : ");
+        sb.append(batiment);
+        sb.append("\n--Propriétés");
+        sb.append(String.format("\n    Capacité : %d/%d", batiment.getPersonnages().size(), batiment.getCapacite()));
+        sb.append("\n    Propreté : " + batiment.getDegreProprete());
+        sb.append("\n--Personnage présents");
+        int i = 0;
+        for(Personnage p : batiment.getPersonnages()){
+            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(),p.getFaim()));
+            i++;
+        }
         return sb.toString();
     }
 
@@ -53,11 +62,10 @@ public final class PereNoel {
      * @return un message indiquant si le bâtiment a été nettoyé
      */
     public String demanderEntretien(Batiment batiment){
-        System.out.printf("Il faut entretenir le batiment " + batiment + " svp!");
         if (batiment.seEntretenir()){
             //augmente la propreté par le degréDePropreté suivant dans l'enum
             // et return true si le bâtiment était nettoyé
-            return "Le batiment " + batiment + " ete netoyyer :)";
+            return "Le batiment " + batiment + " a été nettoyé !";
         }
         return "Le batiment " + batiment + " n'est pas sale ou est vide";
     }

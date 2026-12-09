@@ -2,11 +2,15 @@ package personnages;
 
 import batiments.Batiment;
 import nourritures.Nourritures;
+import _systeme.Couleur;
 
 public abstract sealed class Personnage permits Humanoide, Creature {
 
     private static final int RECUPERATION_REPOS = 2;
 
+    private static int DEFAULT_ID = 0;
+
+    private final int id;
     private final String nom;
     private final String sexe;
     private final int age;
@@ -32,6 +36,16 @@ public abstract sealed class Personnage permits Humanoide, Creature {
         this.faim = faim;
         this.fatigue = fatigue;
         this.magie = magie;
+        this.id = DEFAULT_ID++;
+    }
+
+    /**
+     * Donne l'identifiant unique du personnage
+     *
+     * @return (int) id
+     */
+    public int getId() {
+        return id;
     }
 
     /**
@@ -87,6 +101,7 @@ public abstract sealed class Personnage permits Humanoide, Creature {
      * Fait émettre un son : le personnage devient bruyant.
      */
     public void emettreSon() {
+        System.out.println(this + Couleur.ANSI_PURPLE + " emmets un son..." + Couleur.ANSI_RESET);
         this.setBruyant(true);
     }
 
@@ -226,4 +241,8 @@ public abstract sealed class Personnage permits Humanoide, Creature {
      * Fait réagir le personnage à une farce.
      */
     public abstract void percevoirFarce();
+
+    public String toString() {
+        return Couleur.ANSI_BLUE + this.getClass().getSimpleName() + Couleur.ANSI_CYAN + " (" + this.id + ")" + Couleur.ANSI_RESET;
+    }
 }

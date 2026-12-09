@@ -1,5 +1,6 @@
 package village;
 
+import _systeme.Couleur;
 import batiments.*;
 import nourritures.Nourritures;
 import personnages.*;
@@ -50,9 +51,9 @@ public class VillagePereNoel {
         this.batimentsActuels = new ArrayList<>();
     }
 
-//    public void ajouterBatiment(Batiment b) {
-//        batimentsActuels.add(b);
-//    }
+    public void ajouterBatiment(Batiment b) {
+        batimentsActuels.add(b);
+    }
 
     /**
      *  Calcule le nombre de totaux de personnages présents au village du Père Noël.
@@ -168,7 +169,7 @@ public class VillagePereNoel {
             chance = Math.min(1.0, chance * predateur.getDangerosite());
 
             if (random.nextDouble() < chance) {
-                System.out.println(predateur + " dévore " + victime + " dans " + batiment + " !");
+                System.out.println(Couleur.ANSI_RED_BACKGROUND + predateur + " dévore " + victime + " dans " + batiment + " !" + Couleur.ANSI_RESET);
                 predateur.devorer(victime, batiment);
             }
         }
@@ -201,7 +202,8 @@ public class VillagePereNoel {
             try {
                 return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.print("Entrez un nombre : ");
+                System.out.print(Couleur.ANSI_BLUE + "Entrez un nombre : ");
+                System.out.print(Couleur.ANSI_RESET);
             }
         }
     }
@@ -242,19 +244,17 @@ public class VillagePereNoel {
      *
      * @return le personnage choisi, ou {@code null} si le choix est invalide
      */
-    private Personnage choisirPersonnage() {
-        List<Personnage> personnageAChoisir = new ArrayList<>();
-        for (Batiment b : batimentsActuels) personnageAChoisir.addAll(b.getPersonnages());
-        for (int i = 0; i < personnageAChoisir.size(); i++) {
-            System.out.println(i + ") " + personnageAChoisir.get(i));
+    private Personnage choisirPersonnage(Batiment b) {
+        for (int i = 0; i < b.getPersonnages().size(); i++) {
+            System.out.println(i + ") " + b.getPersonnages().get(i));
         }
         System.out.print("Numéro du personnage : ");
         int choix = lireEntier();
-        if (choix < 0 || choix >= personnageAChoisir.size()) {
-            System.out.println("Choix invalide");
+        if (choix < 0 || choix >= b.getPersonnages().size()) {
+            System.out.println(Couleur.ANSI_RED + "Choix invalide" + Couleur.ANSI_RESET);
             return null;
         }
-        return personnageAChoisir.get(choix);
+        return b.getPersonnages().get(choix);
     }
     // Méthodes associées au menu/IHM
 
@@ -267,14 +267,13 @@ public class VillagePereNoel {
     private void tourPereNoel(int actionsMax) {
 //      Scanner scanner = new Scanner(System.in);
         for (int i = 0; i < actionsMax; i++) {
-            System.out.println("Action " + (i + 1) + "/" + actionsMax
-                    + " : 1) examiner  2) demander entretien  3) transferer  0) finir le tour");
+            System.out.println("\n" + Couleur.ANSI_GREEN_BACKGROUND + " > " + Couleur.ANSI_RESET
+                    + Couleur.ANSI_GREEN + " Action " + (i + 1) + "/" + actionsMax + " : 1) Examiner  2) Demander entretien  3) Transferer  4) Interagir avec l'horloge  0) Finir le tour" + Couleur.ANSI_RESET);
             int choix = scanner.nextInt();
             if (choix == 0) break;
             switch (choix) {
 
-                //TODO A modifier selon IHM, règles et comportement attendus du jeu.
-                 case 1 -> {
+                case 1 -> {
                     Batiment b = choisirBatiment();
                     if (b != null) System.out.println(pereNoel.examinerBatiment(b));
                 }
@@ -283,18 +282,23 @@ public class VillagePereNoel {
                     if (b != null) System.out.println(pereNoel.demanderEntretien(b));
                 }
                 case 3 -> {
-                    Personnage p = choisirPersonnage();
+                    System.out.println("Bâtiment source :");
+                    Batiment source = choisirBatiment();
+                    if (source == null) break;
+                    Personnage p = choisirPersonnage(source);
                     if (p == null) break;
-                    Batiment source = trouverBatimentDePersonnage(p);
-                    if (source == null) {
-                        System.out.println("Personnage introuvable");
-                        break;
-                    }
                     System.out.println("Bâtiment de destination :");
                     Batiment destination = choisirBatiment();
                     if (destination != null) pereNoel.transfererPersonnage(p, source, destination);
                 }
-                default -> System.out.println("Choix invalide");
+                case 4 -> {
+                    for(Batiment b : batimentsActuels){
+                        if(b instanceof TourHorloge tour){
+                            tour.analyser(batimentsActuels);
+                        }
+                    }
+                }
+                default -> System.out.println(Couleur.ANSI_RED + "Choix invalide" + Couleur.ANSI_RESET);
 
             }
         }
@@ -309,46 +313,37 @@ public class VillagePereNoel {
     public static void main(String[] args) throws InterruptedException {
         VillagePereNoel village = new VillagePereNoel(1000, 50);
 
-        // TODO:
-        //  1- Créer de nouveaux bâtiments et de nouveaux personnages pour les ajouter au village :
-        //  autant que souhaité, conformément aux règles à appliquer au jeu.
-        //  2- Completer les paramètres selon les règles de jeu.
-        //  Par exemple:
-        // --- Batiments ---
-//        Chalet chalet = new Chalet(/* ... */);
-//        Enclos enclos = new Enclos(/* ... */);
-//        Confiserie confiserie = new Confiserie(/* ... */);
-//        Atelier atelier = new Atelier(10,10);
-//        BureauDePoste poste = new BureauDePoste(/* ... */);
-//        Ecole ecole = new Ecole(/* ... */);
-//        Boutique boutique = new Boutique(/* ... */);
-//        AireDeJeu aire = new AireDeJeu(/* ... */);
-//        Reserve reserve = new Reserve(100, 50);
-//        MaisonPN maisonPN = new MaisonPN(/* ... */);
-//        TourHorloge tour = new TourHorloge(/* ... */);
-//
-//        for (Batiment b : List.of(chalet, enclos, confiserie, atelier, poste,
-//                ecole, boutique, aire, reserve /*, ... */)) {
-//            village.ajouterBatiment(b);
-//        }
-//
-//        // --- Personnages (nom, sexe, age, faim, fatigue, magie) ---
-//        atelier.rejoindre(new Lutin("Pixel", "M", 120, 0, 0, 10));
-//        poste.rejoindre(new Elfe("Elwen", "F", 200, 0, 0, 12));
-//        atelier.rejoindre(new Fee("Aurora", "F", 90, 0, 0, 15));
-//        aire.rejoindre(new Enfant("Léo", "M", 8, 0, 0, 5));
-//
-//        enclos.rejoindre(new Renne("Rudolph", "M", 6, 0, 0, 8));
-//        ecole.rejoindre(new Lycanthrope("Fenrir", "M", 40, 0, 0, 6));
-//        aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2, 0, 0, 7));
-//        ecole.rejoindre(new Esprit("Boreas", "M", 500, 0, 0, 20));
+        Chalet chalet = new Chalet(200,10,"M");
+        Enclos enclos = new Enclos(100,5, Renne.class);
+        Confiserie confiserie = new Confiserie(50,5);
+        Atelier atelier = new Atelier(50,10);
+        BureauDePoste poste = new BureauDePoste(30,3);
+        Ecole ecole = new Ecole(1000,30);
+        Boutique boutique = new Boutique(80,10);
+        AireDeJeu aire = new AireDeJeu(150,20);
+        Reserve reserve = new Reserve(100, 50);
+        MaisonPN maisonPN = new MaisonPN(50);
+        TourHorloge horloge = new TourHorloge(20);
 
-//        final int NB_TOURS = 20;
-//        final int ACTIONS_PAR_TOUR = 3;
+        for (Batiment b : List.of(chalet, enclos, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
+            village.ajouterBatiment(b);
+        }
+
+        // --- Personnages (nom, sexe, age) ---
+        atelier.rejoindre(new Lutin("Pixel", "M", 120));
+        poste.rejoindre(new Elfe("Elwen", "F", 200));
+        atelier.rejoindre(new Fee("Aurora", "F", 90));
+        aire.rejoindre(new Enfant("Léo", "M", 8));
+
+        enclos.rejoindre(new Renne("Rudolph", "M", 6));
+        ecole.rejoindre(new Lycanthrope("Fenrir", "M", 40));
+        aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2));
+        ecole.rejoindre(new Esprit("Boreas", "M", 500));
 
         for (int tour = 1; tour <= NB_TOURS; tour++) {
-            System.out.println("===>> Tour " + tour + " <<===");
+            System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + " <<===" + Couleur.ANSI_RESET);
 
+            village.afficherNombrePersonnages();
             village.reinitialiserEtatsTemporaires();
             village.modifierEtatPersonnages();
             village.modifierProprete();
@@ -359,6 +354,14 @@ public class VillagePereNoel {
             village.tourPereNoel(ACTIONS_PAR_TOUR);
 
             Thread.sleep(1000); //arrêt d'une seconde entre iterations
+
+            // Check victoire / défaite
+            int magieTotale = horloge.compterMagie(village.batimentsActuels);
+            if(magieTotale < 30){
+                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + magieTotale + "<30) - Vous avez Perdu !"); break;
+            } else if(magieTotale > 300){
+                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + magieTotale + ">300) - Vous avez Gagné !"); break;
+            }
         }
     }
 }
