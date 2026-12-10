@@ -270,4 +270,12 @@ class BatimentTest {
             assertEquals(Proprete.excellent, batiment.getDegreProprete());
         }
     }
+
+    @Test
+    @DisplayName("Chaque bâtiment reçoit un identifiant différent")
+    void testIdentifiantsUniques() {
+        Batiment autre = nouveauBatiment(5);
+        assertNotEquals(batiment.getId(), autre.getId());
+        assertTrue(batiment.toString().contains("(" + batiment.getId() + ")"));
+    }
 }

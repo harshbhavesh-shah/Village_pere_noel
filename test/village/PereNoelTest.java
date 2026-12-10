@@ -33,8 +33,10 @@ class PereNoelTest {
 
         String description = pereNoel.examinerBatiment(atelier);
 
-        assertTrue(description.startsWith("Batiment Atelier"));
+        assertTrue(description.contains("Batiment : " + atelier));
+        assertTrue(description.contains("Capacité : 1/30"));
         assertTrue(description.contains(elfe.toString()));
+        assertTrue(description.contains("Bernard, 350 ans, M"));
     }
 
     @Test

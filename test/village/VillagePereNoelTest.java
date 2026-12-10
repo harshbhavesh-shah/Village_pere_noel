@@ -6,6 +6,7 @@ import batiments.Boutique;
 import batiments.Ecole;
 import batiments.Proprete;
 import batiments.Reserve;
+import batiments.TourHorloge;
 import nourritures.Nourritures;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -43,11 +44,10 @@ class VillagePereNoelTest {
         village = new VillagePereNoel(1000, 50);
     }
 
-    @SuppressWarnings("unchecked")
     private static void ajouter(VillagePereNoel village, Batiment... batiments) {
-        // ajouterBatiment est commentée dans la classe : on remplit la liste directement.
-        List<Batiment> liste = (List<Batiment>) Reflexion.lire(village, VillagePereNoel.class, "batimentsActuels");
-        liste.addAll(List.of(batiments));
+        for (Batiment batiment : batiments) {
+            village.ajouterBatiment(batiment);
+        }
     }
 
     private void repeter(String methode) {
@@ -212,7 +212,8 @@ class VillagePereNoelTest {
         @DisplayName("L'action 1 examine le bâtiment choisi")
         void testExaminer() {
             String sortie = jouer("1\n0\n0\n", 3, new Atelier(400, 30));
-            assertTrue(sortie.contains("Batiment Atelier"));
+            assertTrue(sortie.contains("Batiment : "));
+            assertTrue(sortie.contains("Capacité : 0/30"));
         }
 
         @Test
@@ -233,10 +234,20 @@ class VillagePereNoelTest {
             Atelier source = installer(new Atelier(400, 30), elfe);
             Boutique destination = ouvrir(new Boutique(100, 10), Humanoide.class, Elfe.class);
 
-            jouer("3\n0\n1\n0\n", 3, source, destination);
+            jouer("3\n0\n0\n1\n0\n", 3, source, destination);
 
             assertTrue(source.getPersonnages().isEmpty());
             assertSame(destination, elfe.getBatiment());
+        }
+
+        @Test
+        @DisplayName("L'action 4 affiche la magie totale lue sur l'horloge")
+        void testHorloge() {
+            Atelier atelier = installer(new Atelier(400, 30), new Elfe("Bernard", "M", 350));
+
+            String sortie = jouer("4\n0\n", 3, atelier, new TourHorloge(20));
+
+            assertTrue(sortie.contains("Quantité de magie : 10"));
         }
 
         @Test
