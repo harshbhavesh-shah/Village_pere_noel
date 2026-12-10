@@ -404,6 +404,7 @@ public class VillagePereNoel {
         Boutique shop = new Boutique(80,10);
         AireDeJeu playground = new AireDeJeu(150,20);
         Reserve storehouse = new Reserve(100, 50);
+        sweetShop.setStorehouse(storehouse); // la confiserie nourrit les personnages avec la réserve du village
         MaisonPN santaHouse = new MaisonPN(50);
         TourHorloge clockTower = new TourHorloge(20);
 
@@ -413,7 +414,8 @@ public class VillagePereNoel {
 
         village.addCharacters();
 
-        for(int turn = 1; turn < TURN_COUNT; turn++) {
+        boolean gameOver = false;
+        for(int turn = 1; turn <= TURN_COUNT && !gameOver; turn++) {
             System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + turn + "/" + TURN_COUNT + " <<===" + Couleur.ANSI_RESET);
 
             village.displayCharacterCount();
@@ -431,11 +433,15 @@ public class VillagePereNoel {
             // Check victoire / défaite
             int totalMagic = clockTower.countMagic(village.currentBuildings);
             if(totalMagic < DEFEAT_MAGIC_THRESHOLD){
-                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + totalMagic + "<" + DEFEAT_MAGIC_THRESHOLD + ") - Vous avez Perdu !"); break;
+                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + totalMagic + "<" + DEFEAT_MAGIC_THRESHOLD + ") - Vous avez Perdu !");
+                gameOver = true;
             } else if(totalMagic > VICTORY_MAGIC_THRESHOLD){
-                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + totalMagic + ">" + VICTORY_MAGIC_THRESHOLD + ") - Vous avez Gagné !"); break;
+                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + totalMagic + ">" + VICTORY_MAGIC_THRESHOLD + ") - Vous avez Gagné !");
+                gameOver = true;
             }
         }
-        System.out.println(Couleur.ANSI_RED + "Nombre de tours dépassé ! ("+ TURN_COUNT + ") - Fin de partie !");
+        if (!gameOver) {
+            System.out.println(Couleur.ANSI_RED + "Nombre de tours dépassé ! ("+ TURN_COUNT + ") - Fin de partie !");
+        }
     }
 }

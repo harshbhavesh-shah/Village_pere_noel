@@ -336,7 +336,7 @@ class VillagePereNoelTest {
         }
 
         @Test
-        @Disabled("Bogue : nextInt laisse la fin de ligne, lireEntier réclame alors un nombre à tort")
+        @Disabled("Bogue : nextInt laisse la fin de ligne, readInteger réclame alors un nombre à tort")
         @DisplayName("Une saisie correcte n'affiche pas de message d'erreur")
         void testSaisieCorrecteSansErreur() {
             String sortie = jouer("1\n0\n0\n", 3, new Atelier(400, 30));
