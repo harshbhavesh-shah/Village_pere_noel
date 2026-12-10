@@ -25,8 +25,8 @@ class NourrituresTest {
             "FRIANDISE, 2"
     })
     @DisplayName("Chaque nourriture a la bonne valeur nutritive")
-    void testNutrition(Nourritures nourriture, int nutritionAttendue) {
-        assertEquals(nutritionAttendue, nourriture.getNutrition());
+    void testNutrition(Nourritures food, int nutritionAttendue) {
+        assertEquals(nutritionAttendue, food.getNutrition());
     }
 
     @Test

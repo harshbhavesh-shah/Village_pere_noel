@@ -6,49 +6,49 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Reserve extends Batiment{
-    private final List<Nourritures> stockDeNourriture;
-    private final int capaciteStockage;
+    private final List<Nourritures> foodStock;
+    private final int storageCapacity;
 
     /**
      * Construit une réserve de nourriture vide.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capaciteStockage le nombre maximal de nourritures stockées
+     * @param area la superficie du bâtiment
+     * @param storageCapacity le nombre maximal de nourritures stockées
      */
-    public Reserve(int superficie, int capaciteStockage) {
-        super(superficie, 0, Proprete.bon);
-        stockDeNourriture = new ArrayList<>();
-        this.capaciteStockage = capaciteStockage;
+    public Reserve(int area, int storageCapacity) {
+        super(area, 0, Proprete.bon);
+        foodStock = new ArrayList<>();
+        this.storageCapacity = storageCapacity;
     }
 
     /**
      * Ajoute une nourriture au stock s'il reste de la place.
      *
-     * @param nourriture la nourriture à ajouter
+     * @param food la nourriture à ajouter
      */
-    public void addNourriture(Nourritures nourriture){
-        if (stockDeNourriture.size() < capaciteStockage) stockDeNourriture.add(nourriture);
+    public void addFood(Nourritures food){
+        if (foodStock.size() < storageCapacity) foodStock.add(food);
     }
 
     /**
      * Ajoute plusieurs unités d'une nourriture, dans la limite du stockage.
      *
-     * @param nourriture la nourriture à ajouter
-     * @param valeur le nombre d'unités
+     * @param food la nourriture à ajouter
+     * @param amount le nombre d'unités
      */
-    public void augmenterReserve(Nourritures nourriture, int valeur) {
-        for (int i = 0; i < valeur; i++) {
-            addNourriture(nourriture);
+    public void increaseStock(Nourritures food, int amount) {
+        for (int i = 0; i < amount; i++) {
+            addFood(food);
         }
     }
 
     /**
      * Retire une unité d'une nourriture, sans effet si elle est absente.
      *
-     * @param nourriture la nourriture à retirer
+     * @param food la nourriture à retirer
      */
-    public void removeNourriture(Nourritures nourriture){
-        stockDeNourriture.remove(nourriture);
+    public void removeFood(Nourritures food){
+        foodStock.remove(food);
     }
 
     /**
@@ -56,15 +56,15 @@ public class Reserve extends Batiment{
      *
      * @return la liste des nourritures stockées
      */
-    public List<Nourritures> getStockDeNourriture(){
-        return stockDeNourriture;
+    public List<Nourritures> getFoodStock(){
+        return foodStock;
     }
 
     /**
      * Ne fait rien : la réserve n'a pas d'activité.
      */
     @Override
-    public void executerActivites() {
+    public void runActivities() {
 
     }
 }

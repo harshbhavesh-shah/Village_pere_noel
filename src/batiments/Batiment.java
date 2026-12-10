@@ -9,11 +9,11 @@ import java.util.Arrays;
 import java.util.List;
 
 public abstract class Batiment {
-    protected int superficie, capacite;
-    protected Proprete degreProprete;
-    protected List<Personnage> personnages = new ArrayList<>();
-    protected Class<? extends Personnage> categorieAutorise = null;
-    protected Class<? extends Personnage>[] typesAutorise;
+    protected int area, capacity;
+    protected Proprete cleanliness;
+    protected List<Personnage> characters = new ArrayList<>();
+    protected Class<? extends Personnage> allowedCategory = null;
+    protected Class<? extends Personnage>[] allowedTypes;
 
     private static int DEFAULT_ID = 0;
     protected final int id;
@@ -21,14 +21,14 @@ public abstract class Batiment {
     /**
      * Construit un bâtiment sans occupant.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
-     * @param degreProprete le degré de propreté initial
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
+     * @param cleanliness le degré de propreté initial
      */
-    public Batiment(int superficie, int capacite, Proprete degreProprete) {
-        this.superficie = superficie;
-        this.capacite = capacite;
-        this.degreProprete = degreProprete;
+    public Batiment(int area, int capacity, Proprete cleanliness) {
+        this.area = area;
+        this.capacity = capacity;
+        this.cleanliness = cleanliness;
         this.id = DEFAULT_ID++;
     }
 
@@ -46,17 +46,17 @@ public abstract class Batiment {
      *
      * @return le degré de propreté
      */
-    public Proprete getDegreProprete() {
-        return degreProprete;
+    public Proprete getCleanliness() {
+        return cleanliness;
     }
 
     /**
      * Modifie le degré de propreté du bâtiment.
      *
-     * @param degreProprete le nouveau degré de propreté
+     * @param cleanliness le nouveau degré de propreté
      */
-    public void setDegreProprete(Proprete degreProprete) {
-        this.degreProprete = degreProprete;
+    public void setCleanliness(Proprete cleanliness) {
+        this.cleanliness = cleanliness;
     }
 
     /**
@@ -64,8 +64,8 @@ public abstract class Batiment {
      *
      * @return la superficie
      */
-    public int getSuperficie() {
-        return superficie;
+    public int getArea() {
+        return area;
     }
 
     /**
@@ -73,8 +73,8 @@ public abstract class Batiment {
      *
      * @return le nombre maximal de personnages accueillis
      */
-    public int getCapacite() {
-        return capacite;
+    public int getCapacity() {
+        return capacity;
     }
 
     /**
@@ -82,8 +82,8 @@ public abstract class Batiment {
      *
      * @return la liste des occupants
      */
-    public List<Personnage> getPersonnages() {
-        return personnages;
+    public List<Personnage> getCharacters() {
+        return characters;
     }
 
     /**
@@ -91,17 +91,17 @@ public abstract class Batiment {
      *
      * @return les types autorisés, ou {@code null} s'il n'y a pas de restriction de type
      */
-    public Class<? extends Personnage>[] getTypesAutorise() {
-        return typesAutorise;
+    public Class<? extends Personnage>[] getAllowedTypes() {
+        return allowedTypes;
     }
 
     /**
      * Modifie les types de personnages autorisés à entrer.
      *
-     * @param typesAutorise les types autorisés
+     * @param allowedTypes les types autorisés
      */
-    public void setTypesAutorise(Class<? extends Personnage>[] typesAutorise) {
-        this.typesAutorise = typesAutorise;
+    public void setAllowedTypes(Class<? extends Personnage>[] allowedTypes) {
+        this.allowedTypes = allowedTypes;
     }
 
     /**
@@ -109,24 +109,24 @@ public abstract class Batiment {
      *
      * @return la catégorie autorisée, ou {@code null} s'il n'y a pas de restriction de catégorie
      */
-    public Class<? extends Personnage> getCategorieAutorise() {
-        return categorieAutorise;
+    public Class<? extends Personnage> getAllowedCategory() {
+        return allowedCategory;
     }
 
     /**
      * Modifie la catégorie de personnages autorisée à entrer.
      *
-     * @param categorieAutorise la catégorie autorisée
+     * @param allowedCategory la catégorie autorisée
      */
-    public void setCategorieAutorise(Class<? extends Personnage> categorieAutorise) {
-        this.categorieAutorise = categorieAutorise;
+    public void setAllowedCategory(Class<? extends Personnage> allowedCategory) {
+        this.allowedCategory = allowedCategory;
     }
 
     /**
      * Salit le bâtiment d'un niveau.
      */
-    public void augmenterSalete() {
-        degreProprete = degreProprete.salir();
+    public void makeDirtier() {
+        cleanliness = cleanliness.dirty();
     }
 
     /**
@@ -134,49 +134,49 @@ public abstract class Batiment {
      *
      * @return {@code true} si le bâtiment a été nettoyé, {@code false} sinon
      */
-    public boolean seEntretenir() {
+    public boolean getCleaned() {
         // Un batiment doit permettre : de donner la possibilité d’être entretenu
         // lorsqu’il est sale et vide
-        if (!personnages.isEmpty() || degreProprete == Proprete.excellent) return false;
-        degreProprete = degreProprete.nettoyer();
+        if (!characters.isEmpty() || cleanliness == Proprete.excellent) return false;
+        cleanliness = cleanliness.clean();
         return true;
     }
 
     //TODO : verifier que toutes les règles et conditions d'ajout des personnages aux batiments
     // sont cohérentes et respectées.
-    //Les sous-classes peuvent ajouter leurs propres règles en redéfinissant (override) peutAccueillir.
+    //Les sous-classes peuvent ajouter leurs propres règles en redéfinissant (override) canAccept.
     /**
      * Vérifie si un personnage a le droit d'entrer, sans l'ajouter.
      *
      * @param p le personnage à vérifier
      * @return {@code true} s'il n'est pas déjà présent, qu'il reste de la place et qu'il respecte les restrictions de catégorie et de type définies
      */
-    public boolean peutAccueillir(Personnage p) {
-        if (personnages.contains(p)) return false;
-        if (personnages.size() >= capacite) return false;
+    public boolean canAccept(Personnage p) {
+        if (characters.contains(p)) return false;
+        if (characters.size() >= capacity) return false;
         // Une restriction non définie ne bloque personne.
-        if (categorieAutorise != null && !categorieAutorise.isInstance(p)) return false;
-        if (typesAutorise == null || typesAutorise.length == 0) return true;
-        for (Class<? extends Personnage> type : typesAutorise) {
+        if (allowedCategory != null && !allowedCategory.isInstance(p)) return false;
+        if (allowedTypes == null || allowedTypes.length == 0) return true;
+        for (Class<? extends Personnage> type : allowedTypes) {
             if (type.isInstance(p)) return true;
         }
         return false;
     }
 
-    // Logique des règles des batiment séparée de l'ajout d'un personnage au batiment (rejoindre())
+    // Logique des règles des batiment séparée de l'ajout d'un personnage au building (join())
     /**
      * Fait entrer un personnage dans le bâtiment s'il y est autorisé.
      *
      * @param p le personnage qui veut entrer
      * @return {@code true} s'il a été ajouté, {@code false} sinon
      */
-    public boolean rejoindre(Personnage p) {
-        if (!peutAccueillir(p)) {
+    public boolean join(Personnage p) {
+        if (!canAccept(p)) {
             System.err.println("Erreur: " + p + " ne peut rejoindre " + this);
             return false;
         }
-        personnages.add(p);
-        p.setBatiment(this);
+        characters.add(p);
+        p.setBuilding(this);
         return true;
     }
 
@@ -187,16 +187,16 @@ public abstract class Batiment {
      *
      * @param p le personnage à retirer
      */
-    public void retirerPersonnage(Personnage p) {
-        if (personnages.remove(p) && p.getBatiment() == this) {
-            p.setBatiment(null);
+    public void removeCharacter(Personnage p) {
+        if (characters.remove(p) && p.getBuilding() == this) {
+            p.setBuilding(null);
         }
     }
 
     /**
      * Fait réaliser aux occupants les activités propres au bâtiment.
      */
-    public abstract void executerActivites() ;
+    public abstract void runActivities() ;
 
     public String toString(){
         return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
@@ -212,13 +212,13 @@ public abstract class Batiment {
         sb.append("\nBatiment : ");
         sb.append(this);
         sb.append("\n--Propriétés");
-        sb.append(String.format("\n    Capacité : %d/%d", this.getPersonnages().size(), this.getCapacite()));
+        sb.append(String.format("\n    Capacité : %d/%d", this.getCharacters().size(), this.getCapacity()));
         sb.append("\n    Propreté : ");
-        sb.append(this.getDegreProprete());
+        sb.append(this.getCleanliness());
         sb.append("\n--Personnage présents");
         int i = 0;
-        for(Personnage p : this.getPersonnages()){
-            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d - Magie = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(), p.getFaim(), p.getMagie()));
+        for(Personnage p : this.getCharacters()){
+            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d - Magie = %d",i, p, p.getName(), p.getAge(), p.getSex(), p.getFatigue(), p.getHunger(), p.getMagic()));
             i++;
         }
         return sb.toString();

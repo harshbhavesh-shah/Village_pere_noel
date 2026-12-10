@@ -6,12 +6,12 @@ public final class Enfant extends Humanoide implements PeutSeDivertir{
     /**
      * Construit un enfant.
      *
-     * @param nom le nom du personnage
-     * @param sexe le sexe du personnage
+     * @param name le nom du personnage
+     * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Enfant(String nom, String sexe, int age) {
-        super(nom, sexe, age, 0, 0, 10);
+    public Enfant(String name, String sex, int age) {
+        super(name, sex, age, 0, 0, 10);
     }
 
     /**
@@ -20,27 +20,27 @@ public final class Enfant extends Humanoide implements PeutSeDivertir{
      * @param delta la quantité avant doublement
      */
     @Override
-    public void augmenterMagie(int delta) {
-        super.augmenterMagie(delta * 2);
+    public void increaseMagic(int delta) {
+        super.increaseMagic(delta * 2);
     }
 
     /**
      * Fait se divertir l'enfant, ce qui augmente sa magie.
      */
     @Override
-    public void seDivertir() {
-        seMettreEnActivite();
-        setTravail(false);
-        augmenterMagie(2);
-        System.out.println(Couleur.ANSI_WHITE + getNom() + " se divertit." + Couleur.ANSI_RESET);
+    public void haveFun() {
+        becomeActive();
+        setWorking(false);
+        increaseMagic(2);
+        System.out.println(Couleur.ANSI_WHITE + getName() + " se divertit." + Couleur.ANSI_RESET);
     }
 
     /**
      * Déplace l'enfant, qui se divertit en chemin.
      */
     @Override
-    public void seDeplacer() {
-        super.seDeplacer();
-        seDivertir();
+    public void move() {
+        super.move();
+        haveFun();
     }
 }
