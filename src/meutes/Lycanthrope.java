@@ -1,5 +1,7 @@
 package meutes;
 
+import java.util.Random;
+
 class Lycanthrope {
     private final String nom;
     private final Sexe sexe;
@@ -28,6 +30,7 @@ class Lycanthrope {
     public int getForce() { return force; }
     public int getFacteurDomination() { return facteurDomination; }
     public Rang getRang() { return rang; }
+    public void setRang(Rang rang) { this.rang = rang; }
     public int getFacteurImpetuosite() { return facteurImpetuosite; }
     public Meute getMeute() { return meute; }
     public void setMeute(Meute m) { this.meute = m;}
@@ -62,6 +65,9 @@ class Lycanthrope {
         System.out.println(nom + " se sépare de " + meute);
         setMeute(null);
     }
+    //TODO: a faire ou verifier que seSeparereMeute() correspond au meme comportement...
+    public void devenirSolitaire() {
+    }
 
     public void seTransforme() {
         if (this.forme == forme.LOUP){
@@ -70,4 +76,31 @@ class Lycanthrope {
             this.forme = forme.LOUP;
         }
     }
+    //TODO: a faire ou verifier que seTransforme() correspond au meme comportement...
+    public boolean transformationEnHumain(Random random) {}
+
+    public boolean estMale(){
+        return this.sexe == Sexe.MALE;
+    }
+
+    public boolean estFemelle(){
+        return this.sexe == Sexe.FEMELLE;
+    }
+
+    public boolean estAdulte(){
+        return this.categorieAge == CategorieAge.ADULTE;
+    }
+
+    public boolean aEchoueDefi() {
+        //TODO
+    }
+
+//    TODO peut-etre selon ennonce du sujet...:
+//    public dominer(autreL), decroitreRang(), declarerOmega(), afficher()...
+//    DefierMaleAlpha definir methode ici ou ailleurs?
+//    public boolean defierMaleAlpha(challenger) {
+//          constituerCouple(challenger); //une fois le challenger  gagne...
+//    }
+
+
 }
