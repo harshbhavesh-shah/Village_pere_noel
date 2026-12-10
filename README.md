@@ -134,6 +134,9 @@ rm -rf out
 
 ## Documentation
 
+- [Étude de conception](docs/etude_de_conception.md) : spécification fonctionnelle et technique, diagrammes de classes.
+- [Clôture du projet](docs/cloture_du_projet.md) : synthèse, bilan technique, problèmes rencontrés et améliorations.
+
 Le code est commenté en Javadoc. Pour générer la documentation, y compris les méthodes privées :
 
 ```bash
