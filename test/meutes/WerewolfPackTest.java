@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static support.Console.capturer;
 
@@ -85,12 +87,12 @@ class WerewolfPackTest {
     }
 
     @Test
-    @DisplayName("hurler et entendreHurler (à compléter) ne changent rien")
+    @DisplayName("Un hurlement est affiché")
     void testHurlements() {
-        werewolf.howl();
-        werewolf.hearHowl();
+        String sortie = capturer(() -> werewolf.howl(HowlType.APPEL, null, List.of(werewolf), false));
         assertTrue(werewolf.isLoner());
         assertEquals(Shape.LOUP, werewolf.getForm());
+        assertTrue(sortie.contains("Fenrir : a fait un hurlement de type : APPEL"));
     }
 
     @Test

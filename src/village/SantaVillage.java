@@ -212,7 +212,7 @@ public class SantaVillage {
     private int readInteger() {
         while (true) {
             String input = scanner.nextLine().trim();
-            if (input.matches("\\d")){
+            if (input.matches("-?\\d+")){
                 return Integer.parseInt(input);
             }
             else if(!input.isEmpty()){
