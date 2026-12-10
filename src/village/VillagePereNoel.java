@@ -35,7 +35,7 @@ public class VillagePereNoel {
     private static final int VARIATION_DE_FATIGUE_MAX = 10;
 
     // Simulation de tour
-    private static final int NB_TOURS = 30;
+    private static final int NB_TOURS = 20;
     private static final int ACTIONS_PAR_TOUR = 10;
 
     // Conditions de victoire
@@ -413,8 +413,7 @@ public class VillagePereNoel {
 
         village.ajouterPersonnages();
 
-        int tour = 1;
-        while (true) {
+        for(int tour = 1; tour < NB_TOURS; tour++) {
             System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + "/" + NB_TOURS + " <<===" + Couleur.ANSI_RESET);
 
             village.afficherNombrePersonnages();
@@ -436,7 +435,7 @@ public class VillagePereNoel {
             } else if(magieTotale > QT_MAGIE_VICTOIRE){
                 System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + magieTotale + ">" + QT_MAGIE_VICTOIRE + ") - Vous avez Gagné !"); break;
             }
-            tour ++;
         }
+        System.out.println(Couleur.ANSI_RED + "Nombre de tours dépassé ! ("+ NB_TOURS + ") - Fin de partie !");
     }
 }
