@@ -16,6 +16,6 @@ public class Hurlement {
     public boolean getReponce() {return reponse;}
 
     public void caracHurlement(){
-        System.out.println(hurleur.getNom() + " : a fait un hurlement de type : " + getType());
+        System.out.println(hurleur.getName() + " : a fait un hurlement de type : " + getType());
     }
 }
