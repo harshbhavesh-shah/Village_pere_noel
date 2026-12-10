@@ -16,7 +16,7 @@ public abstract class Batiment {
     protected Class<? extends Personnage>[] typesAutorise;
 
     private static int DEFAULT_ID = 0;
-    private final int id;
+    protected final int id;
 
     /**
      * Construit un bâtiment sans occupant.
