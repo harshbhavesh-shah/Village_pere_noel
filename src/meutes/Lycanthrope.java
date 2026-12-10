@@ -28,14 +28,14 @@ class Lycanthrope {
     public CategorieAge getAgeCategory() { return ageCategory; }
     public void setAgeCategory(CategorieAge c) { this.ageCategory = c; }
     public int getForce() { return force; }
-    public int getFacteurDomination() { return facteurDomination; }
-    public Rang getRang() { return rang; }
-    public void setRang(Rang rang) { this.rang = rang; }
-    public int getFacteurImpetuosite() { return facteurImpetuosite; }
-    public Meute getMeute() { return meute; }
-    public void setMeute(Meute m) { this.meute = m;}
-    public Forme getForme() { return forme; }
-    public boolean estSolitaire() { return meute == null; }
+    public int getDominanceFactor() { return dominanceFactor; }
+    public Rang getRank() { return rank; }
+    public void setRang(Rang rank) { this.rank = rank; }
+    public int getImpetuosityFactor() { return impetuosityFactor; }
+    public Meute getPack() { return pack; }
+    public void setPack(Meute m) { this.pack = m;}
+    public Forme getForm() { return form; }
+    public boolean isLoner() { return pack == null; }
 
     public void displayStats(){
         System.out.println("Nom : " + name);
@@ -76,19 +76,19 @@ class Lycanthrope {
             this.form = form.LOUP;
         }
     }
-    //TODO: a faire ou verifier que seTransforme() correspond au meme comportement...
+    //TODO: a faire ou verifier que transform() correspond au meme comportement...
     public boolean transformationEnHumain(Random random) {}
 
     public boolean estMale(){
-        return this.sexe == Sexe.MALE;
+        return this.sex == Sexe.MALE;
     }
 
     public boolean estFemelle(){
-        return this.sexe == Sexe.FEMELLE;
+        return this.sex == Sexe.FEMELLE;
     }
 
     public boolean estAdulte(){
-        return this.categorieAge == CategorieAge.ADULTE;
+        return this.ageCategory == CategorieAge.ADULTE;
     }
 
     public boolean aEchoueDefi() {
