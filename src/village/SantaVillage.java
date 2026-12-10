@@ -11,9 +11,9 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-public class VillagePereNoel {
+public class SantaVillage {
 
-    private final PereNoel santa;
+    private final Santa santa;
     private final double maxArea;
     private final int maxCapacity ;
     private final List<Building> currentBuildings;
@@ -51,8 +51,8 @@ public class VillagePereNoel {
      * @param maxArea la superficie maximale du village
      * @param maxCapacity la capacité d'accueil maximale
      */
-    public VillagePereNoel(double maxArea, int maxCapacity) {
-        this.santa = PereNoel.getInstance();
+    public SantaVillage(double maxArea, int maxCapacity) {
+        this.santa = Santa.getInstance();
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
         this.currentBuildings = new ArrayList<>();
@@ -390,7 +390,7 @@ public class VillagePereNoel {
      * @throws InterruptedException si la pause entre deux tours est interrompue
      */
     public static void main(String[] args) throws InterruptedException {
-        VillagePereNoel village = new VillagePereNoel(3000, 100);
+        SantaVillage village = new SantaVillage(3000, 100);
 
         Outside outside = new Outside(3000,100);
         Cottage maleCottage = new Cottage(200,10,"M");

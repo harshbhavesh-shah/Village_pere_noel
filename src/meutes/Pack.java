@@ -1,5 +1,5 @@
 package meutes;
 
-public class Meute {
+public class Pack {
     
 }

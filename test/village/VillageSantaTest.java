@@ -32,20 +32,20 @@ import static support.Peuplement.installer;
 import static support.Peuplement.ouvrir;
 
 @DisplayName("Tests unitaires pour le village du Père Noël")
-class VillagePereNoelTest {
+class VillageSantaTest {
 
     // Les événements sont aléatoires : on les répète assez pour qu'ils se produisent
     // à coup sûr (probabilité d'échec négligeable).
     private static final int REPETITIONS = 2000;
 
-    private VillagePereNoel village;
+    private SantaVillage village;
 
     @BeforeEach
     void setUp() {
-        village = new VillagePereNoel(1000, 50);
+        village = new SantaVillage(1000, 50);
     }
 
-    private static void ajouter(VillagePereNoel village, Building... buildings) {
+    private static void ajouter(SantaVillage village, Building... buildings) {
         for (Building building : buildings) {
             village.addBuilding(building);
         }
@@ -237,7 +237,7 @@ class VillagePereNoelTest {
 
     @Nested
     @DisplayName("Tour du Père Noël")
-    class TourDuPereNoel {
+    class SantaTurn {
 
         private final InputStream entreeOriginale = System.in;
 
@@ -249,7 +249,7 @@ class VillagePereNoelTest {
         // Le Scanner est créé avec le village : l'entrée doit être remplacée avant.
         private String jouer(String saisie, int maxActions, Building... buildings) {
             System.setIn(new ByteArrayInputStream(saisie.getBytes(StandardCharsets.UTF_8)));
-            VillagePereNoel partie = new VillagePereNoel(1000, 50);
+            SantaVillage partie = new SantaVillage(1000, 50);
             ajouter(partie, buildings);
             return capturer(() -> Reflexion.appeler(partie, "santaTurn", maxActions));
         }

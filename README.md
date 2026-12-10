@@ -112,7 +112,7 @@ javac -d out/production/TD3 $(find src -name "*.java")
 Puis lancer la partie :
 
 ```bash
-java -cp out/production/TD3 village.VillagePereNoel
+java -cp out/production/TD3 village.SantaVillage
 ```
 
 Le [guide d'utilisation](guide_utilisation.md) explique comment jouer, action par action.

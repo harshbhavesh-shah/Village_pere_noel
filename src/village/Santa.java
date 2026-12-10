@@ -4,14 +4,14 @@ import batiments.Building;
 import batiments.Outside;
 import personnages.Character;
 
-public final class PereNoel {
+public final class Santa {
 
-    private static final PereNoel SINGLE_INSTANCE= new PereNoel();
+    private static final Santa SINGLE_INSTANCE= new Santa();
 
     /**
      * Constructeur privé : il n'existe qu'un seul Père Noël.
      */
-    private PereNoel(){
+    private Santa(){
     }
 
     /**
@@ -19,7 +19,7 @@ public final class PereNoel {
      *
      * @return le Père Noël
      */
-    public static PereNoel getInstance() {
+    public static Santa getInstance() {
         return SINGLE_INSTANCE;
     }
     

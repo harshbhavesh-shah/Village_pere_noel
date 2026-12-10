@@ -16,14 +16,14 @@ import static support.Peuplement.installer;
 import static support.Peuplement.ouvrir;
 
 @DisplayName("Tests unitaires pour le Père Noël")
-class PereNoelTest {
+class SantaTest {
 
-    private final PereNoel santa = PereNoel.getInstance();
+    private final Santa santa = Santa.getInstance();
 
     @Test
     @DisplayName("Il n'existe qu'un seul Père Noël")
     void testSingleton() {
-        assertSame(PereNoel.getInstance(), PereNoel.getInstance());
+        assertSame(Santa.getInstance(), Santa.getInstance());
     }
 
     @Test

@@ -13,7 +13,7 @@ javac -d out/production/TD3 $(find src -name "*.java")
 Puis lancer le jeu :
 
 ```bash
-java -cp out/production/TD3 village.VillagePereNoel
+java -cp out/production/TD3 village.SantaVillage
 ```
 
 Le jeu utilise des couleurs : utilisez un terminal qui les affiche (Terminal de macOS, terminal d'IntelliJ, etc.).

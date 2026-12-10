@@ -271,7 +271,7 @@ classDiagram
 | `runActivities()` abstraite dans `Building` | Chaque bâtiment définit sa propre activité (polymorphisme) |
 | Règles d'accès séparées de l'ajout : `canAccept` / `join` | Le Père Noël peut vérifier un transfert avant de retirer le personnage de son bâtiment ; une sous-classe (le cottage) ajoute sa règle en redéfinissant `canAccept` |
 | Restrictions d'accès décrites par des classes (`Class<? extends Personnage>`) | Un même mécanisme couvre une catégorie (humanoïdes) ou un type précis (rennes) |
-| `PereNoel` est un **singleton** | Il n'existe qu'un Père Noël |
+| `Santa` est un **singleton** | Il n'existe qu'un Père Noël |
 | Propreté et nourritures en **énumérations** | Valeurs fixes et ordonnées ; `clean()` et `dirty()` se déplacent dans l'ordre de l'énumération |
 | Probabilités et valeurs en **constantes nommées** | L'équilibrage se règle à un seul endroit |
 | Noms de classes, d'interfaces et de paquets en français ; méthodes et variables en anglais | Les classes reprennent le vocabulaire du sujet ; les noms de méthodes suivent les conventions Java habituelles (`getName`, `isResting`) |

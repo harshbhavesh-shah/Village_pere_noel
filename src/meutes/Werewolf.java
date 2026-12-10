@@ -1,19 +1,19 @@
 package meutes;
 
-class Lycanthrope {
+class Werewolf {
     private final String name;
-    private final Sexe sex;
-    private CategorieAge ageCategory;
+    private final Gender sex;
+    private AgeCategory ageCategory;
     private int force;
     private int dominanceFactor;
-    private Rang rank;
+    private Rank rank;
     private int impetuosityFactor;
-    private Meute pack;
-    private Forme form = Forme.LOUP;
+    private Pack pack;
+    private Shape form = Shape.LOUP;
     // Niveau a faire
 
    // lycanthrope solo
-    public Lycanthrope(String name, Sexe sex, CategorieAge ageCategory, int force, int impetuosityFactor) {
+    public Werewolf(String name, Gender sex, AgeCategory ageCategory, int force, int impetuosityFactor) {
         this.name = name;
         this.sex = sex;
         this.ageCategory = ageCategory;
@@ -22,16 +22,16 @@ class Lycanthrope {
     }
 
     public String getName() { return name; }
-    public Sexe getSex() { return sex; }
-    public CategorieAge getAgeCategory() { return ageCategory; }
-    public void setAgeCategory(CategorieAge c) { this.ageCategory = c; }
+    public Gender getSex() { return sex; }
+    public AgeCategory getAgeCategory() { return ageCategory; }
+    public void setAgeCategory(AgeCategory c) { this.ageCategory = c; }
     public int getForce() { return force; }
     public int getDominanceFactor() { return dominanceFactor; }
-    public Rang getRank() { return rank; }
+    public Rank getRank() { return rank; }
     public int getImpetuosityFactor() { return impetuosityFactor; }
-    public Meute getPack() { return pack; }
-    public void setPack(Meute m) { this.pack = m;}
-    public Forme getForm() { return form; }
+    public Pack getPack() { return pack; }
+    public void setPack(Pack m) { this.pack = m;}
+    public Shape getForm() { return form; }
     public boolean isLoner() { return pack == null; }
 
     public void displayStats(){

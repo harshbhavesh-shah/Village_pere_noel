@@ -1,0 +1,3 @@
+package meutes;
+
+enum HowlType { APPEL, DOMINATION, SOUMISSION, ALERTE, AGRESSIVITE }

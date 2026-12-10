@@ -16,7 +16,7 @@ import personnages.Children;
 import personnages.Fairy;
 import personnages.Humanoid;
 import personnages.Imp;
-import village.PereNoel;
+import village.Santa;
 
 import java.util.List;
 
@@ -25,7 +25,7 @@ import static support.Console.capturer;
 import static support.Peuplement.ouvrir;
 
 @DisplayName("Tests d'intégration du Village du Père Noël")
-class VillagePereNoelIntegrationTest {
+class VillageSantaIntegrationTest {
 
     @Test
     @DisplayName("Une journée de travail : les travailleurs ne sont plus sensibles aux farces")
@@ -75,7 +75,7 @@ class VillagePereNoelIntegrationTest {
     @Test
     @DisplayName("Un elfe travaille, mange à la confiserie puis dort au chalet ; l'atelier est nettoyé")
     void scenarioJourneeComplete() {
-        PereNoel santa = PereNoel.getInstance();
+        Santa santa = Santa.getInstance();
         Elf bernard = new Elf("Bernard", "M", 350);
         FoodStock storehouse = new FoodStock(60, 4);
         storehouse.increaseStock(Food.GRUAU, 4);
