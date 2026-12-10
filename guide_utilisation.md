@@ -1,0 +1,130 @@
+# Guide d'utilisation
+
+Ce guide explique comment lancer une partie du Village du Père Noël et comment jouer. Pour l'installation, les tests et la structure du code, voir le [README](README.md).
+
+## Lancer une partie
+
+Il faut **Java 21**. Depuis la racine du projet, compiler les sources :
+
+```bash
+javac -d out/production/TD3 $(find src -name "*.java")
+```
+
+Puis lancer le jeu :
+
+```bash
+java -cp out/production/TD3 village.VillagePereNoel
+```
+
+Le jeu utilise des couleurs : utilisez un terminal qui les affiche (Terminal de macOS, terminal d'IntelliJ, etc.).
+
+## But du jeu
+
+Vous êtes le Père Noël et vous devez préserver la **magie de Noël** du village, c'est-à-dire la somme de la magie de tous les personnages.
+
+- Si la magie totale descend **sous 30**, vous **perdez**.
+- Si elle dépasse **300**, vous **gagnez**.
+- Sinon, la partie s'arrête après **20 tours**.
+
+Au départ, le village compte 8 personnages avec 10 points de magie chacun, soit 80 au total.
+
+## Le village au départ
+
+| N° | Bâtiment | Occupants au départ |
+|---|---|---|
+| 0 | Chalet (réservé aux personnages masculins) | — |
+| 1 | Enclos (réservé aux rennes) | Rudolph (renne) |
+| 2 | Confiserie | — |
+| 3 | Atelier | Pixel (lutin), Aurora (fée) |
+| 4 | Bureau de poste | Elwen (elfe) |
+| 5 | École | Fenrir (lycanthrope), Boreas (esprit) |
+| 6 | Boutique | — |
+| 7 | Aire de jeu | Léo (enfant), Olaf (bonhomme de neige) |
+| 8 | Réserve | — (stock de nourriture) |
+| 9 | Maison du Père Noël | — |
+| 10 | Tour de l'horloge | — |
+
+Les numéros sont ceux à taper quand le jeu demande un bâtiment.
+
+## Déroulement d'un tour
+
+Chaque tour commence par un bandeau `===>> Tour N <<===` et le nombre de personnages présents. Le village évolue alors tout seul :
+
+- certains personnages ont plus faim et sont plus fatigués ;
+- certains bâtiments se salissent ;
+- les réserves reçoivent de la nourriture ;
+- certains personnages font du bruit (message `… emmets un son...`) ;
+- parfois, une **créature dévore un humanoïde** du même bâtiment, surtout s'il se repose ou s'il est bruyant. Les humanoïdes témoins perdent alors 5 points de magie chacun.
+
+Vous avez ensuite **3 actions**.
+
+## Les actions
+
+À chaque action, le menu s'affiche :
+
+```text
+ >  Action 1/3 : 1) Examiner  2) Demander entretien  3) Transferer  4) Interagir avec l'horloge  0) Finir le tour
+```
+
+Tapez le numéro de l'action puis Entrée.
+
+### 1) Examiner un bâtiment
+
+Choisissez un bâtiment par son numéro. Le jeu affiche son remplissage, sa propreté et l'état de ses occupants :
+
+```text
+Batiment : Atelier (3)
+--Propriétés
+    Capacité : 2/10
+    Propreté : correct
+--Personnage présents
+    0) Lutin (0) (Pixel, 120 ans, M) - Fatigue = 3 - Faim = 2
+    1) Fee (2) (Aurora, 90 ans, F) - Fatigue = 0 - Faim = 0
+```
+
+Le nombre entre parenthèses après le type est l'identifiant du personnage ou du bâtiment.
+
+### 2) Demander l'entretien
+
+Choisissez un bâtiment : sa propreté monte d'un niveau (de `terrible` jusqu'à `excellent`). L'entretien n'est possible que si le bâtiment est **vide** et n'est pas déjà `excellent` ; sinon le jeu répond qu'il « n'est pas sale ou est vide ».
+
+Astuce : videz d'abord un bâtiment avec un transfert, puis faites-le entretenir.
+
+### 3) Transférer un personnage
+
+Le jeu demande, dans l'ordre :
+
+1. le **bâtiment source** ;
+2. le **personnage** à déplacer, par son numéro dans ce bâtiment ;
+3. le **bâtiment de destination**.
+
+Le transfert est refusé (`access interdit`) si la destination est pleine, si le personnage y est déjà, ou s'il ne respecte pas ses règles d'accès. Par exemple :
+
+- l'atelier, la boutique et le bureau de poste n'accueillent que des humanoïdes ;
+- l'enclos n'accueille que des rennes ;
+- le chalet n'accueille que des personnages de son sexe ;
+- la maison du Père Noël, la réserve et la tour de l'horloge n'accueillent personne.
+
+Un transfert utile : éloigner un humanoïde d'un bâtiment où se trouve une créature, pour éviter qu'il soit dévoré. Le lycanthrope est la créature la plus dangereuse.
+
+### 4) Interagir avec l'horloge
+
+Affiche la magie totale du village et l'heure :
+
+```text
+Quantité de magie : 80 - Heure : 18:23:57
+```
+
+C'est le meilleur moyen de savoir où vous en êtes par rapport aux seuils de 30 et 300.
+
+### 0) Finir le tour
+
+Termine le tour tout de suite, sans utiliser les actions restantes.
+
+## Problèmes connus
+
+- **« Entrez un nombre : » s'affiche alors que vous n'avez rien fait de mal.** Après le choix d'une action, le jeu affiche souvent ce message au moment de demander un bâtiment. Tapez simplement le numéro voulu : il est pris en compte.
+- **Une saisie qui n'est pas un nombre au menu des actions** (une lettre, par exemple) arrête le jeu avec une erreur. Tapez uniquement des chiffres.
+- **Un numéro invalide** (bâtiment ou personnage inexistant) affiche `Choix invalide` et consomme l'action.
+
+Pour quitter avant la fin, appuyez sur `Ctrl` + `C`.

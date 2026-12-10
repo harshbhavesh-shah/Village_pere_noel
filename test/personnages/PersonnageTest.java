@@ -142,4 +142,12 @@ class PersonnageTest {
         personnage.seRestaurer(Nourritures.CHOCOLATSCHAUD);
         assertEquals(0, personnage.getFaim());
     }
+
+    @Test
+    @DisplayName("Chaque personnage reçoit un identifiant différent")
+    void testIdentifiantsUniques() {
+        Personnage autre = new Elfe("Bernard", "M", 350);
+        assertNotEquals(personnage.getId(), autre.getId());
+        assertTrue(personnage.toString().contains("(" + personnage.getId() + ")"));
+    }
 }
