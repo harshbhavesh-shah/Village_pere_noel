@@ -30,9 +30,9 @@ public class VillagePereNoel {
 
     // Variations d'état
     private static final int VARIATION_DE_FAIM_MIN = 1;
-    private static final int VARIATION_DE_FAIM_MAX = 15;
+    private static final int VARIATION_DE_FAIM_MAX = 10;
     private static final int VARIATION_DE_FATIGUE_MIN = 1;
-    private static final int VARIATION_DE_FATIGUE_MAX = 15;
+    private static final int VARIATION_DE_FATIGUE_MAX = 10;
 
     // Simulation de tour
     private static final int NB_TOURS = 30;
@@ -40,7 +40,7 @@ public class VillagePereNoel {
 
     // Conditions de victoire
     private static final int QT_MAGIE_DEFAITE = 200;
-    private static final int QT_MAGIE_VICTOIRE = 1500;
+    private static final int QT_MAGIE_VICTOIRE = 3000;
 
     private static final Random random = new Random();
 
@@ -101,10 +101,10 @@ public class VillagePereNoel {
     private void modifierEtatPersonnages() {
         for (Batiment b : batimentsActuels) {
             for (Personnage p : b.getPersonnages()) {
-                if (random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FAIM
+                if (!(b instanceof Confiserie) && random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FAIM
                     p.augmenterFaim(random.nextInt(VARIATION_DE_FAIM_MAX - VARIATION_DE_FAIM_MIN) + VARIATION_DE_FAIM_MIN);
                 }
-                if (random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FATIGUE
+                if (!(p.estEnRepos()) && random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FATIGUE
                     p.augmenterFatigue(random.nextInt(VARIATION_DE_FATIGUE_MAX - VARIATION_DE_FATIGUE_MIN) + VARIATION_DE_FATIGUE_MIN);
                 }
             }

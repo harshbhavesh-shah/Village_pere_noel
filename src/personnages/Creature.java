@@ -42,7 +42,7 @@ public abstract non-sealed class Creature extends Personnage {
         batiment.retirerPersonnage(victime);
         for (Personnage p : batiment.getPersonnages()) {
             if (p instanceof Humanoide temoin) {
-                temoin.baisserMagie(5);   // "drastically": pick a big value
+                temoin.baisserMagie(50);
             }
         }
     }

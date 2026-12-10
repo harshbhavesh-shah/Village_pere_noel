@@ -1,5 +1,7 @@
 package personnages;
 
+import _systeme.Couleur;
+
 public final class Lycanthrope extends Creature implements EtreFantastique{
     /**
      * Construit un lycanthrope.
@@ -19,7 +21,7 @@ public final class Lycanthrope extends Creature implements EtreFantastique{
     public void etreFantastique() {
         seMettreEnActivite();
         augmenterMagie(2);
-        System.out.println(getNom() + " se transforme en être fantastique.");
+        System.out.println(Couleur.ANSI_WHITE + getNom() + " se transforme en être fantastique." + Couleur.ANSI_RESET);
     }
 
     /**

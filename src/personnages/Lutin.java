@@ -1,5 +1,7 @@
 package personnages;
 
+import _systeme.Couleur;
+
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -46,7 +48,7 @@ public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDiv
         seMettreEnActivite();
         setTravail(false);
         augmenterMagie(2);
-        System.out.println(getNom() + " se comporte en être fantastique.");
+        System.out.println(Couleur.ANSI_WHITE + getNom() + " se comporte en être fantastique." + Couleur.ANSI_RESET);
         faireFarce();
     }
     
@@ -72,7 +74,7 @@ public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDiv
         if (getBatiment() == null) {
             return null;
         }
-        System.out.println(getNom() + " est un lutin farceur : " + farce.getDescription());
+        System.out.println(Couleur.ANSI_WHITE + getNom() + " est un lutin farceur : " + farce.getDescription() + Couleur.ANSI_RESET);
         for (Personnage cible : new ArrayList<>(getBatiment().getPersonnages())) {
             if (cible != this) {
                 cible.percevoirFarce();

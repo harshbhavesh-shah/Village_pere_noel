@@ -1,5 +1,6 @@
 package personnages;
 
+import _systeme.Couleur;
 import nourritures.Nourritures;
 
 public final class BonshommeDeNeige extends Creature implements EtreFantastique{
@@ -37,10 +38,10 @@ public final class BonshommeDeNeige extends Creature implements EtreFantastique{
     public void fondre(int valeur) {
         if (estFondu()) return;
         vie = Math.max(0, vie - valeur);
-        System.out.println(getNom() + " fond un peu... (vie=" + vie + ")");
+        System.out.println(Couleur.ANSI_WHITE + getNom() + " fond un peu... (vie=" + vie + ")" + Couleur.ANSI_RESET);
         if (estFondu()) {
             baisserMagie(getMagie());
-            System.out.println(getNom() + " n'est plus qu'une flaque d'eau et un chapeau...");
+            System.out.println(Couleur.ANSI_RED + getNom() + " n'est plus qu'une flaque d'eau et un chapeau..." + Couleur.ANSI_RESET);
         }
     }
 
@@ -63,11 +64,11 @@ public final class BonshommeDeNeige extends Creature implements EtreFantastique{
     @Override
     public void etreFantastique() {
         if (estFondu()) {
-            System.out.println(getNom() + " est fondu : plus de magie possible.");
+            System.out.println(Couleur.ANSI_WHITE + getNom() + " est fondu : plus de magie possible." + Couleur.ANSI_RESET);
             return;
         }
         seMettreEnActivite();
         augmenterMagie(2);
-        System.out.println(getNom() + " s'anime en être fantastique.");
+        System.out.println(Couleur.ANSI_WHITE + getNom() + " s'anime en être fantastique." + Couleur.ANSI_RESET);
     }
 }
