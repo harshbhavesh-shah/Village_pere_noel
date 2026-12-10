@@ -40,19 +40,7 @@ public final class PereNoel {
      * @return la description du bâtiment et de ses personnages
      */
     public String examinerBatiment(Batiment batiment){
-        StringBuilder sb = new StringBuilder();
-        sb.append("\nBatiment : ");
-        sb.append(batiment);
-        sb.append("\n--Propriétés");
-        sb.append(String.format("\n    Capacité : %d/%d", batiment.getPersonnages().size(), batiment.getCapacite()));
-        sb.append("\n    Propreté : " + batiment.getDegreProprete());
-        sb.append("\n--Personnage présents");
-        int i = 0;
-        for(Personnage p : batiment.getPersonnages()){
-            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(),p.getFaim()));
-            i++;
-        }
-        return sb.toString();
+        return batiment.getStats();
     }
 
     /**

@@ -201,4 +201,26 @@ public abstract class Batiment {
     public String toString(){
         return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
     }
+
+    /**
+     * Renvoie une chaine de caractère avec les statistiques concernant le batiment : Nom, Capacité, Propreté, Liste des personnages
+     *
+     * @return (String) La chaine de caractère
+     */
+    public String getStats(){
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nBatiment : ");
+        sb.append(this);
+        sb.append("\n--Propriétés");
+        sb.append(String.format("\n    Capacité : %d/%d", this.getPersonnages().size(), this.getCapacite()));
+        sb.append("\n    Propreté : ");
+        sb.append(this.getDegreProprete());
+        sb.append("\n--Personnage présents");
+        int i = 0;
+        for(Personnage p : this.getPersonnages()){
+            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(),p.getFaim()));
+            i++;
+        }
+        return sb.toString();
+    }
 }
