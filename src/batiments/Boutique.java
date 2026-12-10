@@ -8,22 +8,22 @@ public class Boutique extends Batiment{
     /**
      * Construit une boutique, de catégorie humanoïde.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
      */
-    public Boutique(int superficie, int capacite) {
-        super(superficie, capacite, Proprete.bon);
-        setCategorieAutorise(Humanoide.class);
+    public Boutique(int area, int capacity) {
+        super(area, capacity, Proprete.bon);
+        setAllowedCategory(Humanoide.class);
     }
 
     /**
      * Fait se divertir les occupants qui le peuvent.
      */
     @Override
-    public void executerActivites() {
-        for (Personnage personnage : getPersonnages()) {
-            if (personnage instanceof PeutSeDivertir persoDivertissable) {
-                persoDivertissable.seDivertir();
+    public void runActivities() {
+        for (Personnage character : getCharacters()) {
+            if (character instanceof PeutSeDivertir funCharacter) {
+                funCharacter.haveFun();
             }
         }
     }

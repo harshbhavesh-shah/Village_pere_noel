@@ -1,24 +1,26 @@
 package personnages;
 
+import _systeme.Couleur;
+
 public abstract non-sealed class Humanoide extends Personnage{
-    private boolean auTravail;
-    public static final int FATIGUEMAX = 3;
-    private static final int GAINM = 2;
-    private static final int FATIGUEGAIN = 1;
+    private boolean working;
+    public static final int MAX_FATIGUE = 3;
+    private static final int MAGIC_GAIN = 2;
+    private static final int FATIGUE_GAIN = 1;
 
     /**
      * Construit un humanoïde, qui n'est pas au travail.
      *
-     * @param nom le nom du personnage
-     * @param sexe le sexe du personnage
+     * @param name le nom du personnage
+     * @param sex le sexe du personnage
      * @param age l'âge du personnage
-     * @param faim le niveau de faim initial
+     * @param hunger le niveau de faim initial
      * @param fatigue le niveau de fatigue initial
-     * @param magie le niveau de magie de Noël initial
+     * @param magic le niveau de magie de Noël initial
      */
-    public Humanoide(String nom, String sexe, int age, int faim, int fatigue, int magie) {
-        super(nom, sexe, age, faim, fatigue, magie);
-        this.auTravail = false;
+    public Humanoide(String name, String sex, int age, int hunger, int fatigue, int magic) {
+        super(name, sex, age, hunger, fatigue, magic);
+        this.working = false;
     }
 
     /**
@@ -26,29 +28,29 @@ public abstract non-sealed class Humanoide extends Personnage{
      *
      * @return {@code true} s'il est au travail
      */
-    public boolean estAuTravail() {
-        return auTravail;
+    public boolean isWorking() {
+        return working;
     }
 
     /**
      * Modifie l'état de travail.
      *
-     * @param auTravail {@code true} si l'humanoïde travaille
+     * @param working {@code true} si l'humanoïde travaille
      */
-    public void setTravail(boolean auTravail) {
-        this.auTravail = auTravail;
+    public void setWorking(boolean working) {
+        this.working = working;
     }
 
     /**
      * Réagit à une farce : la magie augmente si l'humanoïde ne travaille pas.
      */
     @Override
-    public void percevoirFarce() {
-        if (!estAuTravail()) {
-            augmenterMagie(2);
-            System.out.println(getNom() + " perçoit une farce et rit : la magie augmente !");
+    public void perceivePrank() {
+        if (!isWorking()) {
+            increaseMagic(2);
+            System.out.println(Couleur.ANSI_WHITE + getName() + " perçoit une farce et rit : la magie augmente !" + Couleur.ANSI_RESET);
         } else {
-            System.out.println(getNom() + " perçoit une farce mais est au travail.");
+            System.out.println(Couleur.ANSI_WHITE + getName() + " perçoit une farce mais est au travail." + Couleur.ANSI_RESET);
         }
     }
     
@@ -57,17 +59,17 @@ public abstract non-sealed class Humanoide extends Personnage{
      *
      * @return {@code true} s'il a travaillé, {@code false} s'il est trop fatigué
      */
-    protected boolean executerTravail() {
-        if (getFatigue() > FATIGUEMAX) {
-            setTravail(false);
-            System.out.println(getNom() + " est trop fatigué pour travailler.");
+    protected boolean doWork() {
+        if (getFatigue() > MAX_FATIGUE) {
+            setWorking(false);
+            System.out.println(Couleur.ANSI_WHITE + getName() + " est trop fatigué pour travailler." + Couleur.ANSI_RESET);
             return false;
         }
-        seMettreEnActivite();
-        setTravail(true);
-        augmenterMagie(GAINM);
-        augmenterFatigue(FATIGUEGAIN);
-        System.out.println(getNom() + " travaille.");
+        becomeActive();
+        setWorking(true);
+        increaseMagic(MAGIC_GAIN);
+        increaseFatigue(FATIGUE_GAIN);
+        System.out.println(Couleur.ANSI_WHITE + getName() + " travaille." + Couleur.ANSI_RESET);
         return true;
     }
 
@@ -75,8 +77,8 @@ public abstract non-sealed class Humanoide extends Personnage{
      * Déplace l'humanoïde, qui quitte alors son travail.
      */
     @Override
-    public void seDeplacer() {
-        super.seDeplacer();
-        setTravail(false);
+    public void move() {
+        super.move();
+        setWorking(false);
     }
 }

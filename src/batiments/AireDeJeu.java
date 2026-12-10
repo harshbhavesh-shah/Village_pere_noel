@@ -8,24 +8,24 @@ public class AireDeJeu extends Batiment{
     /**
      * Construit une aire de jeu.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
      */
-    public AireDeJeu(int superficie, int capacite) {
-        super(superficie, capacite, Proprete.bon);
+    public AireDeJeu(int area, int capacity) {
+        super(area, capacity, Proprete.bon);
     }
 
     /**
      * Fait se divertir les occupants qui le peuvent et agir les êtres fantastiques.
      */
     @Override
-    public void executerActivites() {
-        for (Personnage personnage : getPersonnages()){
-            if (personnage instanceof PeutSeDivertir persoDivertissable){
-                persoDivertissable.seDivertir();
+    public void runActivities() {
+        for (Personnage character : getCharacters()){
+            if (character instanceof PeutSeDivertir funCharacter){
+                funCharacter.haveFun();
             }
-            if (personnage instanceof EtreFantastique persoFantastique){
-                persoFantastique.etreFantastique();
+            if (character instanceof EtreFantastique fantasticCharacter){
+                fantasticCharacter.beFantastic();
             }
         }
     }

@@ -12,101 +12,101 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Tests unitaires pour la classe Reserve")
 class ReserveTest {
 
-    private Reserve reserve;
+    private Reserve storehouse;
 
     @BeforeEach
     void setUp() {
-        reserve = new Reserve(60, 3);
+        storehouse = new Reserve(60, 3);
     }
 
     @Test
     @DisplayName("Une nouvelle réserve est vide")
     void testReserveVide() {
-        assertTrue(reserve.getStockDeNourriture().isEmpty());
+        assertTrue(storehouse.getFoodStock().isEmpty());
     }
 
     @Test
     @DisplayName("addNourriture ajoute la nourriture au stock")
     void testAjouter() {
-        reserve.addNourriture(Nourritures.BISCUITS);
-        reserve.addNourriture(Nourritures.GRUAU);
-        assertEquals(List.of(Nourritures.BISCUITS, Nourritures.GRUAU), reserve.getStockDeNourriture());
+        storehouse.addFood(Nourritures.BISCUITS);
+        storehouse.addFood(Nourritures.GRUAU);
+        assertEquals(List.of(Nourritures.BISCUITS, Nourritures.GRUAU), storehouse.getFoodStock());
     }
 
     @Test
     @DisplayName("Une même nourriture peut être stockée plusieurs fois")
     void testAjouterDoublons() {
-        reserve.addNourriture(Nourritures.GUIMAUVES);
-        reserve.addNourriture(Nourritures.GUIMAUVES);
-        assertEquals(2, reserve.getStockDeNourriture().size());
+        storehouse.addFood(Nourritures.GUIMAUVES);
+        storehouse.addFood(Nourritures.GUIMAUVES);
+        assertEquals(2, storehouse.getFoodStock().size());
     }
 
     @Test
     @DisplayName("addNourriture ignore les ajouts au-delà de la capacité de stockage")
     void testCapaciteMaximale() {
-        reserve.addNourriture(Nourritures.BISCUITS);
-        reserve.addNourriture(Nourritures.GRUAU);
-        reserve.addNourriture(Nourritures.FRIANDISE);
-        reserve.addNourriture(Nourritures.CHOCOLATSCHAUD);
-        assertEquals(3, reserve.getStockDeNourriture().size());
-        assertFalse(reserve.getStockDeNourriture().contains(Nourritures.CHOCOLATSCHAUD));
+        storehouse.addFood(Nourritures.BISCUITS);
+        storehouse.addFood(Nourritures.GRUAU);
+        storehouse.addFood(Nourritures.FRIANDISE);
+        storehouse.addFood(Nourritures.CHOCOLATSCHAUD);
+        assertEquals(3, storehouse.getFoodStock().size());
+        assertFalse(storehouse.getFoodStock().contains(Nourritures.CHOCOLATSCHAUD));
     }
 
     @Test
     @DisplayName("Une réserve de capacité 0 n'accepte aucune nourriture")
     void testCapaciteNulle() {
         Reserve vide = new Reserve(10, 0);
-        vide.addNourriture(Nourritures.BISCUITS);
-        assertTrue(vide.getStockDeNourriture().isEmpty());
+        vide.addFood(Nourritures.BISCUITS);
+        assertTrue(vide.getFoodStock().isEmpty());
     }
 
     @Test
     @DisplayName("removeNourriture retire une seule occurrence de la nourriture")
     void testRetirer() {
-        reserve.addNourriture(Nourritures.GRUAU);
-        reserve.addNourriture(Nourritures.GRUAU);
-        reserve.removeNourriture(Nourritures.GRUAU);
-        assertEquals(List.of(Nourritures.GRUAU), reserve.getStockDeNourriture());
+        storehouse.addFood(Nourritures.GRUAU);
+        storehouse.addFood(Nourritures.GRUAU);
+        storehouse.removeFood(Nourritures.GRUAU);
+        assertEquals(List.of(Nourritures.GRUAU), storehouse.getFoodStock());
     }
 
     @Test
     @DisplayName("removeNourriture d'une nourriture absente ne change rien")
     void testRetirerAbsente() {
-        reserve.addNourriture(Nourritures.BISCUITS);
-        reserve.removeNourriture(Nourritures.FRIANDISE);
-        assertEquals(List.of(Nourritures.BISCUITS), reserve.getStockDeNourriture());
+        storehouse.addFood(Nourritures.BISCUITS);
+        storehouse.removeFood(Nourritures.FRIANDISE);
+        assertEquals(List.of(Nourritures.BISCUITS), storehouse.getFoodStock());
     }
 
     @Test
     @DisplayName("Retirer une nourriture libère de la place dans la réserve")
     void testRetirerLibereDeLaPlace() {
-        reserve.addNourriture(Nourritures.BISCUITS);
-        reserve.addNourriture(Nourritures.GRUAU);
-        reserve.addNourriture(Nourritures.FRIANDISE);
-        reserve.removeNourriture(Nourritures.GRUAU);
-        reserve.addNourriture(Nourritures.CHOCOLATSCHAUD);
-        assertTrue(reserve.getStockDeNourriture().contains(Nourritures.CHOCOLATSCHAUD));
+        storehouse.addFood(Nourritures.BISCUITS);
+        storehouse.addFood(Nourritures.GRUAU);
+        storehouse.addFood(Nourritures.FRIANDISE);
+        storehouse.removeFood(Nourritures.GRUAU);
+        storehouse.addFood(Nourritures.CHOCOLATSCHAUD);
+        assertTrue(storehouse.getFoodStock().contains(Nourritures.CHOCOLATSCHAUD));
     }
 
     @Test
     @DisplayName("augmenterReserve ajoute plusieurs unités d'une nourriture")
     void testAugmenterReserve() {
-        reserve.augmenterReserve(Nourritures.BISCUITS, 2);
-        assertEquals(List.of(Nourritures.BISCUITS, Nourritures.BISCUITS), reserve.getStockDeNourriture());
+        storehouse.increaseStock(Nourritures.BISCUITS, 2);
+        assertEquals(List.of(Nourritures.BISCUITS, Nourritures.BISCUITS), storehouse.getFoodStock());
     }
 
     @Test
     @DisplayName("augmenterReserve s'arrête à la capacité de stockage")
     void testAugmenterReserveCapacite() {
-        reserve.augmenterReserve(Nourritures.GRUAU, 10);
-        assertEquals(3, reserve.getStockDeNourriture().size());
+        storehouse.increaseStock(Nourritures.GRUAU, 10);
+        assertEquals(3, storehouse.getFoodStock().size());
     }
 
     @Test
     @DisplayName("augmenterReserve avec une quantité nulle ou négative n'ajoute rien")
     void testAugmenterReserveQuantiteNulle() {
-        reserve.augmenterReserve(Nourritures.GRUAU, 0);
-        reserve.augmenterReserve(Nourritures.GRUAU, -2);
-        assertTrue(reserve.getStockDeNourriture().isEmpty());
+        storehouse.increaseStock(Nourritures.GRUAU, 0);
+        storehouse.increaseStock(Nourritures.GRUAU, -2);
+        assertTrue(storehouse.getFoodStock().isEmpty());
     }
 }

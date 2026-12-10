@@ -34,19 +34,19 @@ class VillagePereNoelIntegrationTest {
         Fee clochette = new Fee("Clochette", "F", 120);
         Elfe bernard = new Elfe("Bernard", "M", 350);
 
-        Atelier atelier = ouvrir(new Atelier(400, 30), Humanoide.class, Lutin.class, Fee.class);
-        BureauDePoste poste = ouvrir(new BureauDePoste(80, 5), Humanoide.class, Elfe.class);
-        assertTrue(atelier.rejoindre(fizzy));
-        assertTrue(atelier.rejoindre(clochette));
-        assertTrue(poste.rejoindre(bernard));
+        Atelier workshop = ouvrir(new Atelier(400, 30), Humanoide.class, Lutin.class, Fee.class);
+        BureauDePoste postOffice = ouvrir(new BureauDePoste(80, 5), Humanoide.class, Elfe.class);
+        assertTrue(workshop.join(fizzy));
+        assertTrue(workshop.join(clochette));
+        assertTrue(postOffice.join(bernard));
 
-        atelier.executerActivites();
-        poste.executerActivites();
+        workshop.runActivities();
+        postOffice.runActivities();
 
         for (Humanoide travailleur : List.<Humanoide>of(fizzy, clochette, bernard)) {
-            assertTrue(travailleur.estAuTravail());
-            travailleur.percevoirFarce();
-            assertEquals(12, travailleur.getMagie());
+            assertTrue(travailleur.isWorking());
+            travailleur.perceivePrank();
+            assertEquals(12, travailleur.getMagic());
         }
     }
 
@@ -57,49 +57,49 @@ class VillagePereNoelIntegrationTest {
         Lutin fizzy = new Lutin("Fizzy", "M", 80);
         Fee clochette = new Fee("Clochette", "F", 120);
 
-        // ajout direct, sans setBatiment, pour éviter les farces aléatoires du lutin
-        AireDeJeu aire = new AireDeJeu(200, 25);
-        Ecole ecole = new Ecole(300, 40);
-        aire.getPersonnages().addAll(List.of(lea, fizzy));
-        ecole.getPersonnages().addAll(List.of(clochette, fizzy));
+        // ajout direct, sans setBuilding, pour éviter les farces aléatoires du lutin
+        AireDeJeu playground = new AireDeJeu(200, 25);
+        Ecole school = new Ecole(300, 40);
+        playground.getCharacters().addAll(List.of(lea, fizzy));
+        school.getCharacters().addAll(List.of(clochette, fizzy));
 
-        aire.executerActivites();
-        ecole.executerActivites();
-        lea.percevoirFarce();
+        playground.runActivities();
+        school.runActivities();
+        lea.perceivePrank();
 
-        assertEquals(18, lea.getMagie());
-        assertEquals(16, fizzy.getMagie());
-        assertEquals(12, clochette.getMagie());
+        assertEquals(18, lea.getMagic());
+        assertEquals(16, fizzy.getMagic());
+        assertEquals(12, clochette.getMagic());
     }
 
     @Test
     @DisplayName("Un elfe travaille, mange à la confiserie puis dort au chalet ; l'atelier est nettoyé")
     void scenarioJourneeComplete() {
-        PereNoel pereNoel = PereNoel.getInstance();
+        PereNoel santa = PereNoel.getInstance();
         Elfe bernard = new Elfe("Bernard", "M", 350);
-        Reserve reserve = new Reserve(60, 4);
-        reserve.augmenterReserve(Nourritures.GRUAU, 4);
+        Reserve storehouse = new Reserve(60, 4);
+        storehouse.increaseStock(Nourritures.GRUAU, 4);
 
-        BureauDePoste poste = ouvrir(new BureauDePoste(80, 5), Humanoide.class, Elfe.class);
-        Confiserie confiserie = ouvrir(new Confiserie(90, 12, reserve), Humanoide.class, Elfe.class);
+        BureauDePoste postOffice = ouvrir(new BureauDePoste(80, 5), Humanoide.class, Elfe.class);
+        Confiserie sweetShop = ouvrir(new Confiserie(90, 12, storehouse), Humanoide.class, Elfe.class);
         Chalet chalet = ouvrir(new Chalet(120, 6, "M"), Humanoide.class, Elfe.class);
 
-        poste.rejoindre(bernard);
-        poste.executerActivites();
-        poste.augmenterSalete();
-        bernard.augmenterFaim(2);
+        postOffice.join(bernard);
+        postOffice.runActivities();
+        postOffice.makeDirtier();
+        bernard.increaseHunger(2);
 
-        capturer(() -> pereNoel.transfererPersonnage(bernard, poste, confiserie));
-        confiserie.executerActivites();
-        capturer(() -> pereNoel.demanderEntretien(poste));
-        pereNoel.transfererPersonnage(bernard, confiserie, chalet);
-        chalet.executerActivites();
+        capturer(() -> santa.transferCharacter(bernard, postOffice, sweetShop));
+        sweetShop.runActivities();
+        capturer(() -> santa.requestCleaning(postOffice));
+        santa.transferCharacter(bernard, sweetShop, chalet);
+        chalet.runActivities();
 
-        assertEquals(Proprete.bon, poste.getDegreProprete());
-        assertEquals(0, bernard.getFaim());
-        assertEquals(3, reserve.getStockDeNourriture().size());
-        assertSame(chalet, bernard.getBatiment());
-        assertTrue(confiserie.getPersonnages().isEmpty());
-        assertTrue(bernard.estEnRepos());
+        assertEquals(Proprete.bon, postOffice.getCleanliness());
+        assertEquals(0, bernard.getHunger());
+        assertEquals(3, storehouse.getFoodStock().size());
+        assertSame(chalet, bernard.getBuilding());
+        assertTrue(sweetShop.getCharacters().isEmpty());
+        assertTrue(bernard.isResting());
     }
 }

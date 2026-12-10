@@ -9,20 +9,20 @@ public final class Peuplement {
     }
 
     /** Place des personnages dans un bâtiment sans passer par les règles d'accès. */
-    public static <B extends Batiment> B installer(B batiment, Personnage... personnages) {
-        for (Personnage personnage : personnages) {
-            batiment.getPersonnages().add(personnage);
-            personnage.setBatiment(batiment);
+    public static <B extends Batiment> B installer(B building, Personnage... characters) {
+        for (Personnage character : characters) {
+            building.getCharacters().add(character);
+            character.setBuilding(building);
         }
-        return batiment;
+        return building;
     }
 
     /** Configure la catégorie et les types autorisés d'un bâtiment. */
     @SafeVarargs
-    public static <B extends Batiment> B ouvrir(B batiment, Class<? extends Personnage> categorie,
+    public static <B extends Batiment> B ouvrir(B building, Class<? extends Personnage> categorie,
                                                 Class<? extends Personnage>... types) {
-        batiment.setCategorieAutorise(categorie);
-        batiment.setTypesAutorise(types);
-        return batiment;
+        building.setAllowedCategory(categorie);
+        building.setAllowedTypes(types);
+        return building;
     }
 }

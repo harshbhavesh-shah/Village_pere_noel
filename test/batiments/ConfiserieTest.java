@@ -15,70 +15,70 @@ import static support.Peuplement.installer;
 @DisplayName("Tests unitaires pour la classe Confiserie")
 class ConfiserieTest {
 
-    private Reserve reserve;
-    private Confiserie confiserie;
+    private Reserve storehouse;
+    private Confiserie sweetShop;
     private Elfe elfe;
 
     @BeforeEach
     void setUp() {
-        reserve = new Reserve(60, 10);
-        confiserie = new Confiserie(90, 12, reserve);
+        storehouse = new Reserve(60, 10);
+        sweetShop = new Confiserie(90, 12, storehouse);
         elfe = new Elfe("Bernard", "M", 350);
-        installer(confiserie, elfe);
+        installer(sweetShop, elfe);
     }
 
     @Test
     @DisplayName("La réserve est fournie au constructeur ou par setReserve")
     void testReserve() {
-        assertSame(reserve, confiserie.getReserve());
+        assertSame(storehouse, sweetShop.getStorehouse());
 
         Confiserie sansReserve = new Confiserie(90, 12);
-        assertNull(sansReserve.getReserve());
-        sansReserve.setReserve(reserve);
-        assertSame(reserve, sansReserve.getReserve());
+        assertNull(sansReserve.getStorehouse());
+        sansReserve.setStorehouse(storehouse);
+        assertSame(storehouse, sansReserve.getStorehouse());
     }
 
     @Test
     @DisplayName("Un personnage affamé mange une nourriture de la réserve")
     void testRepas() {
-        elfe.augmenterFaim(8);
-        reserve.augmenterReserve(Nourritures.CHOCOLATSCHAUD, 2);
+        elfe.increaseHunger(8);
+        storehouse.increaseStock(Nourritures.CHOCOLATSCHAUD, 2);
 
-        confiserie.executerActivites();
+        sweetShop.runActivities();
 
-        assertEquals(3, elfe.getFaim());
-        assertEquals(List.of(Nourritures.CHOCOLATSCHAUD), reserve.getStockDeNourriture());
+        assertEquals(3, elfe.getHunger());
+        assertEquals(List.of(Nourritures.CHOCOLATSCHAUD), storehouse.getFoodStock());
     }
 
     @Test
     @DisplayName("Un personnage sans faim ne consomme rien")
     void testSansFaim() {
-        reserve.addNourriture(Nourritures.BISCUITS);
+        storehouse.addFood(Nourritures.BISCUITS);
 
-        confiserie.executerActivites();
+        sweetShop.runActivities();
 
-        assertEquals(0, elfe.getFaim());
-        assertEquals(1, reserve.getStockDeNourriture().size());
+        assertEquals(0, elfe.getHunger());
+        assertEquals(1, storehouse.getFoodStock().size());
     }
 
     @Test
     @DisplayName("Avec une réserve vide, la faim ne change pas et un message est affiché")
     void testReserveVide() {
-        elfe.augmenterFaim(4);
+        elfe.increaseHunger(4);
 
-        String sortie = capturer(confiserie::executerActivites);
+        String sortie = capturer(sweetShop::runActivities);
 
-        assertEquals(4, elfe.getFaim());
+        assertEquals(4, elfe.getHunger());
         assertTrue(sortie.contains("la réserve est vide"));
     }
 
     @Test
     @DisplayName("Sans réserve, rien ne se passe")
     void testSansReserve() {
-        confiserie.setReserve(null);
-        elfe.augmenterFaim(4);
+        sweetShop.setStorehouse(null);
+        elfe.increaseHunger(4);
 
-        assertDoesNotThrow(confiserie::executerActivites);
-        assertEquals(4, elfe.getFaim());
+        assertDoesNotThrow(sweetShop::runActivities);
+        assertEquals(4, elfe.getHunger());
     }
 }

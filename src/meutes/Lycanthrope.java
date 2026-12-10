@@ -3,131 +3,131 @@ package meutes;
 import java.util.List;
 
 class Lycanthrope {
-    private final String nom;
-    private final Sexe sexe;
-    private CategorieAge categorieAge;
+    private final String name;
+    private final Sexe sex;
+    private CategorieAge ageCategory;
     private int force;
-    private int facteurDomination;
-    private Rang rang;
-    private int facteurImpetuosite;
-    private Meute meute;
-    private Forme forme = Forme.LOUP;
+    private int dominanceFactor;
+    private Rang rank;
+    private int impetuosityFactor;
+    private Meute pack;
+    private Forme form = Forme.LOUP;
     // Niveau a faire
 
     // lycanthrope solo
-    public Lycanthrope(String nom, Sexe sexe, CategorieAge categorieAge, int force, int facteurImpetuosite) {
-        this.nom = nom;
-        this.sexe = sexe;
-        this.categorieAge = categorieAge;
+    public Lycanthrope(String name, Sexe sex, CategorieAge ageCategory, int force, int impetuosityFactor) {
+        this.name = name;
+        this.sex = sex;
+        this.ageCategory = ageCategory;
         this.force = force;
-        this.facteurImpetuosite = facteurImpetuosite;
+        this.impetuosityFactor = impetuosityFactor;
     }
 
-    public String getNom() {
-        return nom;
+    public String getName() {
+        return name;
     }
 
-    public Sexe getSexe() {
-        return sexe;
+    public Sexe getSex() {
+        return sex;
     }
 
-    public CategorieAge getCategorieAge() {
-        return categorieAge;
+    public CategorieAge getAgeCategory() {
+        return ageCategory;
     }
 
-    public void setCategorieAge(CategorieAge c) {
-        this.categorieAge = c;
+    public void setAgeCategory(CategorieAge c) {
+        this.ageCategory = c;
     }
 
     public int getForce() {
         return force;
     }
 
-    public int getFacteurDomination() {
-        return facteurDomination;
+    public int getDominanceFactor() {
+        return dominanceFactor;
     }
 
-    public Rang getRang() {
-        return rang;
+    public Rang getRank() {
+        return rank;
     }
 
-    public int getFacteurImpetuosite() {
-        return facteurImpetuosite;
+    public int getImpetuosityFactor() {
+        return impetuosityFactor;
     }
 
-    public Meute getMeute() {
-        return meute;
+    public Meute getPack() {
+        return pack;
     }
 
-    public void setMeute(Meute m) {
-        this.meute = m;
+    public void setPack(Meute m) {
+        this.pack = m;
     }
 
-    public Forme getForme() {
-        return forme;
+    public Forme getForm() {
+        return form;
     }
 
-    public boolean estSolitaire() {
-        return meute == null;
+    public boolean isLoner() {
+        return pack == null;
     }
 
     public void augmenterDomination() {
-        facteurDomination++;
+        dominanceFactor++;
     } // a adapté après avoir fait la meute
 
     public void baisserDomination() {
-        facteurDomination--;
+        dominanceFactor--;
     } // a adapté après avoir fait la meute
 
-    public void setRang(Rang rang) {
-        this.rang = rang;
+    public void setRang(Rang rank) {
+        this.rank = rank;
     }
 
     public void echangerRang(Lycanthrope autre) {
-        Rang temp = this.rang;
-        this.rang = autre.rang;
-        autre.rang = temp;
+        Rang temp = this.rank;
+        this.rank = autre.rank;
+        autre.rank = temp;
     }
 
-    public void afficherCarac() {
-        System.out.println("Nom : " + nom);
-        System.out.println("Sexe : " + sexe);
-        System.out.println("Age : " + categorieAge);
+    public void displayStats() {
+        System.out.println("Nom : " + name);
+        System.out.println("Sexe : " + sex);
+        System.out.println("Age : " + ageCategory);
         System.out.println("Force : " + force);
-        System.out.println("Facteur de domination : " + facteurDomination);
-        System.out.println("Rang : " + rang);
-        System.out.println("Facteur d'impetuosité : " + facteurImpetuosite);
-        System.out.println("Forme : " + forme);
-        if (meute == null) {
-            System.out.println("Solitaire : " + nom);
+        System.out.println("Facteur de domination : " + dominanceFactor);
+        System.out.println("Rang : " + rank);
+        System.out.println("Facteur d'impetuosité : " + impetuosityFactor);
+        System.out.println("Forme : " + form);
+        if (pack == null) {
+            System.out.println("Solitaire : " + name);
         } else {
-            System.out.println("Meute : " + meute);
+            System.out.println("Meute : " + pack);
         }
     }
 
     public int getNiveau() {
         int bonusRang = 0;
-        if (rang != null) { // rang solitaire = null
-            bonusRang = Rang.values().length - 1 - rang.ordinal();
+        if (rank != null) { // rang solitaire = null
+            bonusRang = Rang.values().length - 1 - rank.ordinal();
         }
-        return force + facteurDomination + categorieAge.getBonusNiveau() + bonusRang;
+        return force + dominanceFactor + ageCategory.getBonusNiveau() + bonusRang;
     }
 
-    public void hurler(TypeHurlement type, Lycanthrope cible, List<Lycanthrope> tous, boolean reponse) {
-        if (forme != Forme.LOUP) {
+    public void howl(TypeHurlement type, Lycanthrope target, List<Lycanthrope> tous, boolean reponse) {
+        if (form != Forme.LOUP) {
             return; // un humain ne hurle pas
         }
-        Hurlement hurlement = new Hurlement(type, this, cible, reponse);
+        Hurlement hurlement = new Hurlement(type, this, target, reponse);
         hurlement.caracHurlement();
         for (Lycanthrope l : tous) {
             if (l != this) {
-                l.entendreHurler(hurlement, tous);
+                l.hearHowl(hurlement, tous);
             }
         }
     }
 
-    public void entendreHurler(Hurlement hurlement, List<Lycanthrope> tous) {
-        if (forme != Forme.LOUP) {
+    public void hearHowl(Hurlement hurlement, List<Lycanthrope> tous) {
+        if (form != Forme.LOUP) {
             return; // un humain n'entend pas
         }
         Lycanthrope hurleur = hurlement.getHurleur();
@@ -137,16 +137,16 @@ class Lycanthrope {
                 if (hurlement.getReponce()) {
                     break;
                 }
-                boolean memeMeute = meute != null && meute == hurleur.getMeute();
-                if (memeMeute || (meute != null && Math.random() < 0.3)) {
-                    hurler(TypeHurlement.APPEL, null, tous, true);
+                boolean memeMeute = pack != null && pack == hurleur.getPack();
+                if (memeMeute || (pack != null && Math.random() < 0.3)) {
+                    howl(TypeHurlement.APPEL, null, tous, true);
                 }
                 break;
 
             case DOMINATION:
                 if (hurlement.getCible() == this) {
-                    boolean soumis = hurleur.getNiveau() > getNiveau() || rang == Rang.OMEGA;
-                    hurler(soumis ? TypeHurlement.SOUMISSION : TypeHurlement.AGRESSIVITE, hurleur, tous, true);
+                    boolean soumis = hurleur.getNiveau() > getNiveau() || rank == Rang.OMEGA;
+                    howl(soumis ? TypeHurlement.SOUMISSION : TypeHurlement.AGRESSIVITE, hurleur, tous, true);
                 }
                 break;
 
@@ -154,7 +154,7 @@ class Lycanthrope {
                 if (hurlement.getCible() == this) {
                     augmenterDomination();
                     hurleur.baisserDomination();
-                    if (meute != null && meute == hurleur.getMeute()) {
+                    if (pack != null && pack == hurleur.getPack()) {
                         echangerRang(hurleur);
                     }
                 }
@@ -168,17 +168,17 @@ class Lycanthrope {
         }
     }
 
-    public void seSeparerMeute() {
-        System.out.println(nom + " se sépare de " + meute);
-        setMeute(null);
-        rang = null;
+    public void leavePack() {
+        System.out.println(name + " se sépare de " + pack);
+        setPack(null);
+        rank = null;
     }
 
-    public void seTransforme() {
-        if (this.forme == Forme.LOUP) {
-            this.forme = Forme.HUMAIN;
+    public void transform() {
+        if (this.form == Forme.LOUP) {
+            this.form = Forme.HUMAIN;
         } else {
-            this.forme = Forme.LOUP;
+            this.form = Forme.LOUP;
         }
     }
 }

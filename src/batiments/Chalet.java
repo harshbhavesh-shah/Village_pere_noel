@@ -1,23 +1,24 @@
 package batiments;
 
+import _systeme.Couleur;
 import personnages.Humanoide;
 import personnages.Personnage;
 
 import java.util.Arrays;
 
 public class Chalet extends Batiment{
-    private final String sexe;
+    private final String sex;
 
     /**
      * Construit un chalet non mixte.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
-     * @param sexe le sexe des occupants admis
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
+     * @param sex le sexe des occupants admis
      */
-    public Chalet(int superficie, int capacite, String sexe) {
-        super(superficie, capacite, Proprete.bon);
-        this.sexe = sexe;
+    public Chalet(int area, int capacity, String sex) {
+        super(area, capacity, Proprete.bon);
+        this.sex = sex;
     }
 
     /**
@@ -25,8 +26,8 @@ public class Chalet extends Batiment{
      *
      * @return le sexe admis
      */
-    public String getSexe(){
-        return this.sexe;
+    public String getSex(){
+        return this.sex;
     }
 
     /**
@@ -36,20 +37,25 @@ public class Chalet extends Batiment{
      * @return {@code true} si le personnage peut entrer dans ce chalet
      */
     @Override
-    public boolean peutAccueillir(Personnage p) {
-        if (!super.peutAccueillir(p)) return false;
-        return sexe.equals(p.getSexe());     // on ajoute la condition de dortoir non mixte
-    } //rejoindre() défini dans la classe mere, appel peutAccueillir() directement
+    public boolean canAccept(Personnage p) {
+        if (!super.canAccept(p)) return false;
+        return sex.equals(p.getSex());     // on ajoute la condition de dortoir non mixte
+    } //join() défini dans la classe mere, appel canAccept() directement
 
     /**
      * Fait se reposer les humanoïdes présents.
      */
     @Override
-    public void executerActivites() {
-        for (Personnage personnage : getPersonnages()) {
-            if (personnage instanceof Humanoide) {
-                personnage.seReposer();
+    public void runActivities() {
+        for (Personnage character : getCharacters()) {
+            if (character instanceof Humanoide) {
+                character.rest();
             }
         }
+    }
+
+    @Override
+    public String toString(){
+        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + " (" + this.getSex() + ") " + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
     }
 }

@@ -7,23 +7,23 @@ public class Atelier extends Batiment{
     /**
      * Construit un atelier, de catégorie humanoïde.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
      */
-    public Atelier(int superficie, int capacite) {
-        super(superficie, capacite, Proprete.bon);
-        setCategorieAutorise(Humanoide.class);
+    public Atelier(int area, int capacity) {
+        super(area, capacity, Proprete.bon);
+        setAllowedCategory(Humanoide.class);
     }
 
     /**
      * Fait travailler les lutins et les fées présents.
      */
     @Override
-    public void executerActivites() {
-        for (Personnage personnage : getPersonnages()) {
-            if (personnage instanceof PeutTravailler persoTravailleur) {
-                if (persoTravailleur instanceof Lutin || persoTravailleur instanceof Fee) {
-                    persoTravailleur.travailler();
+    public void runActivities() {
+        for (Personnage character : getCharacters()) {
+            if (character instanceof PeutTravailler workingCharacter) {
+                if (workingCharacter instanceof Lutin || workingCharacter instanceof Fee) {
+                    workingCharacter.work();
                 }
             }
         }

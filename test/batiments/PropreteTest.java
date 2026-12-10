@@ -27,7 +27,7 @@ class PropreteTest {
     })
     @DisplayName("nettoyer monte d'un niveau sans dépasser excellent")
     void testNettoyer(Proprete avant, Proprete apres) {
-        assertEquals(apres, avant.nettoyer());
+        assertEquals(apres, avant.clean());
     }
 
     @ParameterizedTest(name = "{0} -> {1}")
@@ -40,6 +40,6 @@ class PropreteTest {
     })
     @DisplayName("salir descend d'un niveau sans dépasser terrible")
     void testSalir(Proprete avant, Proprete apres) {
-        assertEquals(apres, avant.salir());
+        assertEquals(apres, avant.dirty());
     }
 }
