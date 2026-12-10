@@ -29,12 +29,18 @@ public class VillagePereNoel {
     private static final double CHANCE_DEVORER_BRUYANT = 0.2;
 
     // Variations d'état
-    private static final int VARIATION_DE_FAIM = 2;
-    private static final int VARIATION_DE_FATIGUE = 3;
+    private static final int VARIATION_DE_FAIM_MIN = 1;
+    private static final int VARIATION_DE_FAIM_MAX = 15;
+    private static final int VARIATION_DE_FATIGUE_MIN = 1;
+    private static final int VARIATION_DE_FATIGUE_MAX = 15;
 
     // Simulation de tour
-    private static final int NB_TOURS = 20;
-    private static final int ACTIONS_PAR_TOUR = 3;
+    private static final int NB_TOURS = 30;
+    private static final int ACTIONS_PAR_TOUR = 10;
+
+    // Conditions de victoire
+    private static final int QT_MAGIE_DEFAITE = 200;
+    private static final int QT_MAGIE_VICTOIRE = 1500;
 
     private static final Random random = new Random();
 
@@ -93,9 +99,11 @@ public class VillagePereNoel {
     private void modifierEtatPersonnages() {
         for (Batiment b : batimentsActuels) {
             for (Personnage p : b.getPersonnages()) {
-                if (random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) {
-                    p.augmenterFaim(VARIATION_DE_FAIM);
-                    p.augmenterFatigue(VARIATION_DE_FATIGUE);
+                if (random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FAIM
+                    p.augmenterFaim(random.nextInt(VARIATION_DE_FAIM_MAX - VARIATION_DE_FAIM_MIN) + VARIATION_DE_FAIM_MIN);
+                }
+                if (random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FATIGUE
+                    p.augmenterFatigue(random.nextInt(VARIATION_DE_FATIGUE_MAX - VARIATION_DE_FATIGUE_MIN) + VARIATION_DE_FATIGUE_MIN);
                 }
             }
         }
@@ -257,6 +265,9 @@ public class VillagePereNoel {
         return b.getPersonnages().get(choix);
     }
 
+    /**
+     * Instancie une liste prédéfinie de personnages et les ajoute de manière aléatoire dans les bâtiments
+     */
     public void ajouterPersonnages(){
         ArrayList<Personnage> personnages = new ArrayList<>();
         // Lutins
@@ -399,9 +410,9 @@ public class VillagePereNoel {
 
         village.ajouterPersonnages();
 
-
-        for (int tour = 1; tour <= NB_TOURS; tour++) {
-            System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + " <<===" + Couleur.ANSI_RESET);
+        int tour = 1;
+        while (true) {
+            System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + "/" + NB_TOURS + " <<===" + Couleur.ANSI_RESET);
 
             village.afficherNombrePersonnages();
             village.reinitialiserEtatsTemporaires();
@@ -417,11 +428,12 @@ public class VillagePereNoel {
 
             // Check victoire / défaite
             int magieTotale = horloge.compterMagie(village.batimentsActuels);
-            if(magieTotale < 30){
-                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + magieTotale + "<30) - Vous avez Perdu !"); break;
-            } else if(magieTotale > 300){
-                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + magieTotale + ">300) - Vous avez Gagné !"); break;
+            if(magieTotale < QT_MAGIE_DEFAITE){
+                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + magieTotale + "<" + QT_MAGIE_DEFAITE + ") - Vous avez Perdu !"); break;
+            } else if(magieTotale > QT_MAGIE_VICTOIRE){
+                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + magieTotale + ">" + QT_MAGIE_VICTOIRE + ") - Vous avez Gagné !"); break;
             }
+            tour ++;
         }
     }
 }
