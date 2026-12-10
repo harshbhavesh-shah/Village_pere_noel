@@ -407,7 +407,7 @@ public class VillagePereNoel {
         MaisonPN maisonPN = new MaisonPN(50);
         TourHorloge horloge = new TourHorloge(20);
 
-        for (Batiment b : List.of(exterieur, chaletM, chaletF, enclosR, enclosL, enclosE, enclosB, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
+        for (Batiment b : List.of(exterieur, chaletM, chaletF, enclosR, enclosE, enclosB, enclosL, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
             village.ajouterBatiment(b);
         }
 

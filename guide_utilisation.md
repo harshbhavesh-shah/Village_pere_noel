@@ -22,33 +22,38 @@ Le jeu utilise des couleurs : utilisez un terminal qui les affiche (Terminal de 
 
 Vous êtes le Père Noël et vous devez préserver la **magie de Noël** du village, c'est-à-dire la somme de la magie de tous les personnages.
 
-- Si la magie totale descend **sous 30**, vous **perdez**.
-- Si elle dépasse **300**, vous **gagnez**.
+- Si la magie totale descend **sous 200**, vous **perdez**.
+- Si elle dépasse **3000**, vous **gagnez**.
 - Sinon, la partie s'arrête après **20 tours**.
 
 Au départ, le village compte 8 personnages avec 10 points de magie chacun, soit 80 au total.
 
 ## Le village au départ
 
-| N° | Bâtiment | Occupants au départ |
-|---|---|---|
-| 0 | Chalet (réservé aux personnages masculins) | — |
-| 1 | Enclos (réservé aux rennes) | Rudolph (renne) |
-| 2 | Confiserie | — |
-| 3 | Atelier | Pixel (lutin), Aurora (fée) |
-| 4 | Bureau de poste | Elwen (elfe) |
-| 5 | École | Fenrir (lycanthrope), Boreas (esprit) |
-| 6 | Boutique | — |
-| 7 | Aire de jeu | Léo (enfant), Olaf (bonhomme de neige) |
-| 8 | Réserve | — (stock de nourriture) |
-| 9 | Maison du Père Noël | — |
-| 10 | Tour de l'horloge | — |
+| N° | Bâtiment |
+|---|---|
+| 0 | Exterieur (pas un bâtiment mais considéré comme tel)|
+| 1 | Chalet (réservé aux personnages masculins)|
+| 2 | Chalet (réservé aux personnages féminins)|
+| 3 | Enclos (réservé aux rennes) |
+| 4 | Enclos (réservé aux esprits) |
+| 5 | Enclos (réservé aux bonshommes de neige) |
+| 6 | Enclos (réservé aux lycanthrophes) |
+| 7 | Confiserie |
+| 8 | Atelier |
+| 9 | Bureau de poste |
+| 10 | École |
+| 11 | Boutique |
+| 12 | Aire de jeu |
+| 13 | Réserve |
+| 14 | Maison du Père Noël |
+| 15 | Tour de l'horloge |
 
 Les numéros sont ceux à taper quand le jeu demande un bâtiment.
 
 ## Déroulement d'un tour
 
-Chaque tour commence par un bandeau `===>> Tour N <<===` et le nombre de personnages présents. Le village évolue alors tout seul :
+Chaque tour commence par un bandeau `===>> Tour N/20 <<===` et le nombre de personnages présents. Le village évolue alors tout seul :
 
 - certains personnages ont plus faim et sont plus fatigués ;
 - certains bâtiments se salissent ;
@@ -56,7 +61,7 @@ Chaque tour commence par un bandeau `===>> Tour N <<===` et le nombre de personn
 - certains personnages font du bruit (message `… emmets un son...`) ;
 - parfois, une **créature dévore un humanoïde** du même bâtiment, surtout s'il se repose ou s'il est bruyant. Les humanoïdes témoins perdent alors 5 points de magie chacun.
 
-Vous avez ensuite **3 actions**.
+Vous avez ensuite **10 actions**.
 
 ## Les actions
 
