@@ -42,7 +42,7 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 |---|---|
 | Ethan René | Initialisation, bâtiments, simulation jouable (affichage, horloge, victoire/défaite) |
 | Mathis Vidal | Personnages et nourritures, refonte des personnages, base des meutes |
-| Alam Aguilar Chavez | Règles des bâtiments, village et événements aléatoires, Père Noël, `sealed`/`final`, validation, colonies |
+| Alam Yotzan Aguilar Chavez | Règles des bâtiments, village et événements aléatoires, Père Noël, `sealed`/`final`, validation, colonies |
 | Harsh Shah | Outils qualité (tests, JaCoCo, PMD, SpotBugs, CI), mise à jour des tests, corrections de bogues, Javadoc, README et guide |
 
 ## 3. Bilan technique
