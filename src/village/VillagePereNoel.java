@@ -256,6 +256,69 @@ public class VillagePereNoel {
         }
         return b.getPersonnages().get(choix);
     }
+
+    public void ajouterPersonnages(){
+        ArrayList<Personnage> personnages = new ArrayList<>();
+        // Lutins
+        personnages.add(new Lutin("Pixel", "M", 120));
+        personnages.add(new Lutin("Grelot", "M", 85));
+        personnages.add(new Lutin("Flocon", "F", 110));
+        personnages.add(new Lutin("Praline", "F", 95));
+        personnages.add(new Lutin("Zéphyr", "M", 130));
+        // Elfes
+        personnages.add(new Elfe("Elwen", "F", 200));
+        personnages.add(new Elfe("Galadriel", "F", 350));
+        personnages.add(new Elfe("Legolas", "M", 280));
+        personnages.add(new Elfe("Thranduil", "M", 400));
+        personnages.add(new Elfe("Arwen", "F", 250));
+        // Fees
+        personnages.add(new Fee("Aurora", "F", 90));
+        personnages.add(new Fee("Clochette", "F", 50));
+        personnages.add(new Fee("Flora", "F", 120));
+        personnages.add(new Fee("Stella", "F", 80));
+        personnages.add(new Fee("Azura", "F", 110));
+        // Enfants
+        personnages.add(new Enfant("Léo", "M", 8));
+        personnages.add(new Enfant("Emma", "F", 7));
+        personnages.add(new Enfant("Hugo", "M", 10));
+        personnages.add(new Enfant("Chloé", "F", 9));
+        personnages.add(new Enfant("Alice", "F", 6));
+        // Rennes
+        personnages.add(new Renne("Rudolph", "M", 6));
+        personnages.add(new Renne("Tornado", "M", 4));
+        personnages.add(new Renne("Comète", "F", 5));
+        personnages.add(new Renne("Cupidon", "F", 3));
+        personnages.add(new Renne("Éclair", "M", 7));
+        // Lycanthropes
+        personnages.add(new Lycanthrope("Fenrir", "M", 40));
+        personnages.add(new Lycanthrope("Remus", "M", 35));
+        personnages.add(new Lycanthrope("Lupa", "F", 38));
+        personnages.add(new Lycanthrope("Sirius", "M", 42));
+        personnages.add(new Lycanthrope("Silas", "M", 25));
+        // Bonshommes de neige
+        personnages.add(new BonshommeDeNeige("Olaf", "M", 2));
+        personnages.add(new BonshommeDeNeige("Frosty", "M", 3));
+        personnages.add(new BonshommeDeNeige("Crystal", "F", 1));
+        personnages.add(new BonshommeDeNeige("Neigeux", "M", 2));
+        personnages.add(new BonshommeDeNeige("Glacé", "M", 1));
+        // Esprits
+        personnages.add(new Esprit("Boreas", "M", 500));
+        personnages.add(new Esprit("Gaia", "F", 1000));
+        personnages.add(new Esprit("Ether", "M", 800));
+        personnages.add(new Esprit("Notos", "M", 450));
+        personnages.add(new Esprit("Euros", "M", 600));
+
+        // Ajout des personnages aux bâtiments, de manière aléatoire
+        for (Personnage p : personnages){
+            int index = random.nextInt(this.batimentsActuels.size());
+            while (!this.batimentsActuels.get(index).peutAccueillir(p)){ // tant que le personnage ne peut rejoindre la batiment, on change de batiment
+                index = random.nextInt(this.batimentsActuels.size());
+            }
+            this.batimentsActuels.get(index).rejoindre(p);
+        }
+    }
+
+
     // Méthodes associées au menu/IHM
 
     /**
@@ -314,8 +377,12 @@ public class VillagePereNoel {
         VillagePereNoel village = new VillagePereNoel(3000, 100);
 
         Exterieur exterieur = new Exterieur(3000,100);
-        Chalet chalet = new Chalet(200,10,"M");
-        Enclos enclos = new Enclos(100,5, Renne.class);
+        Chalet chaletM = new Chalet(200,10,"M");
+        Chalet chaletF = new Chalet(200,10,"F");
+        Enclos enclosR = new Enclos(100,3, Renne.class);
+        Enclos enclosE = new Enclos(100,3, Esprit.class);
+        Enclos enclosB = new Enclos(100,3, BonshommeDeNeige.class);
+        Enclos enclosL = new Enclos(100,3, Lycanthrope.class);
         Confiserie confiserie = new Confiserie(50,5);
         Atelier atelier = new Atelier(50,10);
         BureauDePoste poste = new BureauDePoste(30,3);
@@ -326,20 +393,12 @@ public class VillagePereNoel {
         MaisonPN maisonPN = new MaisonPN(50);
         TourHorloge horloge = new TourHorloge(20);
 
-        for (Batiment b : List.of(exterieur, chalet, enclos, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
+        for (Batiment b : List.of(exterieur, chaletM, chaletF, enclosR, enclosL, enclosE, enclosB, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
             village.ajouterBatiment(b);
         }
 
-        // --- Personnages (nom, sexe, age) ---
-        atelier.rejoindre(new Lutin("Pixel", "M", 120));
-        poste.rejoindre(new Elfe("Elwen", "F", 200));
-        atelier.rejoindre(new Fee("Aurora", "F", 90));
-        aire.rejoindre(new Enfant("Léo", "M", 8));
+        village.ajouterPersonnages();
 
-        enclos.rejoindre(new Renne("Rudolph", "M", 6));
-        ecole.rejoindre(new Lycanthrope("Fenrir", "M", 40));
-        aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2));
-        ecole.rejoindre(new Esprit("Boreas", "M", 500));
 
         for (int tour = 1; tour <= NB_TOURS; tour++) {
             System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + " <<===" + Couleur.ANSI_RESET);
