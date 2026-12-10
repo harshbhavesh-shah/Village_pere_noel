@@ -1,6 +1,6 @@
 package personnages;
 
-import batiments.Ecole;
+import batiments.School;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -82,7 +82,7 @@ class CreatureTest {
         Elfe victim = new Elfe("Bernard", "M", 350);
         Elfe witness = new Elfe("Buddy", "M", 30);
         Enfant enfant = new Enfant("Léa", "F", 8);
-        Ecole school = installer(new Ecole(300, 40), garou, renne, victim, witness, enfant);
+        School school = installer(new School(300, 40), garou, renne, victim, witness, enfant);
 
         garou.devour(victim, school);
 

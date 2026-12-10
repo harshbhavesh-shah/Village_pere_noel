@@ -4,15 +4,15 @@ import personnages.EtreFantastique;
 import personnages.Personnage;
 import personnages.PeutSeDivertir;
 
-public class AireDeJeu extends Batiment{
+public class Playground extends Building {
     /**
      * Construit une aire de jeu.
      *
      * @param area la superficie du bâtiment
      * @param capacity le nombre maximal de personnages accueillis
      */
-    public AireDeJeu(int area, int capacity) {
-        super(area, capacity, Proprete.bon);
+    public Playground(int area, int capacity) {
+        super(area, capacity, Cleanliness.bon);
     }
 
     /**

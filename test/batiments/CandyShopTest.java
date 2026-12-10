@@ -13,16 +13,16 @@ import static support.Console.capturer;
 import static support.Peuplement.installer;
 
 @DisplayName("Tests unitaires pour la classe Confiserie")
-class ConfiserieTest {
+class CandyShopTest {
 
-    private Reserve storehouse;
-    private Confiserie sweetShop;
+    private FoodStock storehouse;
+    private CandyShop sweetShop;
     private Elfe elfe;
 
     @BeforeEach
     void setUp() {
-        storehouse = new Reserve(60, 10);
-        sweetShop = new Confiserie(90, 12, storehouse);
+        storehouse = new FoodStock(60, 10);
+        sweetShop = new CandyShop(90, 12, storehouse);
         elfe = new Elfe("Bernard", "M", 350);
         installer(sweetShop, elfe);
     }
@@ -32,7 +32,7 @@ class ConfiserieTest {
     void testReserve() {
         assertSame(storehouse, sweetShop.getStorehouse());
 
-        Confiserie sansReserve = new Confiserie(90, 12);
+        CandyShop sansReserve = new CandyShop(90, 12);
         assertNull(sansReserve.getStorehouse());
         sansReserve.setStorehouse(storehouse);
         assertSame(storehouse, sansReserve.getStorehouse());

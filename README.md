@@ -54,7 +54,7 @@ Quelques règles propres à certains personnages :
 | Boutique | Les personnages se divertissent |
 | Aire de jeu | Divertissement et magie des êtres fantastiques |
 | École | Les êtres fantastiques exercent leur magie |
-| Chalet | Les humanoïdes se reposent ; chaque chalet est non mixte |
+| Chalet | Les humanoïdes se reposent ; chaque cottage est non mixte |
 | Enclos | Réservé à un seul type de personnage, qui s'y repose |
 | Confiserie | Nourrit les personnages affamés avec sa réserve |
 | Réserve | Stocke la nourriture, dans une limite de capacité |
@@ -63,7 +63,7 @@ Quelques règles propres à certains personnages :
 
 Chaque bâtiment a une superficie, une capacité et un degré de propreté (`terrible`, `mauvais`, `correct`, `bon`, `excellent`). Il peut limiter qui y entre par catégorie (par exemple les humanoïdes) et par type de personnage ; une restriction non définie ne bloque personne.
 
-Le village de départ compte 16 bâtiments : l'extérieur, deux chalets (masculin et féminin), quatre enclos (rennes, esprits, bonshommes de neige, lycanthropes) et un exemplaire de chacun des autres.
+Le village de départ compte 16 bâtiments : l'extérieur, deux chalets (masculin et féminin), quatre enclosure (rennes, esprits, bonshommes de neige, lycanthropes) et un exemplaire de chacun des autres.
 
 ## Structure du projet
 

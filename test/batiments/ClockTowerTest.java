@@ -12,15 +12,15 @@ import static support.Console.capturer;
 import static support.Peuplement.installer;
 
 @DisplayName("Tests unitaires pour la tour de l'horloge")
-class TourHorlogeTest {
+class ClockTowerTest {
 
-    private final TourHorloge clockTower = new TourHorloge(20);
+    private final ClockTower clockTower = new ClockTower(20);
 
     @Test
     @DisplayName("Sans personnage, la magie totale est nulle")
     void testVillageVide() {
         assertEquals(0, clockTower.countMagic(List.of()));
-        assertEquals(0, clockTower.countMagic(List.of(new Atelier(400, 30), clockTower)));
+        assertEquals(0, clockTower.countMagic(List.of(new Workshop(400, 30), clockTower)));
     }
 
     @Test
@@ -29,7 +29,7 @@ class TourHorlogeTest {
         Elfe elfe = new Elfe("Bernard", "M", 350);
         Renne renne = new Renne("Rodolphe", "M", 5);
         elfe.increaseMagic(5);
-        List<Batiment> buildings = List.of(installer(new Atelier(400, 30), elfe), installer(new Ecole(300, 40), renne));
+        List<Building> buildings = List.of(installer(new Workshop(400, 30), elfe), installer(new School(300, 40), renne));
 
         assertEquals(25, clockTower.countMagic(buildings));
     }
@@ -37,7 +37,7 @@ class TourHorlogeTest {
     @Test
     @DisplayName("analyser affiche la magie totale")
     void testAnalyser() {
-        List<Batiment> buildings = List.of(installer(new Ecole(300, 40), new Renne("Rodolphe", "M", 5)));
+        List<Building> buildings = List.of(installer(new School(300, 40), new Renne("Rodolphe", "M", 5)));
 
         String sortie = capturer(() -> clockTower.analyze(buildings));
 

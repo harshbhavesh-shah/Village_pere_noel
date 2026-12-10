@@ -1,6 +1,6 @@
 package village;
 
-import _systeme.Couleur;
+import _systeme.Color;
 import batiments.*;
 import nourritures.Nourritures;
 import personnages.*;
@@ -15,7 +15,7 @@ public class VillagePereNoel {
     private final PereNoel santa;
     private final double maxArea;
     private final int maxCapacity ;
-    private final List<Batiment> currentBuildings;
+    private final List<Building> currentBuildings;
 
     // Probabilités des événements aléatoires (par tour)
     private static final double STATE_CHANGE_PROBABILITY = 0.2;
@@ -57,7 +57,7 @@ public class VillagePereNoel {
         this.currentBuildings = new ArrayList<>();
     }
 
-    public void addBuilding(Batiment b) {
+    public void addBuilding(Building b) {
         currentBuildings.add(b);
     }
 
@@ -68,7 +68,7 @@ public class VillagePereNoel {
      */
     public int countCharacters() {
         int characterCount = 0;
-        for (Batiment b : currentBuildings) {
+        for (Building b : currentBuildings) {
             characterCount += b.getCharacters().size();
         }
         return characterCount;
@@ -85,7 +85,7 @@ public class VillagePereNoel {
      *  Le village permet d’afficher les personnages de tous les bâtiments.
      */
     public void displayCharactersByBuilding() {
-        for (Batiment b : currentBuildings) {
+        for (Building b : currentBuildings) {
             System.out.println(b + " :");
             for (Personnage p : b.getCharacters()) {
                 System.out.println("  - " + p);
@@ -99,9 +99,9 @@ public class VillagePereNoel {
      *  Chaque activité augmente la magie de Noël du personnage.
      */
     private void changeCharacterStates() {
-        for (Batiment b : currentBuildings) {
+        for (Building b : currentBuildings) {
             for (Personnage p : b.getCharacters()) {
-                if (!(b instanceof Confiserie) && random.nextDouble() < STATE_CHANGE_PROBABILITY) { // FAIM
+                if (!(b instanceof CandyShop) && random.nextDouble() < STATE_CHANGE_PROBABILITY) { // FAIM
                     p.increaseHunger(random.nextInt(MAX_HUNGER_CHANGE - MIN_HUNGER_CHANGE) + MIN_HUNGER_CHANGE);
                 }
                 if (!(p.isResting()) && random.nextDouble() < STATE_CHANGE_PROBABILITY) { // FATIGUE
@@ -116,8 +116,8 @@ public class VillagePereNoel {
      * Modifier aléatoirement l’état de propreté de certains bâtiments ;
      */
     private void changeCleanliness() {
-        for (Batiment b : currentBuildings) {
-            if (random.nextDouble() < DIRTY_BUILDING_PROBABILITY && !(b instanceof Exterieur)) {
+        for (Building b : currentBuildings) {
+            if (random.nextDouble() < DIRTY_BUILDING_PROBABILITY && !(b instanceof Outside)) {
                 b.makeDirtier();
             }
         }
@@ -127,8 +127,8 @@ public class VillagePereNoel {
      *  Augmenter aléatoirement les quantités de certaines nourritures dans certaines réserves ;
      */
     private void restockFood() {
-        for (Batiment b : currentBuildings) {
-            if (b instanceof Reserve storehouse) {
+        for (Building b : currentBuildings) {
+            if (b instanceof FoodStock storehouse) {
                 for (Nourritures food : Nourritures.values()) {
                     if (random.nextDouble() < RESTOCK_PROBABILITY) {
                         storehouse.increaseStock(food, 1 + random.nextInt(3));
@@ -142,7 +142,7 @@ public class VillagePereNoel {
      * Générer aléatoirement l’émission de sons de certains personnages ;
      */
     private void makeCharactersNoisy() {
-        for (Batiment b : currentBuildings) {
+        for (Building b : currentBuildings) {
             for (Personnage p : b.getCharacters()) {
                 if (random.nextDouble() < NOISE_PROBABILITY) {
                     p.makeNoise();
@@ -159,7 +159,7 @@ public class VillagePereNoel {
      *  assistant à la scène.
      */
     private void deadlyEncounters() {
-        for (Batiment building : currentBuildings) {
+        for (Building building : currentBuildings) {
             //nous créons des listes temporaires de créatures et d'humainoides présents
             // dans un bâtiment donné à un "moment" (tour) donné.
             List<Creature> creatures = new ArrayList<>();
@@ -180,7 +180,7 @@ public class VillagePereNoel {
             chance = Math.min(1.0, chance * predator.getDangerousness());
 
             if (random.nextDouble() < chance) {
-                System.out.println(Couleur.ANSI_RED_BACKGROUND + predator + " dévore " + victim + " dans " + building + " !" + Couleur.ANSI_RESET);
+                System.out.println(Color.ANSI_RED_BACKGROUND + predator + " dévore " + victim + " dans " + building + " !" + Color.ANSI_RESET);
                 predator.devour(victim, building);
             }
         }
@@ -191,7 +191,7 @@ public class VillagePereNoel {
      * Mais extensible à d'autres attributs si besoin.
      */
     private void resetTemporaryStates() {
-        for (Batiment b : currentBuildings) {
+        for (Building b : currentBuildings) {
             for (Personnage p : b.getCharacters()) {
                 p.resetNoisy();
             }
@@ -215,7 +215,7 @@ public class VillagePereNoel {
                 return Integer.parseInt(input);
             }
             else if(!input.isEmpty()){
-                System.out.println(Couleur.ANSI_RED + "Entrée invalide, veuillez recommencer" + Couleur.ANSI_RESET);
+                System.out.println(Color.ANSI_RED + "Entrée invalide, veuillez recommencer" + Color.ANSI_RESET);
             }
         }
     }
@@ -225,7 +225,7 @@ public class VillagePereNoel {
      *
      * @return le bâtiment choisi, ou {@code null} si le choix est invalide
      */
-    private Batiment chooseBuilding() {
+    private Building chooseBuilding() {
         for (int i = 0; i < currentBuildings.size(); i++) {
             System.out.println(i + ") " + currentBuildings.get(i));
         }
@@ -244,8 +244,8 @@ public class VillagePereNoel {
      * @param p le personnage recherché
      * @return le bâtiment, ou {@code null} si le personnage est introuvable
      */
-    private Batiment findCharacterBuilding(Personnage p) {
-        for (Batiment b : currentBuildings) {
+    private Building findCharacterBuilding(Personnage p) {
+        for (Building b : currentBuildings) {
             if (b.getCharacters().contains(p)) return b;
         }
         return null;
@@ -256,14 +256,14 @@ public class VillagePereNoel {
      *
      * @return le personnage choisi, ou {@code null} si le choix est invalide
      */
-    private Personnage chooseCharacter(Batiment b) {
+    private Personnage chooseCharacter(Building b) {
         for (int i = 0; i < b.getCharacters().size(); i++) {
             System.out.println(i + ") " + b.getCharacters().get(i));
         }
         System.out.print("Numéro du personnage : ");
         int choice = readInteger();
         if (choice < 0 || choice >= b.getCharacters().size()) {
-            System.out.println(Couleur.ANSI_RED + "Choix invalide" + Couleur.ANSI_RESET);
+            System.out.println(Color.ANSI_RED + "Choix invalide" + Color.ANSI_RESET);
             return null;
         }
         return b.getCharacters().get(choice);
@@ -345,38 +345,38 @@ public class VillagePereNoel {
     private void santaTurn(int maxActions) {
 //      Scanner scanner = new Scanner(System.in);
         for (int i = 0; i < maxActions; i++) {
-            System.out.println("\n" + Couleur.ANSI_GREEN_BACKGROUND + " > " + Couleur.ANSI_RESET
-                    + Couleur.ANSI_GREEN + " Action " + (i + 1) + "/" + maxActions + " : 1) Examiner  2) Demander entretien  3) Transferer  4) Interagir avec l'horloge  0) Finir le tour" + Couleur.ANSI_RESET);
+            System.out.println("\n" + Color.ANSI_GREEN_BACKGROUND + " > " + Color.ANSI_RESET
+                    + Color.ANSI_GREEN + " Action " + (i + 1) + "/" + maxActions + " : 1) Examiner  2) Demander entretien  3) Transferer  4) Interagir avec l'horloge  0) Finir le tour" + Color.ANSI_RESET);
             int choice = scanner.nextInt();
             if (choice == 0) break;
             switch (choice) {
 
                 case 1 -> {
-                    Batiment b = chooseBuilding();
+                    Building b = chooseBuilding();
                     if (b != null) System.out.println(santa.examineBuilding(b));
                 }
                 case 2 -> {
-                    Batiment b = chooseBuilding();
+                    Building b = chooseBuilding();
                     if (b != null) System.out.println(santa.requestCleaning(b));
                 }
                 case 3 -> {
                     System.out.println("Bâtiment source :");
-                    Batiment source = chooseBuilding();
+                    Building source = chooseBuilding();
                     if (source == null) break;
                     Personnage p = chooseCharacter(source);
                     if (p == null) break;
                     System.out.println("Bâtiment de destination :");
-                    Batiment destination = chooseBuilding();
+                    Building destination = chooseBuilding();
                     if (destination != null) santa.transferCharacter(p, source, destination);
                 }
                 case 4 -> {
-                    for(Batiment b : currentBuildings){
-                        if(b instanceof TourHorloge turn){
+                    for(Building b : currentBuildings){
+                        if(b instanceof ClockTower turn){
                             turn.analyze(currentBuildings);
                         }
                     }
                 }
-                default -> System.out.println(Couleur.ANSI_RED + "Choix invalide" + Couleur.ANSI_RESET);
+                default -> System.out.println(Color.ANSI_RED + "Choix invalide" + Color.ANSI_RESET);
 
             }
         }
@@ -391,25 +391,25 @@ public class VillagePereNoel {
     public static void main(String[] args) throws InterruptedException {
         VillagePereNoel village = new VillagePereNoel(3000, 100);
 
-        Exterieur outside = new Exterieur(3000,100);
-        Chalet maleChalet = new Chalet(200,10,"M");
-        Chalet femaleChalet = new Chalet(200,10,"F");
-        Enclos reindeerPen = new Enclos(100,3, Renne.class);
-        Enclos spiritPen = new Enclos(100,3, Esprit.class);
-        Enclos snowmanPen = new Enclos(100,3, BonshommeDeNeige.class);
-        Enclos werewolfPen = new Enclos(100,3, Lycanthrope.class);
-        Confiserie sweetShop = new Confiserie(50,5);
-        Atelier workshop = new Atelier(50,10);
-        BureauDePoste postOffice = new BureauDePoste(30,3);
-        Ecole school = new Ecole(1000,30);
-        Boutique shop = new Boutique(80,10);
-        AireDeJeu playground = new AireDeJeu(150,20);
-        Reserve storehouse = new Reserve(100, 50);
+        Outside outside = new Outside(3000,100);
+        Cottage maleCottage = new Cottage(200,10,"M");
+        Cottage femaleCottage = new Cottage(200,10,"F");
+        Enclosure reindeerPen = new Enclosure(100,3, Renne.class);
+        Enclosure spiritPen = new Enclosure(100,3, Esprit.class);
+        Enclosure snowmanPen = new Enclosure(100,3, BonshommeDeNeige.class);
+        Enclosure werewolfPen = new Enclosure(100,3, Lycanthrope.class);
+        CandyShop sweetShop = new CandyShop(50,5);
+        Workshop workshop = new Workshop(50,10);
+        PostOffice postOffice = new PostOffice(30,3);
+        School school = new School(1000,30);
+        Shop shop = new Shop(80,10);
+        Playground playground = new Playground(150,20);
+        FoodStock storehouse = new FoodStock(100, 50);
         sweetShop.setStorehouse(storehouse); // la confiserie nourrit les personnages avec la réserve du village
-        MaisonPN santaHouse = new MaisonPN(50);
-        TourHorloge clockTower = new TourHorloge(20);
+        SantaHouse santaHouse = new SantaHouse(50);
+        ClockTower clockTower = new ClockTower(20);
 
-        for (Batiment b : List.of(outside, maleChalet, femaleChalet, reindeerPen, spiritPen, snowmanPen, werewolfPen, sweetShop, workshop, postOffice, school, shop, playground, storehouse, santaHouse, clockTower)) {
+        for (Building b : List.of(outside, maleCottage, femaleCottage, reindeerPen, spiritPen, snowmanPen, werewolfPen, sweetShop, workshop, postOffice, school, shop, playground, storehouse, santaHouse, clockTower)) {
             village.addBuilding(b);
         }
 
@@ -417,7 +417,7 @@ public class VillagePereNoel {
 
         boolean gameOver = false;
         for(int turn = 1; turn <= TURN_COUNT && !gameOver; turn++) {
-            System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + turn + "/" + TURN_COUNT + " <<===" + Couleur.ANSI_RESET);
+            System.out.println(Color.ANSI_YELLOW_BACKGROUND + "===>> Tour " + turn + "/" + TURN_COUNT + " <<===" + Color.ANSI_RESET);
 
             village.displayCharacterCount();
             village.resetTemporaryStates();
@@ -434,15 +434,15 @@ public class VillagePereNoel {
             // Check victoire / défaite
             int totalMagic = clockTower.countMagic(village.currentBuildings);
             if(totalMagic < DEFEAT_MAGIC_THRESHOLD){
-                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + totalMagic + "<" + DEFEAT_MAGIC_THRESHOLD + ") - Vous avez Perdu !");
+                System.out.println(Color.ANSI_RED + "Magie du village trop basse ! (" + totalMagic + "<" + DEFEAT_MAGIC_THRESHOLD + ") - Vous avez Perdu !");
                 gameOver = true;
             } else if(totalMagic > VICTORY_MAGIC_THRESHOLD){
-                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + totalMagic + ">" + VICTORY_MAGIC_THRESHOLD + ") - Vous avez Gagné !");
+                System.out.println(Color.ANSI_CYAN + "Magie du village très élevée ! (" + totalMagic + ">" + VICTORY_MAGIC_THRESHOLD + ") - Vous avez Gagné !");
                 gameOver = true;
             }
         }
         if (!gameOver) {
-            System.out.println(Couleur.ANSI_RED + "Nombre de tours dépassé ! ("+ TURN_COUNT + ") - Fin de partie !");
+            System.out.println(Color.ANSI_RED + "Nombre de tours dépassé ! ("+ TURN_COUNT + ") - Fin de partie !");
         }
     }
 }

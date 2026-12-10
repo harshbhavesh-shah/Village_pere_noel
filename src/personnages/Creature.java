@@ -1,6 +1,6 @@
 package personnages;
 
-import batiments.Batiment;
+import batiments.Building;
 
 public abstract non-sealed class Creature extends Personnage {
     /**
@@ -38,7 +38,7 @@ public abstract non-sealed class Creature extends Personnage {
      * @param victim l'humanoïde dévoré
      * @param building le bâtiment où a lieu la scène
      */
-    public void devour(Humanoide victim, Batiment building) {
+    public void devour(Humanoide victim, Building building) {
         building.removeCharacter(victim);
         for (Personnage p : building.getCharacters()) {
             if (p instanceof Humanoide witness) {

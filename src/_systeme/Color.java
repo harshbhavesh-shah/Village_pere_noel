@@ -1,7 +1,7 @@
 package _systeme;
 
 /** Permet de changer la couleur des affichages dans le terminal **/
-public class Couleur {
+public class Color {
     // Source - https://stackoverflow.com/a/5762502
     // Posted by WhiteFang34, modified by community. See post 'Timeline' for change history
     // Retrieved 2026-12-08, License - CC BY-SA 3.0

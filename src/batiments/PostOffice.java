@@ -2,27 +2,26 @@ package batiments;
 
 import personnages.*;
 
-public class Atelier extends Batiment{
-
+public class PostOffice extends Building {
     /**
-     * Construit un atelier, de catégorie humanoïde.
+     * Construit un bureau de poste, de catégorie humanoïde.
      *
      * @param area la superficie du bâtiment
      * @param capacity le nombre maximal de personnages accueillis
      */
-    public Atelier(int area, int capacity) {
-        super(area, capacity, Proprete.bon);
+    public PostOffice(int area, int capacity) {
+        super(area, capacity, Cleanliness.bon);
         setAllowedCategory(Humanoide.class);
     }
 
     /**
-     * Fait travailler les lutins et les fées présents.
+     * Fait travailler les elfes présents.
      */
     @Override
     public void runActivities() {
         for (Personnage character : getCharacters()) {
             if (character instanceof PeutTravailler workingCharacter) {
-                if (workingCharacter instanceof Lutin || workingCharacter instanceof Fee) {
+                if (workingCharacter instanceof Elfe) {
                     workingCharacter.work();
                 }
             }

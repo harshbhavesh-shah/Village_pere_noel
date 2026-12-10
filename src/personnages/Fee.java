@@ -1,6 +1,6 @@
 package personnages;
 
-import _systeme.Couleur;
+import _systeme.Color;
 
 public final class Fee extends Humanoide implements EtreFantastique, PeutTravailler{
 
@@ -31,6 +31,6 @@ public final class Fee extends Humanoide implements EtreFantastique, PeutTravail
         becomeActive();
         setWorking(false);
         increaseMagic(2);
-        System.out.println(Couleur.ANSI_WHITE + getName() + " se comporte en être fantastique." + Couleur.ANSI_RESET);
+        System.out.println(Color.ANSI_WHITE + getName() + " se comporte en être fantastique." + Color.ANSI_RESET);
     }
 }

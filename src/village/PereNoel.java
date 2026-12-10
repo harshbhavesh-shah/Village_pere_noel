@@ -1,8 +1,7 @@
 package village;
 
-import _systeme.Couleur;
-import batiments.Batiment;
-import batiments.Exterieur;
+import batiments.Building;
+import batiments.Outside;
 import personnages.Personnage;
 
 public final class PereNoel {
@@ -40,7 +39,7 @@ public final class PereNoel {
      * @param building le bâtiment à examiner
      * @return la description du bâtiment et de ses personnages
      */
-    public String examineBuilding(Batiment building){
+    public String examineBuilding(Building building){
         return building.getStats();
     }
 
@@ -50,8 +49,8 @@ public final class PereNoel {
      * @param building le bâtiment à entretenir
      * @return un message indiquant si le bâtiment a été nettoyé
      */
-    public String requestCleaning(Batiment building){
-        if (building instanceof Exterieur){
+    public String requestCleaning(Building building){
+        if (building instanceof Outside){
             return "L'extérieur ne peut pas se nettoyer !";
         }
         if (building.getCleaned()){
@@ -69,7 +68,7 @@ public final class PereNoel {
      * @param source le bâtiment de départ
      * @param destination le bâtiment d'arrivée
      */
-    public void transferCharacter(Personnage p, Batiment source, Batiment destination) {
+    public void transferCharacter(Personnage p, Building source, Building destination) {
         if (destination.canAccept(p)) {
             source.removeCharacter(p);
             destination.join(p);

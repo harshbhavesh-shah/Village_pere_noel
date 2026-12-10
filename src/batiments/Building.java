@@ -1,16 +1,14 @@
 package batiments;
 
-import _systeme.Couleur;
+import _systeme.Color;
 import personnages.Personnage;
 
-import java.awt.*;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-public abstract class Batiment {
+public abstract class Building {
     protected int area, capacity;
-    protected Proprete cleanliness;
+    protected Cleanliness cleanliness;
     protected List<Personnage> characters = new ArrayList<>();
     protected Class<? extends Personnage> allowedCategory = null;
     protected Class<? extends Personnage>[] allowedTypes;
@@ -25,7 +23,7 @@ public abstract class Batiment {
      * @param capacity le nombre maximal de personnages accueillis
      * @param cleanliness le degré de propreté initial
      */
-    public Batiment(int area, int capacity, Proprete cleanliness) {
+    public Building(int area, int capacity, Cleanliness cleanliness) {
         this.area = area;
         this.capacity = capacity;
         this.cleanliness = cleanliness;
@@ -46,7 +44,7 @@ public abstract class Batiment {
      *
      * @return le degré de propreté
      */
-    public Proprete getCleanliness() {
+    public Cleanliness getCleanliness() {
         return cleanliness;
     }
 
@@ -55,7 +53,7 @@ public abstract class Batiment {
      *
      * @param cleanliness le nouveau degré de propreté
      */
-    public void setCleanliness(Proprete cleanliness) {
+    public void setCleanliness(Cleanliness cleanliness) {
         this.cleanliness = cleanliness;
     }
 
@@ -137,7 +135,7 @@ public abstract class Batiment {
     public boolean getCleaned() {
         // Un batiment doit permettre : de donner la possibilité d’être entretenu
         // lorsqu’il est sale et vide
-        if (!characters.isEmpty() || cleanliness == Proprete.excellent) return false;
+        if (!characters.isEmpty() || cleanliness == Cleanliness.excellent) return false;
         cleanliness = cleanliness.clean();
         return true;
     }
@@ -199,7 +197,7 @@ public abstract class Batiment {
     public abstract void runActivities() ;
 
     public String toString(){
-        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
+        return Color.ANSI_YELLOW + this.getClass().getSimpleName() + Color.ANSI_WHITE + " (" + this.id + ")" + Color.ANSI_RESET;
     }
 
     /**

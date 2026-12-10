@@ -1,13 +1,13 @@
 package integration;
 
-import batiments.AireDeJeu;
-import batiments.Atelier;
-import batiments.BureauDePoste;
-import batiments.Chalet;
-import batiments.Confiserie;
-import batiments.Ecole;
-import batiments.Proprete;
-import batiments.Reserve;
+import batiments.Playground;
+import batiments.Workshop;
+import batiments.PostOffice;
+import batiments.Cottage;
+import batiments.CandyShop;
+import batiments.School;
+import batiments.Cleanliness;
+import batiments.FoodStock;
 import nourritures.Nourritures;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -34,8 +34,8 @@ class VillagePereNoelIntegrationTest {
         Fee clochette = new Fee("Clochette", "F", 120);
         Elfe bernard = new Elfe("Bernard", "M", 350);
 
-        Atelier workshop = ouvrir(new Atelier(400, 30), Humanoide.class, Lutin.class, Fee.class);
-        BureauDePoste postOffice = ouvrir(new BureauDePoste(80, 5), Humanoide.class, Elfe.class);
+        Workshop workshop = ouvrir(new Workshop(400, 30), Humanoide.class, Lutin.class, Fee.class);
+        PostOffice postOffice = ouvrir(new PostOffice(80, 5), Humanoide.class, Elfe.class);
         assertTrue(workshop.join(fizzy));
         assertTrue(workshop.join(clochette));
         assertTrue(postOffice.join(bernard));
@@ -58,8 +58,8 @@ class VillagePereNoelIntegrationTest {
         Fee clochette = new Fee("Clochette", "F", 120);
 
         // ajout direct, sans setBuilding, pour éviter les farces aléatoires du lutin
-        AireDeJeu playground = new AireDeJeu(200, 25);
-        Ecole school = new Ecole(300, 40);
+        Playground playground = new Playground(200, 25);
+        School school = new School(300, 40);
         playground.getCharacters().addAll(List.of(lea, fizzy));
         school.getCharacters().addAll(List.of(clochette, fizzy));
 
@@ -77,12 +77,12 @@ class VillagePereNoelIntegrationTest {
     void scenarioJourneeComplete() {
         PereNoel santa = PereNoel.getInstance();
         Elfe bernard = new Elfe("Bernard", "M", 350);
-        Reserve storehouse = new Reserve(60, 4);
+        FoodStock storehouse = new FoodStock(60, 4);
         storehouse.increaseStock(Nourritures.GRUAU, 4);
 
-        BureauDePoste postOffice = ouvrir(new BureauDePoste(80, 5), Humanoide.class, Elfe.class);
-        Confiserie sweetShop = ouvrir(new Confiserie(90, 12, storehouse), Humanoide.class, Elfe.class);
-        Chalet chalet = ouvrir(new Chalet(120, 6, "M"), Humanoide.class, Elfe.class);
+        PostOffice postOffice = ouvrir(new PostOffice(80, 5), Humanoide.class, Elfe.class);
+        CandyShop sweetShop = ouvrir(new CandyShop(90, 12, storehouse), Humanoide.class, Elfe.class);
+        Cottage cottage = ouvrir(new Cottage(120, 6, "M"), Humanoide.class, Elfe.class);
 
         postOffice.join(bernard);
         postOffice.runActivities();
@@ -92,13 +92,13 @@ class VillagePereNoelIntegrationTest {
         capturer(() -> santa.transferCharacter(bernard, postOffice, sweetShop));
         sweetShop.runActivities();
         capturer(() -> santa.requestCleaning(postOffice));
-        santa.transferCharacter(bernard, sweetShop, chalet);
-        chalet.runActivities();
+        santa.transferCharacter(bernard, sweetShop, cottage);
+        cottage.runActivities();
 
-        assertEquals(Proprete.bon, postOffice.getCleanliness());
+        assertEquals(Cleanliness.bon, postOffice.getCleanliness());
         assertEquals(0, bernard.getHunger());
         assertEquals(3, storehouse.getFoodStock().size());
-        assertSame(chalet, bernard.getBuilding());
+        assertSame(cottage, bernard.getBuilding());
         assertTrue(sweetShop.getCharacters().isEmpty());
         assertTrue(bernard.isResting());
     }

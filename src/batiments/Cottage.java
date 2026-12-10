@@ -1,12 +1,10 @@
 package batiments;
 
-import _systeme.Couleur;
+import _systeme.Color;
 import personnages.Humanoide;
 import personnages.Personnage;
 
-import java.util.Arrays;
-
-public class Chalet extends Batiment{
+public class Cottage extends Building {
     private final String sex;
 
     /**
@@ -16,8 +14,8 @@ public class Chalet extends Batiment{
      * @param capacity le nombre maximal de personnages accueillis
      * @param sex le sexe des occupants admis
      */
-    public Chalet(int area, int capacity, String sex) {
-        super(area, capacity, Proprete.bon);
+    public Cottage(int area, int capacity, String sex) {
+        super(area, capacity, Cleanliness.bon);
         this.sex = sex;
     }
 
@@ -56,6 +54,6 @@ public class Chalet extends Batiment{
 
     @Override
     public String toString(){
-        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + " (" + this.getSex() + ") " + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
+        return Color.ANSI_YELLOW + this.getClass().getSimpleName() + " (" + this.getSex() + ") " + Color.ANSI_WHITE + " (" + this.id + ")" + Color.ANSI_RESET;
     }
 }

@@ -1,9 +1,9 @@
 package batiments;
 
-import _systeme.Couleur;
+import _systeme.Color;
 import personnages.Personnage;
 
-public class Enclos extends Batiment{
+public class Enclosure extends Building {
 
     /**
      * Construit un enclos réservé à un seul type de personnage.
@@ -12,8 +12,8 @@ public class Enclos extends Batiment{
      * @param capacity le nombre maximal de personnages accueillis
      * @param type le type de personnage admis
      */
-     public Enclos(int area, int capacity, Class<? extends Personnage> type) {
-        super(area, capacity, Proprete.bon);
+     public Enclosure(int area, int capacity, Class<? extends Personnage> type) {
+        super(area, capacity, Cleanliness.bon);
         this.setAllowedTypes(new Class[]{type});
     }
 
@@ -29,6 +29,6 @@ public class Enclos extends Batiment{
 
     @Override
     public String toString(){
-        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + " (" + this.allowedTypes[0].getSimpleName() + ") " + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
+        return Color.ANSI_YELLOW + this.getClass().getSimpleName() + " (" + this.allowedTypes[0].getSimpleName() + ") " + Color.ANSI_WHITE + " (" + this.id + ")" + Color.ANSI_RESET;
     }
 }

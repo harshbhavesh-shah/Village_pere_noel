@@ -19,15 +19,15 @@ import static org.junit.jupiter.api.Assertions.*;
 import static support.Peuplement.ouvrir;
 
 @DisplayName("Tests unitaires pour la classe Batiment")
-class BatimentTest {
+class BuildingTest {
 
-    private Batiment building;
+    private Building building;
     private Elfe elfe;
     private Lutin lutin;
     private Renne renne;
 
-    private static Batiment nouveauBatiment(int capacity) {
-        return new Batiment(150, capacity, Proprete.bon) {
+    private static Building nouveauBatiment(int capacity) {
+        return new Building(150, capacity, Cleanliness.bon) {
             @Override
             public void runActivities() {
             }
@@ -63,7 +63,7 @@ class BatimentTest {
         void testConstructeur() {
             assertEquals(150, building.getArea());
             assertEquals(20, building.getCapacity());
-            assertEquals(Proprete.bon, building.getCleanliness());
+            assertEquals(Cleanliness.bon, building.getCleanliness());
             assertTrue(building.getCharacters().isEmpty());
         }
 
@@ -77,10 +77,10 @@ class BatimentTest {
         @Test
         @DisplayName("Les setters modifient la propreté, la catégorie et les types")
         void testSetters() {
-            building.setCleanliness(Proprete.mauvais);
+            building.setCleanliness(Cleanliness.mauvais);
             ouvrir(building, Humanoide.class, Elfe.class, Lutin.class);
 
-            assertEquals(Proprete.mauvais, building.getCleanliness());
+            assertEquals(Cleanliness.mauvais, building.getCleanliness());
             assertEquals(Humanoide.class, building.getAllowedCategory());
             assertArrayEquals(new Class<?>[]{Elfe.class, Lutin.class}, building.getAllowedTypes());
         }
@@ -209,7 +209,7 @@ class BatimentTest {
         @Test
         @DisplayName("Retirer un absent ne modifie pas son bâtiment")
         void testRetraitAbsent() {
-            Batiment autre = ouvrir(nouveauBatiment(5), Humanoide.class, Elfe.class);
+            Building autre = ouvrir(nouveauBatiment(5), Humanoide.class, Elfe.class);
             autre.join(elfe);
 
             building.removeCharacter(elfe);
@@ -220,7 +220,7 @@ class BatimentTest {
         @Test
         @DisplayName("Le retrait d'un ancien bâtiment conserve le bâtiment actuel")
         void testRetraitAncienBatiment() {
-            Batiment nouveau = nouveauBatiment(5);
+            Building nouveau = nouveauBatiment(5);
             building.getCharacters().add(elfe);
             elfe.setBuilding(nouveau);
 
@@ -239,42 +239,42 @@ class BatimentTest {
         @DisplayName("augmenterSalete baisse la propreté d'un niveau")
         void testSalir() {
             building.makeDirtier();
-            assertEquals(Proprete.correct, building.getCleanliness());
+            assertEquals(Cleanliness.correct, building.getCleanliness());
         }
 
         @Test
         @DisplayName("Un bâtiment vide est nettoyé d'un niveau")
         void testEntretien() {
-            building.setCleanliness(Proprete.terrible);
+            building.setCleanliness(Cleanliness.terrible);
 
             assertTrue(building.getCleaned());
-            assertEquals(Proprete.mauvais, building.getCleanliness());
+            assertEquals(Cleanliness.mauvais, building.getCleanliness());
         }
 
         @Test
         @DisplayName("Un bâtiment occupé n'est pas nettoyé")
         void testOccupe() {
-            building.setCleanliness(Proprete.mauvais);
+            building.setCleanliness(Cleanliness.mauvais);
             building.getCharacters().add(elfe);
 
             assertFalse(building.getCleaned());
-            assertEquals(Proprete.mauvais, building.getCleanliness());
+            assertEquals(Cleanliness.mauvais, building.getCleanliness());
         }
 
         @Test
         @DisplayName("Un bâtiment à la propreté excellente n'a pas besoin d'entretien")
         void testDejaPropre() {
-            building.setCleanliness(Proprete.excellent);
+            building.setCleanliness(Cleanliness.excellent);
 
             assertFalse(building.getCleaned());
-            assertEquals(Proprete.excellent, building.getCleanliness());
+            assertEquals(Cleanliness.excellent, building.getCleanliness());
         }
     }
 
     @Test
     @DisplayName("Chaque bâtiment reçoit un identifiant différent")
     void testIdentifiantsUniques() {
-        Batiment autre = nouveauBatiment(5);
+        Building autre = nouveauBatiment(5);
         assertNotEquals(building.getId(), autre.getId());
         assertTrue(building.toString().contains("(" + building.getId() + ")"));
     }

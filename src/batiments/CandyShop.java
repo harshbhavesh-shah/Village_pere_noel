@@ -6,9 +6,9 @@ import nourritures.Nourritures;
 import java.util.List;
 import java.util.Random;
 
-public class Confiserie extends Batiment{
+public class CandyShop extends Building {
 
-    private Reserve storehouse;
+    private FoodStock storehouse;
     private static final Random RANDOM = new Random();
     
     /**
@@ -17,8 +17,8 @@ public class Confiserie extends Batiment{
      * @param area la superficie du bâtiment
      * @param capacity le nombre maximal de personnages accueillis
      */
-    public Confiserie(int area, int capacity) {
-    super(area, capacity, Proprete.bon);
+    public CandyShop(int area, int capacity) {
+    super(area, capacity, Cleanliness.bon);
 }
 
     /**
@@ -28,8 +28,8 @@ public class Confiserie extends Batiment{
      * @param capacity le nombre maximal de personnages accueillis
      * @param storehouse la réserve de nourriture utilisée
      */
-    public Confiserie(int area, int capacity, Reserve storehouse) {
-        super(area, capacity, Proprete.bon);
+    public CandyShop(int area, int capacity, FoodStock storehouse) {
+        super(area, capacity, Cleanliness.bon);
         this.storehouse = storehouse;
     }
 
@@ -38,7 +38,7 @@ public class Confiserie extends Batiment{
      *
      * @return la réserve, ou {@code null} s'il n'y en a pas
      */
-    public Reserve getStorehouse() {
+    public FoodStock getStorehouse() {
         return storehouse;
     }
 
@@ -47,7 +47,7 @@ public class Confiserie extends Batiment{
      *
      * @param storehouse la nouvelle réserve
      */
-    public void setStorehouse(Reserve storehouse) {
+    public void setStorehouse(FoodStock storehouse) {
         this.storehouse = storehouse;
     }
 

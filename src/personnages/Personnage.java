@@ -1,8 +1,8 @@
 package personnages;
 
-import batiments.Batiment;
+import batiments.Building;
 import nourritures.Nourritures;
-import _systeme.Couleur;
+import _systeme.Color;
 
 public abstract sealed class Personnage permits Humanoide, Creature {
 
@@ -17,7 +17,7 @@ public abstract sealed class Personnage permits Humanoide, Creature {
     private int hunger = 0, fatigue = 0, magic = 0;
     private boolean resting;
     private boolean noisy;
-    private Batiment building;
+    private Building building;
 
     /**
      * Construit un personnage.
@@ -95,13 +95,13 @@ public abstract sealed class Personnage permits Humanoide, Creature {
      *
      * @return le bâtiment, ou {@code null} s'il n'est dans aucun
      */
-    public Batiment getBuilding() { return building; }
+    public Building getBuilding() { return building; }
 
     /**
      * Fait émettre un son : le personnage devient bruyant.
      */
     public void makeNoise() {
-        System.out.println(this + Couleur.ANSI_PURPLE + " emmets un son..." + Couleur.ANSI_RESET);
+        System.out.println(this + Color.ANSI_PURPLE + " emmets un son..." + Color.ANSI_RESET);
         this.setNoisy(true);
     }
 
@@ -145,7 +145,7 @@ public abstract sealed class Personnage permits Humanoide, Creature {
      *
      * @param building le bâtiment, ou {@code null}
      */
-    public void setBuilding(Batiment building) { this.building = building; }
+    public void setBuilding(Building building) { this.building = building; }
 
     /**
      * Indique si le personnage se repose.
@@ -243,6 +243,6 @@ public abstract sealed class Personnage permits Humanoide, Creature {
     public abstract void perceivePrank();
 
     public String toString() {
-        return Couleur.ANSI_BLUE + this.getClass().getSimpleName() + Couleur.ANSI_CYAN + " (" + this.id + ")" + Couleur.ANSI_RESET;
+        return Color.ANSI_BLUE + this.getClass().getSimpleName() + Color.ANSI_CYAN + " (" + this.id + ")" + Color.ANSI_RESET;
     }
 }

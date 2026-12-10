@@ -8,13 +8,13 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests unitaires pour l'énumération Proprete")
-class PropreteTest {
+class CleanlinessTest {
 
     @Test
     @DisplayName("Les niveaux de propreté vont de terrible à excellent")
     void testValeurs() {
-        assertArrayEquals(new Proprete[]{Proprete.terrible, Proprete.mauvais, Proprete.correct,
-                Proprete.bon, Proprete.excellent}, Proprete.values());
+        assertArrayEquals(new Cleanliness[]{Cleanliness.terrible, Cleanliness.mauvais, Cleanliness.correct,
+                Cleanliness.bon, Cleanliness.excellent}, Cleanliness.values());
     }
 
     @ParameterizedTest(name = "{0} -> {1}")
@@ -26,7 +26,7 @@ class PropreteTest {
             "excellent, excellent"
     })
     @DisplayName("nettoyer monte d'un niveau sans dépasser excellent")
-    void testNettoyer(Proprete avant, Proprete apres) {
+    void testNettoyer(Cleanliness avant, Cleanliness apres) {
         assertEquals(apres, avant.clean());
     }
 
@@ -39,7 +39,7 @@ class PropreteTest {
             "terrible, terrible"
     })
     @DisplayName("salir descend d'un niveau sans dépasser terrible")
-    void testSalir(Proprete avant, Proprete apres) {
+    void testSalir(Cleanliness avant, Cleanliness apres) {
         assertEquals(apres, avant.dirty());
     }
 }

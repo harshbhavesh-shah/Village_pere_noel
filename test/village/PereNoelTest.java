@@ -1,9 +1,9 @@
 package village;
 
-import batiments.Atelier;
-import batiments.Boutique;
-import batiments.Exterieur;
-import batiments.Proprete;
+import batiments.Workshop;
+import batiments.Shop;
+import batiments.Outside;
+import batiments.Cleanliness;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import personnages.Elfe;
@@ -30,7 +30,7 @@ class PereNoelTest {
     @DisplayName("examinerBatiment décrit le bâtiment et ses personnages")
     void testExaminer() {
         Elfe elfe = new Elfe("Bernard", "M", 350);
-        Atelier workshop = installer(new Atelier(400, 30), elfe);
+        Workshop workshop = installer(new Workshop(400, 30), elfe);
 
         String description = santa.examineBuilding(workshop);
 
@@ -43,26 +43,26 @@ class PereNoelTest {
     @Test
     @DisplayName("demanderEntretien nettoie un bâtiment vide")
     void testEntretien() {
-        Atelier workshop = new Atelier(400, 30);
-        workshop.setCleanliness(Proprete.mauvais);
+        Workshop workshop = new Workshop(400, 30);
+        workshop.setCleanliness(Cleanliness.mauvais);
         String[] reponse = new String[1];
 
         capturer(() -> reponse[0] = santa.requestCleaning(workshop));
 
-        assertEquals(Proprete.correct, workshop.getCleanliness());
+        assertEquals(Cleanliness.correct, workshop.getCleanliness());
         assertFalse(reponse[0].contains("n'est pas sale"));
     }
 
     @Test
     @DisplayName("demanderEntretien ne nettoie pas un bâtiment occupé")
     void testEntretienImpossible() {
-        Atelier workshop = installer(new Atelier(400, 30), new Elfe("Bernard", "M", 350));
-        workshop.setCleanliness(Proprete.mauvais);
+        Workshop workshop = installer(new Workshop(400, 30), new Elfe("Bernard", "M", 350));
+        workshop.setCleanliness(Cleanliness.mauvais);
         String[] reponse = new String[1];
 
         capturer(() -> reponse[0] = santa.requestCleaning(workshop));
 
-        assertEquals(Proprete.mauvais, workshop.getCleanliness());
+        assertEquals(Cleanliness.mauvais, workshop.getCleanliness());
         assertTrue(reponse[0].contains("n'est pas sale"));
     }
 
@@ -70,8 +70,8 @@ class PereNoelTest {
     @DisplayName("transfererPersonnage déplace un personnage accepté par la destination")
     void testTransfert() {
         Elfe elfe = new Elfe("Bernard", "M", 350);
-        Atelier source = installer(new Atelier(400, 30), elfe);
-        Boutique destination = ouvrir(new Boutique(100, 10), Humanoide.class, Elfe.class);
+        Workshop source = installer(new Workshop(400, 30), elfe);
+        Shop destination = ouvrir(new Shop(100, 10), Humanoide.class, Elfe.class);
 
         santa.transferCharacter(elfe, source, destination);
 
@@ -84,9 +84,9 @@ class PereNoelTest {
     @DisplayName("Un transfert refusé laisse le personnage où il est")
     void testTransfertRefuse() {
         Elfe elfe = new Elfe("Bernard", "M", 350);
-        Atelier source = installer(new Atelier(400, 30), elfe);
+        Workshop source = installer(new Workshop(400, 30), elfe);
         // la boutique n'admet que les fées : le transfert de l'elfe doit être refusé
-        Boutique destination = ouvrir(new Boutique(100, 10), Humanoide.class, Fee.class);
+        Shop destination = ouvrir(new Shop(100, 10), Humanoide.class, Fee.class);
 
         String sortie = capturer(() -> santa.transferCharacter(elfe, source, destination));
 
@@ -99,10 +99,10 @@ class PereNoelTest {
     @Test
     @DisplayName("L'extérieur ne peut pas être nettoyé")
     void testEntretienExterieur() {
-        Exterieur exterieur = new Exterieur(3000, 100);
-        exterieur.setCleanliness(Proprete.mauvais);
+        Outside outside = new Outside(3000, 100);
+        outside.setCleanliness(Cleanliness.mauvais);
 
-        assertTrue(santa.requestCleaning(exterieur).contains("ne peut pas se nettoyer"));
-        assertEquals(Proprete.mauvais, exterieur.getCleanliness());
+        assertTrue(santa.requestCleaning(outside).contains("ne peut pas se nettoyer"));
+        assertEquals(Cleanliness.mauvais, outside.getCleanliness());
     }
 }

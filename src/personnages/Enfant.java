@@ -1,6 +1,6 @@
 package personnages;
 
-import _systeme.Couleur;
+import _systeme.Color;
 
 public final class Enfant extends Humanoide implements PeutSeDivertir{
     /**
@@ -32,7 +32,7 @@ public final class Enfant extends Humanoide implements PeutSeDivertir{
         becomeActive();
         setWorking(false);
         increaseMagic(2);
-        System.out.println(Couleur.ANSI_WHITE + getName() + " se divertit." + Couleur.ANSI_RESET);
+        System.out.println(Color.ANSI_WHITE + getName() + " se divertit." + Color.ANSI_RESET);
     }
 
     /**

@@ -4,15 +4,15 @@ import personnages.Humanoide;
 import personnages.Personnage;
 import personnages.PeutSeDivertir;
 
-public class Boutique extends Batiment{
+public class Shop extends Building {
     /**
      * Construit une boutique, de catégorie humanoïde.
      *
      * @param area la superficie du bâtiment
      * @param capacity le nombre maximal de personnages accueillis
      */
-    public Boutique(int area, int capacity) {
-        super(area, capacity, Proprete.bon);
+    public Shop(int area, int capacity) {
+        super(area, capacity, Cleanliness.bon);
         setAllowedCategory(Humanoide.class);
     }
 

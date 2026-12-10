@@ -1,6 +1,6 @@
 package personnages;
 
-import _systeme.Couleur;
+import _systeme.Color;
 
 public final class Esprit extends Creature implements EtreFantastique{
     /**
@@ -21,6 +21,6 @@ public final class Esprit extends Creature implements EtreFantastique{
     public void beFantastic() {
         becomeActive();
         increaseMagic(2);
-        System.out.println(Couleur.ANSI_WHITE + getName() + " se manifeste en être fantastique." + Couleur.ANSI_RESET);
+        System.out.println(Color.ANSI_WHITE + getName() + " se manifeste en être fantastique." + Color.ANSI_RESET);
     }
 }

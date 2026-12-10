@@ -42,7 +42,7 @@ Règles particulières :
 - s'il n'y est pas déjà et qu'il reste de la place ;
 - s'il appartient à la **catégorie autorisée**, quand elle est définie (par exemple les humanoïdes) ;
 - s'il est d'un des **types autorisés**, quand ils sont définis (par exemple les rennes) ;
-- pour un chalet, s'il est du sexe du chalet (dortoirs non mixtes).
+- pour un cottage, s'il est du sexe du cottage (dortoirs non mixtes).
 
 Une restriction non définie ne bloque personne. Un refus affiche un message d'erreur.
 
@@ -53,7 +53,7 @@ Une restriction non définie ne bloque personne. Un refus affiche un message d'e
 | Boutique | Humanoïdes | Les personnages se divertissent |
 | Aire de jeu | Aucune | Divertissement et magie des êtres fantastiques |
 | École | Aucune | Les êtres fantastiques exercent leur magie |
-| Chalet | Sexe du chalet | Les humanoïdes se reposent |
+| Chalet | Sexe du cottage | Les humanoïdes se reposent |
 | Enclos | Un seul type, choisi à la construction | Tous les occupants se reposent |
 | Confiserie | Aucune | Les affamés mangent une nourriture de sa réserve |
 | Réserve | Personne (capacité 0) | Stocke la nourriture dans une limite de capacité |
@@ -62,7 +62,7 @@ Une restriction non définie ne bloque personne. Un refus affiche un message d'e
 
 Un bâtiment ne peut être entretenu (propreté +1 niveau) que s'il est **vide** et pas déjà `excellent` ; l'extérieur ne peut jamais l'être.
 
-**Village de départ.** 16 bâtiments : l'extérieur, deux chalets (masculin et féminin), quatre enclos (rennes, esprits, bonshommes de neige, lycanthropes) et un exemplaire de chacun des autres. 40 personnages (5 de chaque type, 10 de magie chacun) y sont répartis au hasard parmi les bâtiments qui les acceptent.
+**Village de départ.** 16 bâtiments : l'extérieur, deux chalets (masculin et féminin), quatre enclosure (rennes, esprits, bonshommes de neige, lycanthropes) et un exemplaire de chacun des autres. 40 personnages (5 de chaque type, 10 de magie chacun) y sont répartis au hasard parmi les bâtiments qui les acceptent.
 
 **Nourritures.** Biscuits (3), chocolat chaud (5), guimauves (2), gruau (2) et friandise (2) ; la valeur indique de combien elles réduisent la faim.
 
@@ -268,8 +268,8 @@ classDiagram
 |---|---|
 | `Personnage` est `sealed` et n'autorise que `Humanoide` et `Creature` ; les types concrets sont `final` | Garantit qu'un personnage est soit humanoïde, soit créature, ce dont dépendent les farces et les rencontres funèbres |
 | Comportements portés par des **interfaces** (`PeutTravailler`, `PeutSeDivertir`, `EtreFantastique`) | Un lutin travaille, se divertit et est fantastique ; un elfe ne fait que travailler. L'héritage seul ne permet pas ces combinaisons. |
-| `runActivities()` abstraite dans `Batiment` | Chaque bâtiment définit sa propre activité (polymorphisme) |
-| Règles d'accès séparées de l'ajout : `canAccept` / `join` | Le Père Noël peut vérifier un transfert avant de retirer le personnage de son bâtiment ; une sous-classe (le chalet) ajoute sa règle en redéfinissant `canAccept` |
+| `runActivities()` abstraite dans `Building` | Chaque bâtiment définit sa propre activité (polymorphisme) |
+| Règles d'accès séparées de l'ajout : `canAccept` / `join` | Le Père Noël peut vérifier un transfert avant de retirer le personnage de son bâtiment ; une sous-classe (le cottage) ajoute sa règle en redéfinissant `canAccept` |
 | Restrictions d'accès décrites par des classes (`Class<? extends Personnage>`) | Un même mécanisme couvre une catégorie (humanoïdes) ou un type précis (rennes) |
 | `PereNoel` est un **singleton** | Il n'existe qu'un Père Noël |
 | Propreté et nourritures en **énumérations** | Valeurs fixes et ordonnées ; `clean()` et `dirty()` se déplacent dans l'ordre de l'énumération |

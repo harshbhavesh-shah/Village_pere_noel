@@ -1,21 +1,20 @@
 package batiments;
 
-import _systeme.Couleur;
+import _systeme.Color;
 import personnages.Personnage;
 
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 
-public class TourHorloge extends Batiment{
+public class ClockTower extends Building {
 
     /**
      * Construit la tour de l'horloge, qui n'accueille personne.
      *
      * @param area la superficie du bâtiment
      */
-    public TourHorloge(int area) {
-        super(area, 0, Proprete.bon);
+    public ClockTower(int area) {
+        super(area, 0, Cleanliness.bon);
     }
 
     /**
@@ -29,8 +28,8 @@ public class TourHorloge extends Batiment{
     /**
      * Affiche dans le terminal la quantité de magie du village, ainsi que l'heure
      */
-    public void analyze(List<Batiment> buildings){
-        System.out.println(String.format(Couleur.ANSI_CYAN + "Quantité de magie : %d - Heure : %tT" + Couleur.ANSI_RESET, countMagic(buildings) , LocalTime.now()));
+    public void analyze(List<Building> buildings){
+        System.out.println(String.format(Color.ANSI_CYAN + "Quantité de magie : %d - Heure : %tT" + Color.ANSI_RESET, countMagic(buildings) , LocalTime.now()));
     }
 
     /**
@@ -39,9 +38,9 @@ public class TourHorloge extends Batiment{
      * @param buildings la liste des bâtiments
      * @return (int) la quantite de magie
      */
-    public int countMagic(List<Batiment> buildings) {
+    public int countMagic(List<Building> buildings) {
         int totalMagic = 0;
-        for (Batiment b : buildings) {
+        for (Building b : buildings) {
             for (Personnage p : b.getCharacters()) {
                 totalMagic += p.getMagic();
             }

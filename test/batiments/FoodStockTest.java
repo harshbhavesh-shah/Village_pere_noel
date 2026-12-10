@@ -10,13 +10,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests unitaires pour la classe Reserve")
-class ReserveTest {
+class FoodStockTest {
 
-    private Reserve storehouse;
+    private FoodStock storehouse;
 
     @BeforeEach
     void setUp() {
-        storehouse = new Reserve(60, 3);
+        storehouse = new FoodStock(60, 3);
     }
 
     @Test
@@ -55,7 +55,7 @@ class ReserveTest {
     @Test
     @DisplayName("Une réserve de capacité 0 n'accepte aucune nourriture")
     void testCapaciteNulle() {
-        Reserve vide = new Reserve(10, 0);
+        FoodStock vide = new FoodStock(10, 0);
         vide.addFood(Nourritures.BISCUITS);
         assertTrue(vide.getFoodStock().isEmpty());
     }

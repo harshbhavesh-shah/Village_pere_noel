@@ -35,7 +35,7 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 | 13 nov. | Lancement du projet en séance en ligne |
 | 20 nov. | Création du dépôt ; premiers personnages et nourritures |
 | 27 nov. | Bâtiments ; mise en place des tests JUnit, de JaCoCo, PMD, SpotBugs et de l'intégration continue |
-| 28 nov. | Règles des bâtiments (entretien, accès, chalet non mixte) ; rencontres funèbres ; Père Noël en singleton ; boucle de simulation et menu |
+| 28 nov. | Règles des bâtiments (entretien, accès, cottage non mixte) ; rencontres funèbres ; Père Noël en singleton ; boucle de simulation et menu |
 | 1er–5 déc. | Refonte des personnages (états de repos, bruit, fatigue) |
 | 8 déc. | Mise à jour des tests et seuils de couverture ; correction des bogues d'accès et des jauges négatives ; Javadoc ; début des meutes ; simulation jouable (couleurs, horloge, victoire/défaite) |
 | 9 déc. | `sealed`/`final` sur les personnages ; renommage des interfaces ; script `validation.sh` |
@@ -70,9 +70,9 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 
 ### 4.1 Aucun personnage ne pouvait entrer dans un bâtiment
 
-`peutAccueillir` refusait tout personnage quand la catégorie ou les types autorisés n'étaient pas définis. Or aucun bâtiment ne définissait les deux : en pratique, **personne ne pouvait entrer nulle part**. Les tests sur l'enclos et l'atelier l'ont révélé.
+`peutAccueillir` refusait tout personnage quand la catégorie ou les types autorisés n'étaient pas définis. Or aucun bâtiment ne définissait les deux : en pratique, **personne ne pouvait entrer nulle part**. Les tests sur l'enclosure et l'atelier l'ont révélé.
 
-Une première correction définissait les restrictions manquantes dans l'atelier et l'enclos seulement. Elle a été remplacée par une **règle générale** dans `Batiment` : une restriction non définie ne bloque personne. Les tests ont été adaptés à cette nouvelle règle.
+Une première correction définissait les restrictions manquantes dans l'atelier et l'enclosure seulement. Elle a été remplacée par une **règle générale** dans `Building` : une restriction non définie ne bloque personne. Les tests ont été adaptés à cette nouvelle règle.
 
 ### 4.2 Faim et fatigue négatives
 

@@ -1,6 +1,6 @@
 package batiments;
 
-public enum Proprete {
+public enum Cleanliness {
     terrible, mauvais, correct, bon, excellent;
 
     /**
@@ -8,8 +8,8 @@ public enum Proprete {
      *
      * @return le niveau de propreté supérieur
      */
-    public Proprete clean() {
-        Proprete[] v = values();
+    public Cleanliness clean() {
+        Cleanliness[] v = values();
         return v[Math.min(ordinal() + 1, v.length - 1)];
     }
 
@@ -18,8 +18,8 @@ public enum Proprete {
      *
      * @return le niveau de propreté inférieur
      */
-    public Proprete dirty() {
-        Proprete[] v = values();
+    public Cleanliness dirty() {
+        Cleanliness[] v = values();
         return v[Math.max(ordinal() - 1, 0)];
     }
 }

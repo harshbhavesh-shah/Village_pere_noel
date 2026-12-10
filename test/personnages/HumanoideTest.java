@@ -1,6 +1,6 @@
 package personnages;
 
-import batiments.Atelier;
+import batiments.Workshop;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -186,7 +186,7 @@ class HumanoideTest {
             Elfe occupe = new Elfe("Buddy", "M", 30);
             Renne renne = new Renne("Rodolphe", "M", 5);
             occupe.setWorking(true);
-            installer(new Atelier(400, 30), lutin, libre, occupe, renne);
+            installer(new Workshop(400, 30), lutin, libre, occupe, renne);
 
             assertEquals(Farces.soupeBas, lutin.playPrank(Farces.soupeBas));
 
@@ -200,7 +200,7 @@ class HumanoideTest {
         @DisplayName("Dans un bâtiment, une farce aléatoire finit par se produire")
         void testFarceAleatoire() {
             Lutin lutin = new Lutin("Fizzy", "M", 80);
-            installer(new Atelier(400, 30), lutin);
+            installer(new Workshop(400, 30), lutin);
 
             Farces prank = null;
             for (int i = 0; i < 1000 && prank == null; i++) {

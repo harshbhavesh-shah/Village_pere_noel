@@ -5,7 +5,7 @@ import nourritures.Nourritures;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Reserve extends Batiment{
+public class FoodStock extends Building {
     private final List<Nourritures> foodStock;
     private final int storageCapacity;
 
@@ -15,8 +15,8 @@ public class Reserve extends Batiment{
      * @param area la superficie du bâtiment
      * @param storageCapacity le nombre maximal de nourritures stockées
      */
-    public Reserve(int area, int storageCapacity) {
-        super(area, 0, Proprete.bon);
+    public FoodStock(int area, int storageCapacity) {
+        super(area, 0, Cleanliness.bon);
         foodStock = new ArrayList<>();
         this.storageCapacity = storageCapacity;
     }

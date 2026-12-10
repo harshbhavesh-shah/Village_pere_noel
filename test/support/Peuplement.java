@@ -1,6 +1,6 @@
 package support;
 
-import batiments.Batiment;
+import batiments.Building;
 import personnages.Personnage;
 
 public final class Peuplement {
@@ -9,7 +9,7 @@ public final class Peuplement {
     }
 
     /** Place des personnages dans un bâtiment sans passer par les règles d'accès. */
-    public static <B extends Batiment> B installer(B building, Personnage... characters) {
+    public static <B extends Building> B installer(B building, Personnage... characters) {
         for (Personnage character : characters) {
             building.getCharacters().add(character);
             character.setBuilding(building);
@@ -19,7 +19,7 @@ public final class Peuplement {
 
     /** Configure la catégorie et les types autorisés d'un bâtiment. */
     @SafeVarargs
-    public static <B extends Batiment> B ouvrir(B building, Class<? extends Personnage> categorie,
+    public static <B extends Building> B ouvrir(B building, Class<? extends Personnage> categorie,
                                                 Class<? extends Personnage>... types) {
         building.setAllowedCategory(categorie);
         building.setAllowedTypes(types);

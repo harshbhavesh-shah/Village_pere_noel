@@ -3,15 +3,15 @@ package batiments;
 import personnages.EtreFantastique;
 import personnages.Personnage;
 
-public class Ecole extends Batiment{
+public class School extends Building {
     /**
      * Construit une école.
      *
      * @param area la superficie du bâtiment
      * @param capacity le nombre maximal de personnages accueillis
      */
-    public Ecole(int area, int capacity) {
-        super(area, capacity, Proprete.bon);
+    public School(int area, int capacity) {
+        super(area, capacity, Cleanliness.bon);
     }
 
     /**
