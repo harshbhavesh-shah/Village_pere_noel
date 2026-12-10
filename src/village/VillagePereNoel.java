@@ -210,11 +210,12 @@ public class VillagePereNoel {
      */
     private int readInteger() {
         while (true) {
-            try {
-                return Integer.parseInt(scanner.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.print(Couleur.ANSI_BLUE + "Entrez un nombre : ");
-                System.out.print(Couleur.ANSI_RESET);
+            String input = scanner.nextLine().trim();
+            if (input.matches("\\d")){
+                return Integer.parseInt(input);
+            }
+            else if(!input.isEmpty()){
+                System.out.println(Couleur.ANSI_RED + "Entrée invalide, veuillez recommencer" + Couleur.ANSI_RESET);
             }
         }
     }
