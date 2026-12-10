@@ -1,6 +1,7 @@
 package batiments;
 
 import personnages.*;
+import personnages.Character;
 
 public class Workshop extends Building {
 
@@ -12,7 +13,7 @@ public class Workshop extends Building {
      */
     public Workshop(int area, int capacity) {
         super(area, capacity, Cleanliness.bon);
-        setAllowedCategory(Humanoide.class);
+        setAllowedCategory(Humanoid.class);
     }
 
     /**
@@ -20,9 +21,9 @@ public class Workshop extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()) {
-            if (character instanceof PeutTravailler workingCharacter) {
-                if (workingCharacter instanceof Lutin || workingCharacter instanceof Fee) {
+        for (Character character : getCharacters()) {
+            if (character instanceof Worker workingCharacter) {
+                if (workingCharacter instanceof Imp || workingCharacter instanceof Fairy) {
                     workingCharacter.work();
                 }
             }

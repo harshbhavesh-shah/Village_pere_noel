@@ -2,7 +2,7 @@ package personnages;
 
 import _systeme.Color;
 
-public abstract non-sealed class Humanoide extends Personnage{
+public abstract non-sealed class Humanoid extends Character {
     private boolean working;
     public static final int MAX_FATIGUE = 3;
     private static final int MAGIC_GAIN = 2;
@@ -18,7 +18,7 @@ public abstract non-sealed class Humanoide extends Personnage{
      * @param fatigue le niveau de fatigue initial
      * @param magic le niveau de magie de Noël initial
      */
-    public Humanoide(String name, String sex, int age, int hunger, int fatigue, int magic) {
+    public Humanoid(String name, String sex, int age, int hunger, int fatigue, int magic) {
         super(name, sex, age, hunger, fatigue, magic);
         this.working = false;
     }

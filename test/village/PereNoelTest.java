@@ -6,9 +6,9 @@ import batiments.Outside;
 import batiments.Cleanliness;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import personnages.Elfe;
-import personnages.Fee;
-import personnages.Humanoide;
+import personnages.Elf;
+import personnages.Fairy;
+import personnages.Humanoid;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static support.Console.capturer;
@@ -29,14 +29,14 @@ class PereNoelTest {
     @Test
     @DisplayName("examinerBatiment décrit le bâtiment et ses personnages")
     void testExaminer() {
-        Elfe elfe = new Elfe("Bernard", "M", 350);
-        Workshop workshop = installer(new Workshop(400, 30), elfe);
+        Elf elf = new Elf("Bernard", "M", 350);
+        Workshop workshop = installer(new Workshop(400, 30), elf);
 
         String description = santa.examineBuilding(workshop);
 
         assertTrue(description.contains("Batiment : " + workshop));
         assertTrue(description.contains("Capacité : 1/30"));
-        assertTrue(description.contains(elfe.toString()));
+        assertTrue(description.contains(elf.toString()));
         assertTrue(description.contains("Bernard, 350 ans, M"));
     }
 
@@ -56,7 +56,7 @@ class PereNoelTest {
     @Test
     @DisplayName("demanderEntretien ne nettoie pas un bâtiment occupé")
     void testEntretienImpossible() {
-        Workshop workshop = installer(new Workshop(400, 30), new Elfe("Bernard", "M", 350));
+        Workshop workshop = installer(new Workshop(400, 30), new Elf("Bernard", "M", 350));
         workshop.setCleanliness(Cleanliness.mauvais);
         String[] reponse = new String[1];
 
@@ -69,30 +69,30 @@ class PereNoelTest {
     @Test
     @DisplayName("transfererPersonnage déplace un personnage accepté par la destination")
     void testTransfert() {
-        Elfe elfe = new Elfe("Bernard", "M", 350);
-        Workshop source = installer(new Workshop(400, 30), elfe);
-        Shop destination = ouvrir(new Shop(100, 10), Humanoide.class, Elfe.class);
+        Elf elf = new Elf("Bernard", "M", 350);
+        Workshop source = installer(new Workshop(400, 30), elf);
+        Shop destination = ouvrir(new Shop(100, 10), Humanoid.class, Elf.class);
 
-        santa.transferCharacter(elfe, source, destination);
+        santa.transferCharacter(elf, source, destination);
 
         assertTrue(source.getCharacters().isEmpty());
-        assertTrue(destination.getCharacters().contains(elfe));
-        assertSame(destination, elfe.getBuilding());
+        assertTrue(destination.getCharacters().contains(elf));
+        assertSame(destination, elf.getBuilding());
     }
 
     @Test
     @DisplayName("Un transfert refusé laisse le personnage où il est")
     void testTransfertRefuse() {
-        Elfe elfe = new Elfe("Bernard", "M", 350);
-        Workshop source = installer(new Workshop(400, 30), elfe);
+        Elf elf = new Elf("Bernard", "M", 350);
+        Workshop source = installer(new Workshop(400, 30), elf);
         // la boutique n'admet que les fées : le transfert de l'elfe doit être refusé
-        Shop destination = ouvrir(new Shop(100, 10), Humanoide.class, Fee.class);
+        Shop destination = ouvrir(new Shop(100, 10), Humanoid.class, Fairy.class);
 
-        String sortie = capturer(() -> santa.transferCharacter(elfe, source, destination));
+        String sortie = capturer(() -> santa.transferCharacter(elf, source, destination));
 
-        assertTrue(source.getCharacters().contains(elfe));
+        assertTrue(source.getCharacters().contains(elf));
         assertTrue(destination.getCharacters().isEmpty());
-        assertSame(source, elfe.getBuilding());
+        assertSame(source, elf.getBuilding());
         assertTrue(sortie.contains("interdit"));
     }
 

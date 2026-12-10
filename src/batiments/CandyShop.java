@@ -1,7 +1,7 @@
 package batiments;
 
-import personnages.Personnage;
-import nourritures.Nourritures;
+import personnages.Character;
+import nourritures.Food;
 
 import java.util.List;
 import java.util.Random;
@@ -56,8 +56,8 @@ public class CandyShop extends Building {
      *
      * @return la nourriture choisie, ou {@code null} si la réserve est vide
      */
-    private Nourritures pickFood() {
-        List<Nourritures> stock = storehouse.getFoodStock();
+    private Food pickFood() {
+        List<Food> stock = storehouse.getFoodStock();
         if (stock.isEmpty()) {
             return null;
         }
@@ -69,14 +69,14 @@ public class CandyShop extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()) {
+        for (Character character : getCharacters()) {
             if (storehouse == null) {
                 continue;
             }
             if (character.getHunger() <= 0) {
                 continue;
             }
-            Nourritures food = pickFood();
+            Food food = pickFood();
             if (food == null) {
                 System.out.println(character.getName() + " : la réserve est vide, rien à manger !");
             } else {

@@ -63,7 +63,7 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 
 - La simulation n'appelle jamais `executerActivites()` : les bâtiments ne font pas travailler, divertir ou reposer leurs occupants pendant une partie. La magie ne peut donc presque que baisser, et la victoire (plus de 300) est très difficile à atteindre.
 - Après le choix d'une action, le menu affiche « Entrez un nombre » à tort, et une lettre tapée au menu des actions arrête le programme (voir 4.3).
-- Le paquet `meutes` est inachevé et sa classe `Lycanthrope` est distincte de celle des personnages.
+- Le paquet `meutes` est inachevé et sa classe `Werewolf` est distincte de celle des personnages.
 - La méthode `main` n'est pas testée automatiquement : une partie complète dure jusqu'à 20 secondes à cause de la pause entre les tours.
 
 ## 4. Problèmes rencontrés
@@ -112,7 +112,7 @@ Les membres de l'équipe travaillent avec des environnements différents (Intell
 
 1. Appeler `executerActivites()` de chaque bâtiment à chaque tour, puis rééquilibrer les seuils de victoire et de défaite.
 2. Corriger la lecture du menu en lisant toutes les saisies avec `nextLine()`, et gérer les saisies non numériques ; puis réactiver le test désactivé.
-3. Unifier les deux classes `Lycanthrope` et terminer les meutes et colonies.
+3. Unifier les deux classes `Werewolf` et terminer les meutes et colonies.
 4. Supprimer le code mort (`trouverBatimentDePersonnage`, ancienne version commentée du singleton).
 5. Rendre la pause entre les tours configurable, pour pouvoir tester une partie complète.
 

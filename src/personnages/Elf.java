@@ -1,6 +1,6 @@
 package personnages;
 
-public final class Elfe extends Humanoide implements PeutTravailler{
+public final class Elf extends Humanoid implements Worker {
     /**
      * Construit un elfe.
      *
@@ -8,7 +8,7 @@ public final class Elfe extends Humanoide implements PeutTravailler{
      * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Elfe(String name, String sex, int age) {
+    public Elf(String name, String sex, int age) {
         super(name, sex, age, 0, 0, 10);
     }
 

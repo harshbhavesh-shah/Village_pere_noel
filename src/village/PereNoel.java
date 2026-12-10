@@ -2,7 +2,7 @@ package village;
 
 import batiments.Building;
 import batiments.Outside;
-import personnages.Personnage;
+import personnages.Character;
 
 public final class PereNoel {
 
@@ -68,7 +68,7 @@ public final class PereNoel {
      * @param source le bâtiment de départ
      * @param destination le bâtiment d'arrivée
      */
-    public void transferCharacter(Personnage p, Building source, Building destination) {
+    public void transferCharacter(Character p, Building source, Building destination) {
         if (destination.canAccept(p)) {
             source.removeCharacter(p);
             destination.join(p);

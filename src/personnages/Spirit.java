@@ -2,7 +2,7 @@ package personnages;
 
 import _systeme.Color;
 
-public final class Esprit extends Creature implements EtreFantastique{
+public final class Spirit extends Creature implements isFantastic {
     /**
      * Construit un esprit.
      *
@@ -10,7 +10,7 @@ public final class Esprit extends Creature implements EtreFantastique{
      * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Esprit(String name, String sex, int age) {
+    public Spirit(String name, String sex, int age) {
         super(name, sex, age, 0, 0, 10);
     }
 

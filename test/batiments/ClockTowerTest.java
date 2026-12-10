@@ -2,8 +2,8 @@ package batiments;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import personnages.Elfe;
-import personnages.Renne;
+import personnages.Elf;
+import personnages.Reindeer;
 
 import java.util.List;
 
@@ -26,10 +26,10 @@ class ClockTowerTest {
     @Test
     @DisplayName("compterMagie additionne la magie de tous les personnages")
     void testCompterMagie() {
-        Elfe elfe = new Elfe("Bernard", "M", 350);
-        Renne renne = new Renne("Rodolphe", "M", 5);
-        elfe.increaseMagic(5);
-        List<Building> buildings = List.of(installer(new Workshop(400, 30), elfe), installer(new School(300, 40), renne));
+        Elf elf = new Elf("Bernard", "M", 350);
+        Reindeer reindeer = new Reindeer("Rodolphe", "M", 5);
+        elf.increaseMagic(5);
+        List<Building> buildings = List.of(installer(new Workshop(400, 30), elf), installer(new School(300, 40), reindeer));
 
         assertEquals(25, clockTower.countMagic(buildings));
     }
@@ -37,7 +37,7 @@ class ClockTowerTest {
     @Test
     @DisplayName("analyser affiche la magie totale")
     void testAnalyser() {
-        List<Building> buildings = List.of(installer(new School(300, 40), new Renne("Rodolphe", "M", 5)));
+        List<Building> buildings = List.of(installer(new School(300, 40), new Reindeer("Rodolphe", "M", 5)));
 
         String sortie = capturer(() -> clockTower.analyze(buildings));
 

@@ -10,18 +10,15 @@ import batiments.School;
 import batiments.Cleanliness;
 import batiments.FoodStock;
 import batiments.ClockTower;
-import nourritures.Nourritures;
+import nourritures.Food;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import personnages.Elfe;
-import personnages.Humanoide;
-import personnages.Lycanthrope;
-import personnages.Personnage;
-import personnages.Renne;
+import personnages.*;
+import personnages.Character;
 import support.Reflexion;
 
 import java.io.ByteArrayInputStream;
@@ -75,16 +72,16 @@ class VillagePereNoelTest {
         @Test
         @DisplayName("Les personnages de tous les bâtiments sont comptés et affichés")
         void testComptageEtAffichage() {
-            Elfe elfe = new Elfe("Bernard", "M", 350);
-            Renne renne = new Renne("Rodolphe", "M", 5);
-            ajouter(village, installer(new Workshop(400, 30), elfe), installer(new School(300, 40), renne));
+            Elf elf = new Elf("Bernard", "M", 350);
+            Reindeer reindeer = new Reindeer("Rodolphe", "M", 5);
+            ajouter(village, installer(new Workshop(400, 30), elf), installer(new School(300, 40), reindeer));
 
             assertEquals(2, village.countCharacters());
             assertTrue(capturer(village::displayCharacterCount).contains("Personnages au village : 2"));
 
             String sortie = capturer(village::displayCharactersByBuilding);
-            assertTrue(sortie.contains(elfe.toString()));
-            assertTrue(sortie.contains(renne.toString()));
+            assertTrue(sortie.contains(elf.toString()));
+            assertTrue(sortie.contains(reindeer.toString()));
         }
     }
 
@@ -95,15 +92,15 @@ class VillagePereNoelTest {
         @Test
         @DisplayName("Les 40 personnages prédéfinis sont placés dans des bâtiments qui les acceptent")
         void testAjouterPersonnages() {
-            Enclosure enclosure = new Enclosure(100, 50, Renne.class);
+            Enclosure enclosure = new Enclosure(100, 50, Reindeer.class);
             Outside outside = new Outside(3000, 100);
             ajouter(village, enclosure, outside);
 
             village.addCharacters();
 
             assertEquals(40, village.countCharacters());
-            for (Personnage p : enclosure.getCharacters()) {
-                assertInstanceOf(Renne.class, p);
+            for (Character p : enclosure.getCharacters()) {
+                assertInstanceOf(Reindeer.class, p);
                 assertSame(enclosure, p.getBuilding());
             }
         }
@@ -116,38 +113,38 @@ class VillagePereNoelTest {
         @Test
         @DisplayName("Les personnages finissent par avoir faim et être fatigués")
         void testModifierEtat() {
-            Elfe elfe = new Elfe("Bernard", "M", 350);
-            ajouter(village, installer(new Workshop(400, 30), elfe));
+            Elf elf = new Elf("Bernard", "M", 350);
+            ajouter(village, installer(new Workshop(400, 30), elf));
 
             repeter("changeCharacterStates");
 
-            assertTrue(elfe.getHunger() > 0);
-            assertTrue(elfe.getFatigue() > 0);
+            assertTrue(elf.getHunger() > 0);
+            assertTrue(elf.getFatigue() > 0);
         }
 
         @Test
         @DisplayName("Un personnage au repos ne se fatigue pas")
         void testReposSansFatigue() {
-            Elfe elfe = new Elfe("Bernard", "M", 350);
-            elfe.rest();
-            ajouter(village, installer(new Workshop(400, 30), elfe));
+            Elf elf = new Elf("Bernard", "M", 350);
+            elf.rest();
+            ajouter(village, installer(new Workshop(400, 30), elf));
 
             repeter("changeCharacterStates");
 
-            assertEquals(0, elfe.getFatigue());
-            assertTrue(elfe.getHunger() > 0);
+            assertEquals(0, elf.getFatigue());
+            assertTrue(elf.getHunger() > 0);
         }
 
         @Test
         @DisplayName("Un personnage à la confiserie n'a pas plus faim")
         void testConfiserieSansFaim() {
-            Elfe elfe = new Elfe("Bernard", "M", 350);
-            ajouter(village, installer(new CandyShop(90, 12), elfe));
+            Elf elf = new Elf("Bernard", "M", 350);
+            ajouter(village, installer(new CandyShop(90, 12), elf));
 
             repeter("changeCharacterStates");
 
-            assertEquals(0, elfe.getHunger());
-            assertTrue(elfe.getFatigue() > 0);
+            assertEquals(0, elf.getHunger());
+            assertTrue(elf.getFatigue() > 0);
         }
 
         @Test
@@ -169,7 +166,7 @@ class VillagePereNoelTest {
 
             repeter("restockFood");
 
-            for (Nourritures food : Nourritures.values()) {
+            for (Food food : Food.values()) {
                 assertTrue(storehouse.getFoodStock().contains(food));
             }
         }
@@ -177,14 +174,14 @@ class VillagePereNoelTest {
         @Test
         @DisplayName("Les personnages émettent des sons, puis l'état est réinitialisé")
         void testSons() {
-            Elfe elfe = new Elfe("Bernard", "M", 350);
-            ajouter(village, installer(new Workshop(400, 30), elfe));
+            Elf elf = new Elf("Bernard", "M", 350);
+            ajouter(village, installer(new Workshop(400, 30), elf));
 
             repeter("makeCharactersNoisy");
-            assertTrue(elfe.isNoisy());
+            assertTrue(elf.isNoisy());
 
             Reflexion.appeler(village, "resetTemporaryStates");
-            assertFalse(elfe.isNoisy());
+            assertFalse(elf.isNoisy());
         }
     }
 
@@ -192,15 +189,15 @@ class VillagePereNoelTest {
     @DisplayName("Rencontres funèbres")
     class RencontresFunebres {
 
-        private Elfe elfe;
-        private Lycanthrope garou;
+        private Elf elf;
+        private Werewolf garou;
         private School school;
 
         @BeforeEach
         void setUp() {
-            elfe = new Elfe("Bernard", "M", 350);
-            garou = new Lycanthrope("Garou", "M", 40);
-            school = installer(new School(300, 40), garou, elfe);
+            elf = new Elf("Bernard", "M", 350);
+            garou = new Werewolf("Garou", "M", 40);
+            school = installer(new School(300, 40), garou, elf);
             ajouter(village, school);
         }
 
@@ -208,22 +205,22 @@ class VillagePereNoelTest {
         @DisplayName("Un humanoïde ni au repos ni bruyant n'est jamais dévoré")
         void testDiscret() {
             repeter("deadlyEncounters");
-            assertEquals(List.of(garou, elfe), school.getCharacters());
+            assertEquals(List.of(garou, elf), school.getCharacters());
         }
 
         @Test
         @DisplayName("Un humanoïde au repos finit par être dévoré")
         void testAuRepos() {
-            elfe.rest();
+            elf.rest();
             repeter("deadlyEncounters");
             assertEquals(List.of(garou), school.getCharacters());
-            assertNull(elfe.getBuilding());
+            assertNull(elf.getBuilding());
         }
 
         @Test
         @DisplayName("Un humanoïde bruyant finit par être dévoré")
         void testBruyant() {
-            elfe.makeNoise();
+            elf.makeNoise();
             repeter("deadlyEncounters");
             assertEquals(List.of(garou), school.getCharacters());
         }
@@ -232,9 +229,9 @@ class VillagePereNoelTest {
         @DisplayName("Sans créature dans le bâtiment, personne n'est dévoré")
         void testSansCreature() {
             school.removeCharacter(garou);
-            elfe.rest();
+            elf.rest();
             repeter("deadlyEncounters");
-            assertEquals(List.of(elfe), school.getCharacters());
+            assertEquals(List.of(elf), school.getCharacters());
         }
     }
 
@@ -279,20 +276,20 @@ class VillagePereNoelTest {
         @Test
         @DisplayName("L'action 3 transfère un personnage")
         void testTransfert() {
-            Elfe elfe = new Elfe("Bernard", "M", 350);
-            Workshop source = installer(new Workshop(400, 30), elfe);
-            Shop destination = ouvrir(new Shop(100, 10), Humanoide.class, Elfe.class);
+            Elf elf = new Elf("Bernard", "M", 350);
+            Workshop source = installer(new Workshop(400, 30), elf);
+            Shop destination = ouvrir(new Shop(100, 10), Humanoid.class, Elf.class);
 
             jouer("3\n0\n0\n1\n0\n", 3, source, destination);
 
             assertTrue(source.getCharacters().isEmpty());
-            assertSame(destination, elfe.getBuilding());
+            assertSame(destination, elf.getBuilding());
         }
 
         @Test
         @DisplayName("L'action 4 affiche la magie totale lue sur l'horloge")
         void testHorloge() {
-            Workshop workshop = installer(new Workshop(400, 30), new Elfe("Bernard", "M", 350));
+            Workshop workshop = installer(new Workshop(400, 30), new Elf("Bernard", "M", 350));
 
             String sortie = jouer("4\n0\n", 3, workshop, new ClockTower(20));
 
@@ -321,8 +318,8 @@ class VillagePereNoelTest {
         @Test
         @DisplayName("Un choix hors limites ne modifie rien")
         void testChoixHorsLimites() {
-            Elfe elfe = new Elfe("Bernard", "M", 350);
-            Workshop workshop = installer(new Workshop(400, 30), elfe);
+            Elf elf = new Elf("Bernard", "M", 350);
+            Workshop workshop = installer(new Workshop(400, 30), elf);
             Shop shop = new Shop(100, 10);
             shop.setCleanliness(Cleanliness.terrible);
 
@@ -332,7 +329,7 @@ class VillagePereNoelTest {
             assertTrue(jouer("3\n0\n9\n0\n", 3, workshop, shop).contains("Choix invalide"));
 
             assertEquals(Cleanliness.terrible, shop.getCleanliness());
-            assertSame(workshop, elfe.getBuilding());
+            assertSame(workshop, elf.getBuilding());
         }
 
         @Test

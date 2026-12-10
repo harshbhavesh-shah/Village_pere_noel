@@ -2,8 +2,9 @@ package village;
 
 import _systeme.Color;
 import batiments.*;
-import nourritures.Nourritures;
+import nourritures.Food;
 import personnages.*;
+import personnages.Character;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -87,7 +88,7 @@ public class VillagePereNoel {
     public void displayCharactersByBuilding() {
         for (Building b : currentBuildings) {
             System.out.println(b + " :");
-            for (Personnage p : b.getCharacters()) {
+            for (Character p : b.getCharacters()) {
                 System.out.println("  - " + p);
             }
         }
@@ -100,7 +101,7 @@ public class VillagePereNoel {
      */
     private void changeCharacterStates() {
         for (Building b : currentBuildings) {
-            for (Personnage p : b.getCharacters()) {
+            for (Character p : b.getCharacters()) {
                 if (!(b instanceof CandyShop) && random.nextDouble() < STATE_CHANGE_PROBABILITY) { // FAIM
                     p.increaseHunger(random.nextInt(MAX_HUNGER_CHANGE - MIN_HUNGER_CHANGE) + MIN_HUNGER_CHANGE);
                 }
@@ -129,7 +130,7 @@ public class VillagePereNoel {
     private void restockFood() {
         for (Building b : currentBuildings) {
             if (b instanceof FoodStock storehouse) {
-                for (Nourritures food : Nourritures.values()) {
+                for (Food food : Food.values()) {
                     if (random.nextDouble() < RESTOCK_PROBABILITY) {
                         storehouse.increaseStock(food, 1 + random.nextInt(3));
                     }
@@ -143,7 +144,7 @@ public class VillagePereNoel {
      */
     private void makeCharactersNoisy() {
         for (Building b : currentBuildings) {
-            for (Personnage p : b.getCharacters()) {
+            for (Character p : b.getCharacters()) {
                 if (random.nextDouble() < NOISE_PROBABILITY) {
                     p.makeNoise();
                 }
@@ -163,16 +164,16 @@ public class VillagePereNoel {
             //nous créons des listes temporaires de créatures et d'humainoides présents
             // dans un bâtiment donné à un "moment" (tour) donné.
             List<Creature> creatures = new ArrayList<>();
-            List<Humanoide> humanoids = new ArrayList<>();
-            for (Personnage p : building.getCharacters()) {
+            List<Humanoid> humanoids = new ArrayList<>();
+            for (Character p : building.getCharacters()) {
                 if (p instanceof Creature creature) creatures.add(creature);
-                else if (p instanceof Humanoide humanoid) humanoids.add(humanoid);
+                else if (p instanceof Humanoid humanoid) humanoids.add(humanoid);
             }
             if (creatures.isEmpty() || humanoids.isEmpty()) continue;
             if (random.nextDouble() >= DEADLY_ENCOUNTER_PROBABILITY) continue;
 
             Creature predator = creatures.get(random.nextInt(creatures.size()));
-            Humanoide victim = humanoids.get(random.nextInt(humanoids.size()));
+            Humanoid victim = humanoids.get(random.nextInt(humanoids.size()));
 
             double chance = 0;
             if (victim.isResting()) chance = DEVOUR_CHANCE_RESTING;      // plus frequent : "surtout quand ils se reposent".
@@ -192,7 +193,7 @@ public class VillagePereNoel {
      */
     private void resetTemporaryStates() {
         for (Building b : currentBuildings) {
-            for (Personnage p : b.getCharacters()) {
+            for (Character p : b.getCharacters()) {
                 p.resetNoisy();
             }
         }
@@ -244,7 +245,7 @@ public class VillagePereNoel {
      * @param p le personnage recherché
      * @return le bâtiment, ou {@code null} si le personnage est introuvable
      */
-    private Building findCharacterBuilding(Personnage p) {
+    private Building findCharacterBuilding(Character p) {
         for (Building b : currentBuildings) {
             if (b.getCharacters().contains(p)) return b;
         }
@@ -256,7 +257,7 @@ public class VillagePereNoel {
      *
      * @return le personnage choisi, ou {@code null} si le choix est invalide
      */
-    private Personnage chooseCharacter(Building b) {
+    private Character chooseCharacter(Building b) {
         for (int i = 0; i < b.getCharacters().size(); i++) {
             System.out.println(i + ") " + b.getCharacters().get(i));
         }
@@ -273,58 +274,58 @@ public class VillagePereNoel {
      * Instancie une liste prédéfinie de personnages et les ajoute de manière aléatoire dans les bâtiments
      */
     public void addCharacters(){
-        ArrayList<Personnage> characters = new ArrayList<>();
+        ArrayList<Character> characters = new ArrayList<>();
         // Lutins
-        characters.add(new Lutin("Pixel", "M", 120));
-        characters.add(new Lutin("Grelot", "M", 85));
-        characters.add(new Lutin("Flocon", "F", 110));
-        characters.add(new Lutin("Praline", "F", 95));
-        characters.add(new Lutin("Zéphyr", "M", 130));
+        characters.add(new Imp("Pixel", "M", 120));
+        characters.add(new Imp("Grelot", "M", 85));
+        characters.add(new Imp("Flocon", "F", 110));
+        characters.add(new Imp("Praline", "F", 95));
+        characters.add(new Imp("Zéphyr", "M", 130));
         // Elfes
-        characters.add(new Elfe("Elwen", "F", 200));
-        characters.add(new Elfe("Galadriel", "F", 350));
-        characters.add(new Elfe("Legolas", "M", 280));
-        characters.add(new Elfe("Thranduil", "M", 400));
-        characters.add(new Elfe("Arwen", "F", 250));
+        characters.add(new Elf("Elwen", "F", 200));
+        characters.add(new Elf("Galadriel", "F", 350));
+        characters.add(new Elf("Legolas", "M", 280));
+        characters.add(new Elf("Thranduil", "M", 400));
+        characters.add(new Elf("Arwen", "F", 250));
         // Fees
-        characters.add(new Fee("Aurora", "F", 90));
-        characters.add(new Fee("Clochette", "F", 50));
-        characters.add(new Fee("Flora", "F", 120));
-        characters.add(new Fee("Stella", "F", 80));
-        characters.add(new Fee("Azura", "F", 110));
+        characters.add(new Fairy("Aurora", "F", 90));
+        characters.add(new Fairy("Clochette", "F", 50));
+        characters.add(new Fairy("Flora", "F", 120));
+        characters.add(new Fairy("Stella", "F", 80));
+        characters.add(new Fairy("Azura", "F", 110));
         // Enfants
-        characters.add(new Enfant("Léo", "M", 8));
-        characters.add(new Enfant("Emma", "F", 7));
-        characters.add(new Enfant("Hugo", "M", 10));
-        characters.add(new Enfant("Chloé", "F", 9));
-        characters.add(new Enfant("Alice", "F", 6));
+        characters.add(new Children("Léo", "M", 8));
+        characters.add(new Children("Emma", "F", 7));
+        characters.add(new Children("Hugo", "M", 10));
+        characters.add(new Children("Chloé", "F", 9));
+        characters.add(new Children("Alice", "F", 6));
         // Rennes
-        characters.add(new Renne("Rudolph", "M", 6));
-        characters.add(new Renne("Tornado", "M", 4));
-        characters.add(new Renne("Comète", "F", 5));
-        characters.add(new Renne("Cupidon", "F", 3));
-        characters.add(new Renne("Éclair", "M", 7));
+        characters.add(new Reindeer("Rudolph", "M", 6));
+        characters.add(new Reindeer("Tornado", "M", 4));
+        characters.add(new Reindeer("Comète", "F", 5));
+        characters.add(new Reindeer("Cupidon", "F", 3));
+        characters.add(new Reindeer("Éclair", "M", 7));
         // Lycanthropes
-        characters.add(new Lycanthrope("Fenrir", "M", 40));
-        characters.add(new Lycanthrope("Remus", "M", 35));
-        characters.add(new Lycanthrope("Lupa", "F", 38));
-        characters.add(new Lycanthrope("Sirius", "M", 42));
-        characters.add(new Lycanthrope("Silas", "M", 25));
+        characters.add(new Werewolf("Fenrir", "M", 40));
+        characters.add(new Werewolf("Remus", "M", 35));
+        characters.add(new Werewolf("Lupa", "F", 38));
+        characters.add(new Werewolf("Sirius", "M", 42));
+        characters.add(new Werewolf("Silas", "M", 25));
         // Bonshommes de neige
-        characters.add(new BonshommeDeNeige("Olaf", "M", 2));
-        characters.add(new BonshommeDeNeige("Frosty", "M", 3));
-        characters.add(new BonshommeDeNeige("Crystal", "F", 1));
-        characters.add(new BonshommeDeNeige("Neigeux", "M", 2));
-        characters.add(new BonshommeDeNeige("Glacé", "M", 1));
+        characters.add(new Snowman("Olaf", "M", 2));
+        characters.add(new Snowman("Frosty", "M", 3));
+        characters.add(new Snowman("Crystal", "F", 1));
+        characters.add(new Snowman("Neigeux", "M", 2));
+        characters.add(new Snowman("Glacé", "M", 1));
         // Esprits
-        characters.add(new Esprit("Boreas", "M", 500));
-        characters.add(new Esprit("Gaia", "F", 1000));
-        characters.add(new Esprit("Ether", "M", 800));
-        characters.add(new Esprit("Notos", "M", 450));
-        characters.add(new Esprit("Euros", "M", 600));
+        characters.add(new Spirit("Boreas", "M", 500));
+        characters.add(new Spirit("Gaia", "F", 1000));
+        characters.add(new Spirit("Ether", "M", 800));
+        characters.add(new Spirit("Notos", "M", 450));
+        characters.add(new Spirit("Euros", "M", 600));
 
         // Ajout des personnages aux bâtiments, de manière aléatoire
-        for (Personnage p : characters){
+        for (Character p : characters){
             int index = random.nextInt(this.currentBuildings.size());
             while (!this.currentBuildings.get(index).canAccept(p)){ // tant que le personnage ne peut rejoindre la batiment, on change de batiment
                 index = random.nextInt(this.currentBuildings.size());
@@ -363,7 +364,7 @@ public class VillagePereNoel {
                     System.out.println("Bâtiment source :");
                     Building source = chooseBuilding();
                     if (source == null) break;
-                    Personnage p = chooseCharacter(source);
+                    Character p = chooseCharacter(source);
                     if (p == null) break;
                     System.out.println("Bâtiment de destination :");
                     Building destination = chooseBuilding();
@@ -394,10 +395,10 @@ public class VillagePereNoel {
         Outside outside = new Outside(3000,100);
         Cottage maleCottage = new Cottage(200,10,"M");
         Cottage femaleCottage = new Cottage(200,10,"F");
-        Enclosure reindeerPen = new Enclosure(100,3, Renne.class);
-        Enclosure spiritPen = new Enclosure(100,3, Esprit.class);
-        Enclosure snowmanPen = new Enclosure(100,3, BonshommeDeNeige.class);
-        Enclosure werewolfPen = new Enclosure(100,3, Lycanthrope.class);
+        Enclosure reindeerPen = new Enclosure(100,3, Reindeer.class);
+        Enclosure spiritPen = new Enclosure(100,3, Spirit.class);
+        Enclosure snowmanPen = new Enclosure(100,3, Snowman.class);
+        Enclosure werewolfPen = new Enclosure(100,3, Werewolf.class);
         CandyShop sweetShop = new CandyShop(50,5);
         Workshop workshop = new Workshop(50,10);
         PostOffice postOffice = new PostOffice(30,3);

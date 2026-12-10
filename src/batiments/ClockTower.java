@@ -1,7 +1,7 @@
 package batiments;
 
 import _systeme.Color;
-import personnages.Personnage;
+import personnages.Character;
 
 import java.time.LocalTime;
 import java.util.List;
@@ -41,7 +41,7 @@ public class ClockTower extends Building {
     public int countMagic(List<Building> buildings) {
         int totalMagic = 0;
         for (Building b : buildings) {
-            for (Personnage p : b.getCharacters()) {
+            for (Character p : b.getCharacters()) {
                 totalMagic += p.getMagic();
             }
         }

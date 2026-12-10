@@ -1,7 +1,7 @@
 package batiments;
 
 import _systeme.Color;
-import personnages.Personnage;
+import personnages.Character;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,9 +9,9 @@ import java.util.List;
 public abstract class Building {
     protected int area, capacity;
     protected Cleanliness cleanliness;
-    protected List<Personnage> characters = new ArrayList<>();
-    protected Class<? extends Personnage> allowedCategory = null;
-    protected Class<? extends Personnage>[] allowedTypes;
+    protected List<Character> characters = new ArrayList<>();
+    protected Class<? extends Character> allowedCategory = null;
+    protected Class<? extends Character>[] allowedTypes;
 
     private static int DEFAULT_ID = 0;
     protected final int id;
@@ -80,7 +80,7 @@ public abstract class Building {
      *
      * @return la liste des occupants
      */
-    public List<Personnage> getCharacters() {
+    public List<Character> getCharacters() {
         return characters;
     }
 
@@ -89,7 +89,7 @@ public abstract class Building {
      *
      * @return les types autorisés, ou {@code null} s'il n'y a pas de restriction de type
      */
-    public Class<? extends Personnage>[] getAllowedTypes() {
+    public Class<? extends Character>[] getAllowedTypes() {
         return allowedTypes;
     }
 
@@ -98,7 +98,7 @@ public abstract class Building {
      *
      * @param allowedTypes les types autorisés
      */
-    public void setAllowedTypes(Class<? extends Personnage>[] allowedTypes) {
+    public void setAllowedTypes(Class<? extends Character>[] allowedTypes) {
         this.allowedTypes = allowedTypes;
     }
 
@@ -107,7 +107,7 @@ public abstract class Building {
      *
      * @return la catégorie autorisée, ou {@code null} s'il n'y a pas de restriction de catégorie
      */
-    public Class<? extends Personnage> getAllowedCategory() {
+    public Class<? extends Character> getAllowedCategory() {
         return allowedCategory;
     }
 
@@ -116,7 +116,7 @@ public abstract class Building {
      *
      * @param allowedCategory la catégorie autorisée
      */
-    public void setAllowedCategory(Class<? extends Personnage> allowedCategory) {
+    public void setAllowedCategory(Class<? extends Character> allowedCategory) {
         this.allowedCategory = allowedCategory;
     }
 
@@ -149,13 +149,13 @@ public abstract class Building {
      * @param p le personnage à vérifier
      * @return {@code true} s'il n'est pas déjà présent, qu'il reste de la place et qu'il respecte les restrictions de catégorie et de type définies
      */
-    public boolean canAccept(Personnage p) {
+    public boolean canAccept(Character p) {
         if (characters.contains(p)) return false;
         if (characters.size() >= capacity) return false;
         // Une restriction non définie ne bloque personne.
         if (allowedCategory != null && !allowedCategory.isInstance(p)) return false;
         if (allowedTypes == null || allowedTypes.length == 0) return true;
-        for (Class<? extends Personnage> type : allowedTypes) {
+        for (Class<? extends Character> type : allowedTypes) {
             if (type.isInstance(p)) return true;
         }
         return false;
@@ -168,7 +168,7 @@ public abstract class Building {
      * @param p le personnage qui veut entrer
      * @return {@code true} s'il a été ajouté, {@code false} sinon
      */
-    public boolean join(Personnage p) {
+    public boolean join(Character p) {
         if (!canAccept(p)) {
             System.err.println("Erreur: " + p + " ne peut rejoindre " + this);
             return false;
@@ -185,7 +185,7 @@ public abstract class Building {
      *
      * @param p le personnage à retirer
      */
-    public void removeCharacter(Personnage p) {
+    public void removeCharacter(Character p) {
         if (characters.remove(p) && p.getBuilding() == this) {
             p.setBuilding(null);
         }
@@ -215,7 +215,7 @@ public abstract class Building {
         sb.append(this.getCleanliness());
         sb.append("\n--Personnage présents");
         int i = 0;
-        for(Personnage p : this.getCharacters()){
+        for(Character p : this.getCharacters()){
             sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d - Magie = %d",i, p, p.getName(), p.getAge(), p.getSex(), p.getFatigue(), p.getHunger(), p.getMagic()));
             i++;
         }

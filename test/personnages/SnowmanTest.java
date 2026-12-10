@@ -1,6 +1,6 @@
 package personnages;
 
-import nourritures.Nourritures;
+import nourritures.Food;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,13 +8,13 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests unitaires pour le bonhomme de neige")
-class BonshommeDeNeigeTest {
+class SnowmanTest {
 
-    private BonshommeDeNeige olaf;
+    private Snowman olaf;
 
     @BeforeEach
     void setUp() {
-        olaf = new BonshommeDeNeige("Olaf", "M", 3);
+        olaf = new Snowman("Olaf", "M", 3);
     }
 
     @Test
@@ -56,7 +56,7 @@ class BonshommeDeNeigeTest {
     @DisplayName("Manger diminue la faim et le fait fondre")
     void testSeRestaurer() {
         olaf.increaseHunger(5);
-        olaf.eat(Nourritures.BISCUITS);
+        olaf.eat(Food.BISCUITS);
         assertEquals(2, olaf.getHunger());
         assertEquals(4, olaf.getLife());
     }
@@ -64,7 +64,7 @@ class BonshommeDeNeigeTest {
     @Test
     @DisplayName("Manger sans avoir faim le fait aussi fondre")
     void testSeRestaurerSansFaim() {
-        olaf.eat(Nourritures.BISCUITS);
+        olaf.eat(Food.BISCUITS);
         assertEquals(0, olaf.getHunger());
         assertEquals(4, olaf.getLife());
     }

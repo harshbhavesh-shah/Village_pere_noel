@@ -2,7 +2,7 @@ package personnages;
 
 import _systeme.Color;
 
-public final class Lycanthrope extends Creature implements EtreFantastique{
+public final class Werewolf extends Creature implements isFantastic {
     /**
      * Construit un lycanthrope.
      *
@@ -10,7 +10,7 @@ public final class Lycanthrope extends Creature implements EtreFantastique{
      * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Lycanthrope(String name, String sex, int age) {
+    public Werewolf(String name, String sex, int age) {
         super(name, sex, age, 0, 0, 10);
     }
 

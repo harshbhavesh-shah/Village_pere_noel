@@ -1,9 +1,9 @@
 package personnages;
 
 import _systeme.Color;
-import nourritures.Nourritures;
+import nourritures.Food;
 
-public final class BonshommeDeNeige extends Creature implements EtreFantastique{
+public final class Snowman extends Creature implements isFantastic {
     /**
      * Construit un bonhomme de neige.
      *
@@ -11,7 +11,7 @@ public final class BonshommeDeNeige extends Creature implements EtreFantastique{
      * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public BonshommeDeNeige(String name, String sex, int age) {
+    public Snowman(String name, String sex, int age) {
         super(name, sex, age, 0, 0, 10);
     }
     private int life = 5;
@@ -51,7 +51,7 @@ public final class BonshommeDeNeige extends Creature implements EtreFantastique{
      * @param food la nourriture consommée
      */
     @Override
-    public void eat(Nourritures food) {
+    public void eat(Food food) {
         if (getHunger() > 0) {
             decreaseHunger(food.getNutrition());
         }

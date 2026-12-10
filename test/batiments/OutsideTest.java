@@ -2,8 +2,8 @@ package batiments;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import personnages.Elfe;
-import personnages.Renne;
+import personnages.Elf;
+import personnages.Reindeer;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static support.Peuplement.installer;
@@ -16,25 +16,25 @@ class OutsideTest {
     void testAccueil() {
         Outside outside = new Outside(3000, 1);
 
-        assertTrue(outside.join(new Renne("Rodolphe", "M", 5)));
-        assertFalse(outside.canAccept(new Elfe("Bernard", "M", 350)));
+        assertTrue(outside.join(new Reindeer("Rodolphe", "M", 5)));
+        assertFalse(outside.canAccept(new Elf("Bernard", "M", 350)));
     }
 
     @Test
     @DisplayName("L'extérieur n'a pas d'activité")
     void testSansActivite() {
-        Elfe elfe = new Elfe("Bernard", "M", 350);
-        installer(new Outside(3000, 100), elfe).runActivities();
+        Elf elf = new Elf("Bernard", "M", 350);
+        installer(new Outside(3000, 100), elf).runActivities();
 
-        assertEquals(10, elfe.getMagic());
-        assertFalse(elfe.isResting());
+        assertEquals(10, elf.getMagic());
+        assertFalse(elf.isResting());
     }
 
     @Test
     @DisplayName("getStats décrit l'extérieur et ses occupants, sans propreté")
     void testStats() {
-        Elfe elfe = new Elfe("Bernard", "M", 350);
-        Outside outside = installer(new Outside(3000, 100), elfe);
+        Elf elf = new Elf("Bernard", "M", 350);
+        Outside outside = installer(new Outside(3000, 100), elf);
 
         String stats = outside.getStats();
 

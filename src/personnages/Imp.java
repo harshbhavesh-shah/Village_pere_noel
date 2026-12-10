@@ -5,7 +5,7 @@ import _systeme.Color;
 import java.util.ArrayList;
 import java.util.Random;
 
-public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDivertir, PeutTravailler{
+public final class Imp extends Humanoid implements isFantastic, Entertainable, Worker {
 
     private static final double PRANK_PROBABILITY = 0.1;
     private static final Random RANDOM = new Random();
@@ -17,7 +17,7 @@ public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDiv
      * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Lutin(String name, String sex, int age) {
+    public Imp(String name, String sex, int age) {
         super(name, sex, age, 0, 0, 10);
     }
 
@@ -57,11 +57,11 @@ public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDiv
      *
      * @return la farce faite, ou {@code null} si aucune n'a eu lieu
      */
-    public Farces playPrank() {
+    public Pranks playPrank() {
         if (getBuilding() == null || RANDOM.nextDouble() >= PRANK_PROBABILITY) {
             return null;
         }
-        return playPrank(Farces.values()[RANDOM.nextInt(Farces.values().length)]);
+        return playPrank(Pranks.values()[RANDOM.nextInt(Pranks.values().length)]);
     }
 
     /**
@@ -70,12 +70,12 @@ public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDiv
      * @param prank la farce à faire
      * @return la farce faite, ou {@code null} si le lutin n'est dans aucun bâtiment
      */
-    public Farces playPrank(Farces prank) {
+    public Pranks playPrank(Pranks prank) {
         if (getBuilding() == null) {
             return null;
         }
         System.out.println(Color.ANSI_WHITE + getName() + " est un lutin farceur : " + prank.getDescription() + Color.ANSI_RESET);
-        for (Personnage target : new ArrayList<>(getBuilding().getCharacters())) {
+        for (Character target : new ArrayList<>(getBuilding().getCharacters())) {
             if (target != this) {
                 target.perceivePrank();
             }

@@ -1,6 +1,6 @@
 package nourritures;
 
-public enum Nourritures {
+public enum Food {
     BISCUITS(3),
     CHOCOLATSCHAUD(5),
     GUIMAUVES(2),
@@ -14,7 +14,7 @@ public enum Nourritures {
      *
      * @param nutrition la valeur nutritive
      */
-    Nourritures(int nutrition) {
+    Food(int nutrition) {
         this.nutrition = nutrition;
     }
 

@@ -2,7 +2,7 @@ package personnages;
 
 import _systeme.Color;
 
-public final class Fee extends Humanoide implements EtreFantastique, PeutTravailler{
+public final class Fairy extends Humanoid implements isFantastic, Worker {
 
     /**
      * Construit une fée.
@@ -11,7 +11,7 @@ public final class Fee extends Humanoide implements EtreFantastique, PeutTravail
      * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Fee(String name, String sex, int age) {
+    public Fairy(String name, String sex, int age) {
         super(name, sex, age, 0, 0, 10);
     }
 

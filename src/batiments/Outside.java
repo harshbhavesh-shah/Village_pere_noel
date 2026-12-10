@@ -1,6 +1,6 @@
 package batiments;
 
-import personnages.Personnage;
+import personnages.Character;
 
 public class Outside extends Building {
     /**
@@ -34,7 +34,7 @@ public class Outside extends Building {
         sb.append(String.format("\n    Capacité : %d/%d", this.getCharacters().size(), this.getCapacity()));
         sb.append("\n--Personnage présents");
         int i = 0;
-        for(Personnage p : this.getCharacters()){
+        for(Character p : this.getCharacters()){
             sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d - Magie = %d",i, p, p.getName(), p.getAge(), p.getSex(), p.getFatigue(), p.getHunger(), p.getMagic()));
             i++;
         }

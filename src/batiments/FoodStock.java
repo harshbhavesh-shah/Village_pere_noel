@@ -1,12 +1,12 @@
 package batiments;
 
-import nourritures.Nourritures;
+import nourritures.Food;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class FoodStock extends Building {
-    private final List<Nourritures> foodStock;
+    private final List<Food> foodStock;
     private final int storageCapacity;
 
     /**
@@ -26,7 +26,7 @@ public class FoodStock extends Building {
      *
      * @param food la nourriture à ajouter
      */
-    public void addFood(Nourritures food){
+    public void addFood(Food food){
         if (foodStock.size() < storageCapacity) foodStock.add(food);
     }
 
@@ -36,7 +36,7 @@ public class FoodStock extends Building {
      * @param food la nourriture à ajouter
      * @param amount le nombre d'unités
      */
-    public void increaseStock(Nourritures food, int amount) {
+    public void increaseStock(Food food, int amount) {
         for (int i = 0; i < amount; i++) {
             addFood(food);
         }
@@ -47,7 +47,7 @@ public class FoodStock extends Building {
      *
      * @param food la nourriture à retirer
      */
-    public void removeFood(Nourritures food){
+    public void removeFood(Food food){
         foodStock.remove(food);
     }
 
@@ -56,7 +56,7 @@ public class FoodStock extends Building {
      *
      * @return la liste des nourritures stockées
      */
-    public List<Nourritures> getFoodStock(){
+    public List<Food> getFoodStock(){
         return foodStock;
     }
 

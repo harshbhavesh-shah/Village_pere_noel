@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static support.Console.capturer;
 
 @DisplayName("Tests unitaires pour le lycanthrope d'une meute")
-class LycanthropeMeuteTest {
+class WerewolfMeuteTest {
 
     private Lycanthrope lycanthrope;
 

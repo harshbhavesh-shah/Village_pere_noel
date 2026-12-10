@@ -12,26 +12,26 @@ class FarcesTest {
     @DisplayName("L'énumération contient exactement les quatre farces prévues")
     void testValeurs() {
         assertArrayEquals(
-                new Farces[]{Farces.laitMagique, Farces.soupeBas, Farces.papierRouler, Farces.yeuxRemuant},
-                Farces.values());
+                new Pranks[]{Pranks.laitMagique, Pranks.soupeBas, Pranks.papierRouler, Pranks.yeuxRemuant},
+                Pranks.values());
     }
 
     @Test
     @DisplayName("valueOf retrouve une farce par son nom")
     void testValueOf() {
-        assertEquals(Farces.soupeBas, Farces.valueOf("soupeBas"));
+        assertEquals(Pranks.soupeBas, Pranks.valueOf("soupeBas"));
     }
 
     @Test
     @DisplayName("valueOf avec un nom inconnu lève une IllegalArgumentException")
     void testValueOfInconnu() {
-        assertThrows(IllegalArgumentException.class, () -> Farces.valueOf("inconnue"));
+        assertThrows(IllegalArgumentException.class, () -> Pranks.valueOf("inconnue"));
     }
 
     @Test
     @DisplayName("Chaque farce a une description")
     void testDescriptions() {
-        for (Farces prank : Farces.values()) {
+        for (Pranks prank : Pranks.values()) {
             assertFalse(prank.getDescription().isBlank());
         }
     }

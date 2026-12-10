@@ -1,6 +1,6 @@
 package personnages;
 
-public enum Farces {
+public enum Pranks {
     laitMagique("le lait devient magique !"),
     soupeBas("une soupe de chaussettes est servie !"),
     papierRouler("tout est recouvert de papier toilette !"),
@@ -13,7 +13,7 @@ public enum Farces {
      *
      * @param description le texte affiché quand la farce est faite
      */
-    Farces(String description) {
+    Pranks(String description) {
         this.description = description;
     }
 

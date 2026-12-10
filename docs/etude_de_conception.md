@@ -266,8 +266,8 @@ classDiagram
 
 | Choix | Justification |
 |---|---|
-| `Personnage` est `sealed` et n'autorise que `Humanoide` et `Creature` ; les types concrets sont `final` | Garantit qu'un personnage est soit humanoïde, soit créature, ce dont dépendent les farces et les rencontres funèbres |
-| Comportements portés par des **interfaces** (`PeutTravailler`, `PeutSeDivertir`, `EtreFantastique`) | Un lutin travaille, se divertit et est fantastique ; un elfe ne fait que travailler. L'héritage seul ne permet pas ces combinaisons. |
+| `Character` est `sealed` et n'autorise que `Humanoid` et `Creature` ; les types concrets sont `final` | Garantit qu'un personnage est soit humanoïde, soit créature, ce dont dépendent les farces et les rencontres funèbres |
+| Comportements portés par des **interfaces** (`Worker`, `Entertainable`, `isFantastic`) | Un imp travaille, se divertit et est fantastique ; un elf ne fait que travailler. L'héritage seul ne permet pas ces combinaisons. |
 | `runActivities()` abstraite dans `Building` | Chaque bâtiment définit sa propre activité (polymorphisme) |
 | Règles d'accès séparées de l'ajout : `canAccept` / `join` | Le Père Noël peut vérifier un transfert avant de retirer le personnage de son bâtiment ; une sous-classe (le cottage) ajoute sa règle en redéfinissant `canAccept` |
 | Restrictions d'accès décrites par des classes (`Class<? extends Personnage>`) | Un même mécanisme couvre une catégorie (humanoïdes) ou un type précis (rennes) |
@@ -321,4 +321,4 @@ Le code est documenté en Javadoc (méthodes, paramètres et valeurs de retour).
 ## 5. Évolutions prévues
 
 - **Meutes de lycanthropes** (paquet `meutes`) : rangs de α à ω, hurlements, forme humaine ou de loup, meutes et colonies. La structure de base existe ; les comportements restent à écrire.
-- **Unification des deux classes `Lycanthrope`** (`personnages` et `meutes`), pour que les lycanthropes des meutes soient aussi des personnages du village.
+- **Unification des deux classes `Werewolf`** (`personnages` et `meutes`), pour que les lycanthropes des meutes soient aussi des personnages du village.

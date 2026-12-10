@@ -1,8 +1,8 @@
 package batiments;
 
 import _systeme.Color;
-import personnages.Humanoide;
-import personnages.Personnage;
+import personnages.Humanoid;
+import personnages.Character;
 
 public class Cottage extends Building {
     private final String sex;
@@ -35,7 +35,7 @@ public class Cottage extends Building {
      * @return {@code true} si le personnage peut entrer dans ce chalet
      */
     @Override
-    public boolean canAccept(Personnage p) {
+    public boolean canAccept(Character p) {
         if (!super.canAccept(p)) return false;
         return sex.equals(p.getSex());     // on ajoute la condition de dortoir non mixte
     } //join() défini dans la classe mere, appel canAccept() directement
@@ -45,8 +45,8 @@ public class Cottage extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()) {
-            if (character instanceof Humanoide) {
+        for (Character character : getCharacters()) {
+            if (character instanceof Humanoid) {
                 character.rest();
             }
         }

@@ -1,10 +1,10 @@
 package personnages;
 
 import batiments.Building;
-import nourritures.Nourritures;
+import nourritures.Food;
 import _systeme.Color;
 
-public abstract sealed class Personnage permits Humanoide, Creature {
+public abstract sealed class Character permits Humanoid, Creature {
 
     private static final int REST_RECOVERY = 2;
 
@@ -29,7 +29,7 @@ public abstract sealed class Personnage permits Humanoide, Creature {
      * @param fatigue le niveau de fatigue initial
      * @param magic le niveau de magie de Noël initial
      */
-    public Personnage(String name, String sex, int age, int hunger, int fatigue, int magic) {
+    public Character(String name, String sex, int age, int hunger, int fatigue, int magic) {
         this.name = name;
         this.sex = sex;
         this.age = age;
@@ -117,7 +117,7 @@ public abstract sealed class Personnage permits Humanoide, Creature {
      *
      * @param food la nourriture consommée
      */
-    public void eat(Nourritures food) {
+    public void eat(Food food) {
         if (hunger > 0) {
             decreaseHunger(food.getNutrition());
         }

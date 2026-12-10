@@ -1,8 +1,8 @@
 package batiments;
 
-import personnages.Humanoide;
-import personnages.Personnage;
-import personnages.PeutSeDivertir;
+import personnages.Humanoid;
+import personnages.Character;
+import personnages.Entertainable;
 
 public class Shop extends Building {
     /**
@@ -13,7 +13,7 @@ public class Shop extends Building {
      */
     public Shop(int area, int capacity) {
         super(area, capacity, Cleanliness.bon);
-        setAllowedCategory(Humanoide.class);
+        setAllowedCategory(Humanoid.class);
     }
 
     /**
@@ -21,8 +21,8 @@ public class Shop extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()) {
-            if (character instanceof PeutSeDivertir funCharacter) {
+        for (Character character : getCharacters()) {
+            if (character instanceof Entertainable funCharacter) {
                 funCharacter.haveFun();
             }
         }

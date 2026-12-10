@@ -8,12 +8,12 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests unitaires pour l'énumération Nourritures")
-class NourrituresTest {
+class FoodTest {
 
     @Test
     @DisplayName("L'énumération contient exactement cinq nourritures")
     void testNombreDeValeurs() {
-        assertEquals(5, Nourritures.values().length);
+        assertEquals(5, Food.values().length);
     }
 
     @ParameterizedTest(name = "{0} nourrit de {1}")
@@ -25,13 +25,13 @@ class NourrituresTest {
             "FRIANDISE, 2"
     })
     @DisplayName("Chaque nourriture a la bonne valeur nutritive")
-    void testNutrition(Nourritures food, int nutritionAttendue) {
+    void testNutrition(Food food, int nutritionAttendue) {
         assertEquals(nutritionAttendue, food.getNutrition());
     }
 
     @Test
     @DisplayName("valueOf avec un nom inconnu lève une IllegalArgumentException")
     void testValueOfInconnu() {
-        assertThrows(IllegalArgumentException.class, () -> Nourritures.valueOf("PAIN"));
+        assertThrows(IllegalArgumentException.class, () -> Food.valueOf("PAIN"));
     }
 }

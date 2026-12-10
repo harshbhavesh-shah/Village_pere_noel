@@ -1,6 +1,6 @@
 package personnages;
 
-import nourritures.Nourritures;
+import nourritures.Food;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,25 +13,25 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests unitaires pour la classe Personnage")
-class PersonnageTest {
+class CharacterTest {
 
-    private Personnage character;
+    private Character character;
 
     @BeforeEach
     void setUp() {
-        character = new Renne("Tornade", "F", 7);
+        character = new Reindeer("Tornade", "F", 7);
     }
 
     static Stream<Arguments> tousLesPersonnages() {
         return Stream.of(
-                Arguments.of("Elfe", new Elfe("Bernard", "M", 350)),
-                Arguments.of("Lutin", new Lutin("Fizzy", "M", 80)),
-                Arguments.of("Fee", new Fee("Clochette", "F", 120)),
-                Arguments.of("Enfant", new Enfant("Léa", "F", 8)),
-                Arguments.of("Renne", new Renne("Rodolphe", "M", 5)),
-                Arguments.of("Esprit", new Esprit("Noël", "M", 500)),
-                Arguments.of("Lycanthrope", new Lycanthrope("Garou", "M", 40)),
-                Arguments.of("BonshommeDeNeige", new BonshommeDeNeige("Olaf", "M", 3))
+                Arguments.of("Elfe", new Elf("Bernard", "M", 350)),
+                Arguments.of("Lutin", new Imp("Fizzy", "M", 80)),
+                Arguments.of("Fee", new Fairy("Clochette", "F", 120)),
+                Arguments.of("Enfant", new Children("Léa", "F", 8)),
+                Arguments.of("Renne", new Reindeer("Rodolphe", "M", 5)),
+                Arguments.of("Esprit", new Spirit("Noël", "M", 500)),
+                Arguments.of("Lycanthrope", new Werewolf("Garou", "M", 40)),
+                Arguments.of("BonshommeDeNeige", new Snowman("Olaf", "M", 3))
         );
     }
 
@@ -46,7 +46,7 @@ class PersonnageTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource("tousLesPersonnages")
     @DisplayName("Chaque personnage commence avec faim 0, fatigue 0, magie 10 et sans bâtiment")
-    void testValeursInitiales(String type, Personnage p) {
+    void testValeursInitiales(String type, Character p) {
         assertEquals(0, p.getHunger());
         assertEquals(0, p.getFatigue());
         assertEquals(10, p.getMagic());
@@ -124,14 +124,14 @@ class PersonnageTest {
     @DisplayName("seRestaurer diminue la faim selon la valeur nutritive")
     void testSeRestaurer() {
         character.increaseHunger(8);
-        character.eat(Nourritures.BISCUITS);
+        character.eat(Food.BISCUITS);
         assertEquals(5, character.getHunger());
     }
 
     @Test
     @DisplayName("Manger sans avoir faim ne change pas la faim")
     void testSeRestaurerSansFaim() {
-        character.eat(Nourritures.BISCUITS);
+        character.eat(Food.BISCUITS);
         assertEquals(0, character.getHunger());
     }
 
@@ -139,14 +139,14 @@ class PersonnageTest {
     @DisplayName("La faim ne descend pas sous 0")
     void testFaimMinimale() {
         character.increaseHunger(1);
-        character.eat(Nourritures.CHOCOLATSCHAUD);
+        character.eat(Food.CHOCOLATSCHAUD);
         assertEquals(0, character.getHunger());
     }
 
     @Test
     @DisplayName("Chaque personnage reçoit un identifiant différent")
     void testIdentifiantsUniques() {
-        Personnage autre = new Elfe("Bernard", "M", 350);
+        Character autre = new Elf("Bernard", "M", 350);
         assertNotEquals(character.getId(), autre.getId());
         assertTrue(character.toString().contains("(" + character.getId() + ")"));
     }

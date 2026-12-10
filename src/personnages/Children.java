@@ -2,7 +2,7 @@ package personnages;
 
 import _systeme.Color;
 
-public final class Enfant extends Humanoide implements PeutSeDivertir{
+public final class Children extends Humanoid implements Entertainable {
     /**
      * Construit un enfant.
      *
@@ -10,7 +10,7 @@ public final class Enfant extends Humanoide implements PeutSeDivertir{
      * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Enfant(String name, String sex, int age) {
+    public Children(String name, String sex, int age) {
         super(name, sex, age, 0, 0, 10);
     }
 

@@ -1,6 +1,7 @@
 package batiments;
 
 import personnages.*;
+import personnages.Character;
 
 public class PostOffice extends Building {
     /**
@@ -11,7 +12,7 @@ public class PostOffice extends Building {
      */
     public PostOffice(int area, int capacity) {
         super(area, capacity, Cleanliness.bon);
-        setAllowedCategory(Humanoide.class);
+        setAllowedCategory(Humanoid.class);
     }
 
     /**
@@ -19,9 +20,9 @@ public class PostOffice extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()) {
-            if (character instanceof PeutTravailler workingCharacter) {
-                if (workingCharacter instanceof Elfe) {
+        for (Character character : getCharacters()) {
+            if (character instanceof Worker workingCharacter) {
+                if (workingCharacter instanceof Elf) {
                     workingCharacter.work();
                 }
             }

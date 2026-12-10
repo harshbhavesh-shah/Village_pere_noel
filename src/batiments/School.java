@@ -1,7 +1,7 @@
 package batiments;
 
-import personnages.EtreFantastique;
-import personnages.Personnage;
+import personnages.isFantastic;
+import personnages.Character;
 
 public class School extends Building {
     /**
@@ -19,8 +19,8 @@ public class School extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()) {
-            if (character instanceof EtreFantastique fantasticCharacter) {
+        for (Character character : getCharacters()) {
+            if (character instanceof isFantastic fantasticCharacter) {
                 fantasticCharacter.beFantastic();
             }
         }

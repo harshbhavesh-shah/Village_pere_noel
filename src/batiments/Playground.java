@@ -1,8 +1,8 @@
 package batiments;
 
-import personnages.EtreFantastique;
-import personnages.Personnage;
-import personnages.PeutSeDivertir;
+import personnages.isFantastic;
+import personnages.Character;
+import personnages.Entertainable;
 
 public class Playground extends Building {
     /**
@@ -20,11 +20,11 @@ public class Playground extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()){
-            if (character instanceof PeutSeDivertir funCharacter){
+        for (Character character : getCharacters()){
+            if (character instanceof Entertainable funCharacter){
                 funCharacter.haveFun();
             }
-            if (character instanceof EtreFantastique fantasticCharacter){
+            if (character instanceof isFantastic fantasticCharacter){
                 fantasticCharacter.beFantastic();
             }
         }

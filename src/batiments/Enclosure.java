@@ -1,7 +1,7 @@
 package batiments;
 
 import _systeme.Color;
-import personnages.Personnage;
+import personnages.Character;
 
 public class Enclosure extends Building {
 
@@ -12,7 +12,7 @@ public class Enclosure extends Building {
      * @param capacity le nombre maximal de personnages accueillis
      * @param type le type de personnage admis
      */
-     public Enclosure(int area, int capacity, Class<? extends Personnage> type) {
+     public Enclosure(int area, int capacity, Class<? extends Character> type) {
         super(area, capacity, Cleanliness.bon);
         this.setAllowedTypes(new Class[]{type});
     }
@@ -22,7 +22,7 @@ public class Enclosure extends Building {
      */
     @Override
     public void runActivities() {
-        for (Personnage character : getCharacters()) {
+        for (Character character : getCharacters()) {
             character.rest();
         }
     }

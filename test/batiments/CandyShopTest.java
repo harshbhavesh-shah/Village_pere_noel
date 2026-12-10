@@ -1,10 +1,10 @@
 package batiments;
 
-import nourritures.Nourritures;
+import nourritures.Food;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import personnages.Elfe;
+import personnages.Elf;
 
 import java.util.List;
 
@@ -17,14 +17,14 @@ class CandyShopTest {
 
     private FoodStock storehouse;
     private CandyShop sweetShop;
-    private Elfe elfe;
+    private Elf elf;
 
     @BeforeEach
     void setUp() {
         storehouse = new FoodStock(60, 10);
         sweetShop = new CandyShop(90, 12, storehouse);
-        elfe = new Elfe("Bernard", "M", 350);
-        installer(sweetShop, elfe);
+        elf = new Elf("Bernard", "M", 350);
+        installer(sweetShop, elf);
     }
 
     @Test
@@ -41,34 +41,34 @@ class CandyShopTest {
     @Test
     @DisplayName("Un personnage affamé mange une nourriture de la réserve")
     void testRepas() {
-        elfe.increaseHunger(8);
-        storehouse.increaseStock(Nourritures.CHOCOLATSCHAUD, 2);
+        elf.increaseHunger(8);
+        storehouse.increaseStock(Food.CHOCOLATSCHAUD, 2);
 
         sweetShop.runActivities();
 
-        assertEquals(3, elfe.getHunger());
-        assertEquals(List.of(Nourritures.CHOCOLATSCHAUD), storehouse.getFoodStock());
+        assertEquals(3, elf.getHunger());
+        assertEquals(List.of(Food.CHOCOLATSCHAUD), storehouse.getFoodStock());
     }
 
     @Test
     @DisplayName("Un personnage sans faim ne consomme rien")
     void testSansFaim() {
-        storehouse.addFood(Nourritures.BISCUITS);
+        storehouse.addFood(Food.BISCUITS);
 
         sweetShop.runActivities();
 
-        assertEquals(0, elfe.getHunger());
+        assertEquals(0, elf.getHunger());
         assertEquals(1, storehouse.getFoodStock().size());
     }
 
     @Test
     @DisplayName("Avec une réserve vide, la faim ne change pas et un message est affiché")
     void testReserveVide() {
-        elfe.increaseHunger(4);
+        elf.increaseHunger(4);
 
         String sortie = capturer(sweetShop::runActivities);
 
-        assertEquals(4, elfe.getHunger());
+        assertEquals(4, elf.getHunger());
         assertTrue(sortie.contains("la réserve est vide"));
     }
 
@@ -76,9 +76,9 @@ class CandyShopTest {
     @DisplayName("Sans réserve, rien ne se passe")
     void testSansReserve() {
         sweetShop.setStorehouse(null);
-        elfe.increaseHunger(4);
+        elf.increaseHunger(4);
 
         assertDoesNotThrow(sweetShop::runActivities);
-        assertEquals(4, elfe.getHunger());
+        assertEquals(4, elf.getHunger());
     }
 }
