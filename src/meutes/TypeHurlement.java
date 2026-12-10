@@ -1,3 +1,3 @@
 package meutes;
 
-enum TypeHurlement { APPEL, DOMINATION, SOUMISSION, ALERTE, AGRESSIVITE }
+enum TypeHurlement { APPEL, DOMINATION, SOUMISSION, AGRESSIVITE }
