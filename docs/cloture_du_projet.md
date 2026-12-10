@@ -20,7 +20,11 @@ Côté qualité, le projet compte **190 tests** automatisés (1 désactivé volo
 | Fichiers de test | 22 |
 | Tests | 189 réussis, 1 désactivé |
 | Couverture | 92 % des lignes, 91 % des branches (minimum 90 % et 85 %) |
-| Durée | Du 13 novembre au 10 décembre 2026 |
+- **8 types de personnages** (4 humanoïdes, 4 créatures) et **11 types de bâtiments**, avec leurs règles propres ;
+- une **boucle de jeu** de 20 tours avec 6 types d'événements aléatoires, dont les rencontres funèbres ;
+- un **menu** de 4 actions pour le Père Noël et des **conditions de victoire et de défaite** fondées sur la magie totale ;
+- un affichage en couleurs avec un identifiant par personnage et par bâtiment.
+
 
 ## 2. Déroulement
 
@@ -35,28 +39,29 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 | 1er–5 déc. | Refonte des personnages (états de repos, bruit, fatigue) |
 | 8 déc. | Mise à jour des tests et seuils de couverture ; correction des bogues d'accès et des jauges négatives ; Javadoc ; début des meutes ; simulation jouable (couleurs, horloge, victoire/défaite) |
 | 9 déc. | `sealed`/`final` sur les personnages ; renommage des interfaces ; script `validation.sh` |
-| 10 déc. | Simulation v2 (extérieur, 40 personnages, activités des bâtiments à chaque tour, rééquilibrage) ; README et guide d'utilisation ; noms de méthodes et de variables en anglais ; colonies, couple alpha et hurlements (branches en cours) |
+| 10 déc. | README, guide d'utilisation, colonies et couple alpha (branche en cours) |
 
 **Répartition du travail** (d'après l'historique git) :
 
 | Membre | Contributions principales |
 |---|---|
-| Ethan René | Initialisation, bâtiments, simulation jouable (affichage, horloge, victoire/défaite), simulation v2 (extérieur, personnages, activités, équilibrage) |
+| Ethan René | Initialisation, bâtiments, simulation jouable (affichage, horloge, victoire/défaite) |
 | Mathis Vidal | Personnages et nourritures, refonte des personnages, base des meutes |
 | Alam Yotzan Aguilar Chavez | Règles des bâtiments, village et événements aléatoires, Père Noël, `sealed`/`final`, validation, colonies |
-| Harsh Shah | Outils qualité (tests, JaCoCo, PMD, SpotBugs, CI), mise à jour des tests, corrections de bogues, Javadoc, README et guide, noms en anglais |
+| Harsh Shah | Outils qualité (tests, JaCoCo, PMD, SpotBugs, CI), mise à jour des tests, corrections de bogues, Javadoc, README et guide |
 
 ## 3. Bilan technique
 
 **Ce qui fonctionne bien**
 
 - La hiérarchie `sealed` des personnages et les interfaces de comportement rendent les règles faciles à lire et à étendre.
-- La séparation `canAccept` / `join` a permis de corriger les règles d'accès à un seul endroit pour tous les bâtiments.
+- La séparation `peutAccueillir` / `rejoindre` a permis de corriger les règles d'accès à un seul endroit pour tous les bâtiments.
 - Les outils qualité, en place dès la deuxième semaine, ont révélé plusieurs bogues avant la livraison (voir la section 4).
 - La boucle de jeu est entièrement paramétrée par des constantes nommées.
 
 **Limites connues**
 
+- La simulation n'appelle jamais `executerActivites()` : les bâtiments ne font pas travailler, divertir ou reposer leurs occupants pendant une partie. La magie ne peut donc presque que baisser, et la victoire (plus de 300) est très difficile à atteindre.
 - Après le choix d'une action, le menu affiche « Entrez un nombre » à tort, et une lettre tapée au menu des actions arrête le programme (voir 4.3).
 - Le paquet `meutes` est inachevé et sa classe `Lycanthrope` est distincte de celle des personnages.
 - La méthode `main` n'est pas testée automatiquement : une partie complète dure jusqu'à 20 secondes à cause de la pause entre les tours.
@@ -71,7 +76,7 @@ Une première correction définissait les restrictions manquantes dans l'atelier
 
 ### 4.2 Faim et fatigue négatives
 
-Se reposer avec 1 de fatigue donnait −1, et manger plus que sa faim la rendait négative. Les méthodes `decreaseHunger` et `decreaseFatigue` bornent désormais les valeurs à 0.
+Se reposer avec 1 de fatigue donnait −1, et manger plus que sa faim la rendait négative. Les méthodes `diminuerFaim` et `diminuerFatigue` bornent désormais les valeurs à 0.
 
 ### 4.3 Saisie au clavier du menu
 
@@ -83,8 +88,7 @@ Plusieurs fusions ont fait échouer l'intégration continue :
 
 - une fusion a retiré des imports d'un fichier de test, qui ne compilait plus, et a perdu trois tests ;
 - des fonctionnalités ont été fusionnées sans mettre à jour les tests qui en dépendaient (format de l'examen d'un bâtiment, ordre des questions du transfert) ;
-- du code nouveau sans test (paquet `meutes`, tour de l'horloge, extérieur, ajout des 40 personnages) a fait passer la couverture sous le seuil de 90 % ;
-- un rééquilibrage du jeu (témoins d'un repas qui perdent 50 de magie au lieu de 5, faim et fatigue aléatoires) a fait échouer deux tests, fusionné sans les mettre à jour.
+- du code nouveau sans test (paquet `meutes`, tour de l'horloge) a fait passer la couverture sous le seuil de 90 %.
 
 Chaque fois, les tests ont été corrigés ou complétés. Une pull request a aussi dû être annulée (`revert`) au début du projet.
 
@@ -92,29 +96,25 @@ Chaque fois, les tests ont été corrigés ou complétés. Une pull request a au
 
 Les membres de l'équipe travaillent avec des environnements différents (IntelliJ, terminal). Sans outil de build, il a fallu installer Java 21 et l'ajouter au `PATH` pour lancer les scripts hors d'IntelliJ. Des classes compilées par une autre branche (`out/`) ont aussi provoqué des erreurs `NoSuchMethodError`, résolues en supprimant ce dossier.
 
-### 4.6 Boucle de jeu
-
-En jouant une partie complète après la simulation v2, trois défauts sont apparus : la boucle s'arrêtait au tour 19 (`turn < TURN_COUNT`), le message « Nombre de tours dépassé » s'affichait aussi après une victoire ou une défaite, et la confiserie du village n'était reliée à aucune réserve, si bien que personne ne mangeait. Les trois ont été corrigés dans `main` : la boucle va jusqu'au tour 20 inclus, un indicateur de fin de partie évite le message en trop, et la confiserie reçoit la réserve du village.
-
 ## 5. Écarts avec les prévisions
 
 | Prévu | Réalisé | Écart |
 |---|---|---|
 | Village, personnages, bâtiments et simulation jouable | Livrés | Aucun |
-| Activités des bâtiments pendant la partie | Appelées à chaque tour depuis la simulation v2 | Ajoutées en fin de projet, avec un rééquilibrage des seuils (200 et 3 000) |
-| Repas des personnages | Confiserie reliée à la réserve du village | Lien oublié lors de la simulation v2, corrigé le 10 décembre |
+| Activités des bâtiments pendant la partie | Écrites et testées, mais pas appelées par la boucle de jeu | Fonctionnalité incomplète, qui déséquilibre la partie |
 | Meutes et colonies de lycanthropes | Structure de base seulement | Commencées en fin de projet, le 8 décembre |
-| Tests et couverture | 190 tests, 92 % de couverture | Seuils de couverture ajoutés en cours de projet ; plusieurs fusions ont temporairement fait échouer l'intégration continue |
+| Tests et couverture | 182 tests, 92 % de couverture | Seuils de couverture ajoutés en cours de projet ; plusieurs fusions ont temporairement fait échouer l'intégration continue |
 | Saisie du menu robuste | Bogue de lecture au clavier connu, non corrigé | Correction reportée |
 
 ## 6. Mesures d'amélioration
 
 ### Pour l'application
 
-1. Corriger la lecture du menu en lisant toutes les saisies avec `nextLine()`, et gérer les saisies non numériques ; puis réactiver le test désactivé.
-2. Unifier les deux classes `Lycanthrope` et terminer les meutes et colonies.
-3. Supprimer le code mort (`findCharacterBuilding`, ancienne version commentée du singleton).
-4. Rendre la pause entre les tours configurable, pour pouvoir tester une partie complète.
+1. Appeler `executerActivites()` de chaque bâtiment à chaque tour, puis rééquilibrer les seuils de victoire et de défaite.
+2. Corriger la lecture du menu en lisant toutes les saisies avec `nextLine()`, et gérer les saisies non numériques ; puis réactiver le test désactivé.
+3. Unifier les deux classes `Lycanthrope` et terminer les meutes et colonies.
+4. Supprimer le code mort (`trouverBatimentDePersonnage`, ancienne version commentée du singleton).
+5. Rendre la pause entre les tours configurable, pour pouvoir tester une partie complète.
 
 ### Pour l'organisation
 

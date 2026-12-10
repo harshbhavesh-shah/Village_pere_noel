@@ -48,7 +48,6 @@ Une restriction non définie ne bloque personne. Un refus affiche un message d'e
 
 | Bâtiment | Restriction d'accès | Activité |
 |---|---|---|
-| Extérieur | Aucune | Aucune ; ne peut pas être nettoyé |
 | Atelier | Humanoïdes | Les lutins et les fées travaillent |
 | Bureau de poste | Humanoïdes | Les elfes travaillent |
 | Boutique | Humanoïdes | Les personnages se divertissent |
@@ -150,6 +149,36 @@ classDiagram
     class EtreFantastique {
         <<interface>>
         +beFantastic()
+        -nom, sexe, age
+        -faim, fatigue, magie
+        -enRepos, bruyant
+        -batiment
+        +seReposer()
+        +seRestaurer(Nourritures)
+        +emettreSon()
+        +percevoirFarce()*
+    }
+    class Humanoide {
+        <<abstract>>
+        -auTravail
+        #executerTravail() boolean
+    }
+    class Creature {
+        <<abstract>>
+        +getDangerosite() double
+        +devorer(Humanoide, Batiment)
+    }
+    class PeutTravailler {
+        <<interface>>
+        +travailler()
+    }
+    class PeutSeDivertir {
+        <<interface>>
+        +seDivertir()
+    }
+    class EtreFantastique {
+        <<interface>>
+        +etreFantastique()
     }
     Personnage <|-- Humanoide
     Personnage <|-- Creature
@@ -226,7 +255,6 @@ classDiagram
     Batiment <|-- Reserve
     Batiment <|-- TourHorloge
     Batiment <|-- MaisonPN
-    Batiment <|-- Exterieur
     Batiment --> Proprete
     Batiment "1" o-- "*" Personnage : occupants
     Confiserie --> Reserve : s'approvisionne
@@ -261,6 +289,9 @@ sequenceDiagram
         M->>V: réinitialiser, faim/fatigue, activités, saleté, nourriture, bruit
         M->>V: rencontres funèbres
         loop 10 actions au plus
+        M->>V: réinitialiser, faim/fatigue, saleté, nourriture, bruit
+        M->>V: rencontres funèbres
+        loop 3 actions au plus
             V->>J: menu des actions
             J->>V: choix
             V->>P: examiner / entretenir / transférer
