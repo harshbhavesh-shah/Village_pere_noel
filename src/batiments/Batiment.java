@@ -218,7 +218,7 @@ public abstract class Batiment {
         sb.append("\n--Personnage présents");
         int i = 0;
         for(Personnage p : this.getPersonnages()){
-            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(),p.getFaim()));
+            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d - Magie = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(), p.getFaim(), p.getMagie()));
             i++;
         }
         return sb.toString();

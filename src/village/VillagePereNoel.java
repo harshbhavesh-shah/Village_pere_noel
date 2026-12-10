@@ -94,7 +94,9 @@ public class VillagePereNoel {
     }
 
     /**
-     *  Modifier aléatoirement l’état de certains personnages (les affamer, les fatiguer, etc.) ;
+     *  Modifier aléatoirement l’état de certains personnages (les affamer, les fatiguer, etc.)
+     *  et faire effectuer leurs activités propres (se divertir, travailler, se comporter en être fantastique).
+     *  Chaque activité augmente la magie de Noël du personnage.
      */
     private void modifierEtatPersonnages() {
         for (Batiment b : batimentsActuels) {
@@ -106,6 +108,7 @@ public class VillagePereNoel {
                     p.augmenterFatigue(random.nextInt(VARIATION_DE_FATIGUE_MAX - VARIATION_DE_FATIGUE_MIN) + VARIATION_DE_FATIGUE_MIN);
                 }
             }
+            b.executerActivites();
         }
     }
 
