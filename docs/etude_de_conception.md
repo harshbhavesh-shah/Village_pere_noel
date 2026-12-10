@@ -19,7 +19,7 @@ Le projet sert aussi d'exercice de qualité de développement : tests automatis�
 | Acteur | Rôle |
 |---|---|
 | Joueur (Père Noël) | Examine les bâtiments, demande leur entretien, transfère des personnages et consulte la magie totale |
-| Simulation | Fait évoluer le village à chaque tour : faim, fatigue, saleté, nourriture, bruit et rencontres funèbres |
+| Simulation | Fait évoluer le village à chaque tour : faim, fatigue, activités des bâtiments, saleté, nourriture, bruit et rencontres funèbres |
 
 ### 2.2 Règles du village
 
@@ -60,7 +60,9 @@ Une restriction non définie ne bloque personne. Un refus affiche un message d'e
 | Tour de l'horloge | Personne | Calcule la magie totale du village |
 | Maison du Père Noël | Personne | Aucune |
 
-Un bâtiment ne peut être entretenu (propreté +1 niveau) que s'il est **vide** et pas déjà `excellent`.
+Un bâtiment ne peut être entretenu (propreté +1 niveau) que s'il est **vide** et pas déjà `excellent` ; l'extérieur ne peut jamais l'être.
+
+**Village de départ.** 16 bâtiments : l'extérieur, deux chalets (masculin et féminin), quatre enclos (rennes, esprits, bonshommes de neige, lycanthropes) et un exemplaire de chacun des autres. 40 personnages (5 de chaque type, 10 de magie chacun) y sont répartis au hasard parmi les bâtiments qui les acceptent.
 
 **Nourritures.** Biscuits (3), chocolat chaud (5), guimauves (2), gruau (2) et friandise (2) ; la valeur indique de combien elles réduisent la faim.
 
@@ -71,17 +73,18 @@ La partie dure au plus **20 tours**. À chaque tour, la simulation applique les 
 | Événement | Probabilité | Effet |
 |---|---|---|
 | Réinitialisation | Toujours | Les personnages ne sont plus bruyants |
-| Faim et fatigue | 20 % par personnage | +2 de faim, +3 de fatigue |
+| Faim et fatigue | 20 % par personnage, tirés séparément | +1 à 9 de faim (sauf à la confiserie), +1 à 9 de fatigue (sauf au repos) |
+| Activités | Toujours, pour chaque bâtiment | Les occupants réalisent l'activité du bâtiment |
 | Saleté | 10 % par bâtiment | Propreté −1 niveau |
 | Approvisionnement | 30 % par nourriture et par réserve | +1 à 3 unités |
 | Bruit | 30 % par personnage | Le personnage devient bruyant |
 | Rencontre funèbre | 10 % par bâtiment contenant créature et humanoïde | Voir ci-dessous |
 
-Lors d'une rencontre funèbre, une créature et un humanoïde du bâtiment sont tirés au sort. L'humanoïde est dévoré avec une probabilité de 70 % s'il se repose, 20 % s'il est bruyant et 0 % sinon, multipliée par la dangerosité de la créature. La victime quitte le village et chaque humanoïde témoin perd 5 de magie.
+Lors d'une rencontre funèbre, une créature et un humanoïde du bâtiment sont tirés au sort. L'humanoïde est dévoré avec une probabilité de 70 % s'il se repose, 20 % s'il est bruyant et 0 % sinon, multipliée par la dangerosité de la créature. La victime quitte le village et chaque humanoïde témoin perd 50 de magie.
 
-Le joueur dispose ensuite de **3 actions** : examiner un bâtiment, demander son entretien, transférer un personnage, consulter l'horloge, ou finir le tour.
+Le joueur dispose ensuite de **10 actions** : examiner un bâtiment, demander son entretien, transférer un personnage, consulter l'horloge, ou finir le tour.
 
-**Fin de partie :** défaite si la magie totale passe sous 30, victoire si elle dépasse 300.
+**Fin de partie :** défaite si la magie totale passe sous 200, victoire si elle dépasse 3 000.
 
 ## 3. Architecture technique
 
@@ -116,6 +119,36 @@ classDiagram
     direction TB
     class Personnage {
         <<abstract sealed>>
+        -name, sex, age
+        -hunger, fatigue, magic
+        -resting, noisy
+        -building
+        +rest()
+        +eat(Nourritures)
+        +makeNoise()
+        +perceivePrank()*
+    }
+    class Humanoide {
+        <<abstract>>
+        -working
+        #doWork() boolean
+    }
+    class Creature {
+        <<abstract>>
+        +getDangerousness() double
+        +devour(Humanoide, Batiment)
+    }
+    class PeutTravailler {
+        <<interface>>
+        +work()
+    }
+    class PeutSeDivertir {
+        <<interface>>
+        +haveFun()
+    }
+    class EtreFantastique {
+        <<interface>>
+        +beFantastic()
         -nom, sexe, age
         -faim, fatigue, magie
         -enRepos, bruyant
@@ -176,40 +209,40 @@ classDiagram
     direction TB
     class Batiment {
         <<abstract>>
-        -superficie, capacite
-        -degreProprete : Proprete
-        -categorieAutorise
-        -typesAutorise
-        +peutAccueillir(Personnage) boolean
-        +rejoindre(Personnage) boolean
-        +retirerPersonnage(Personnage)
-        +seEntretenir() boolean
-        +executerActivites()*
+        -area, capacity
+        -cleanliness : Proprete
+        -allowedCategory
+        -allowedTypes
+        +canAccept(Personnage) boolean
+        +join(Personnage) boolean
+        +removeCharacter(Personnage)
+        +getCleaned() boolean
+        +runActivities()*
     }
     class Proprete {
         <<enumeration>>
         terrible, mauvais, correct, bon, excellent
     }
     class Reserve {
-        -stockDeNourriture
-        +augmenterReserve(Nourritures, int)
+        -foodStock
+        +increaseStock(Nourritures, int)
     }
     class Confiserie
     class Chalet {
-        -sexe
+        -sex
     }
     class TourHorloge {
-        +compterMagie(List) int
+        +countMagic(List) int
     }
     class VillagePereNoel {
-        -batimentsActuels
+        -currentBuildings
         +main(String[])
     }
     class PereNoel {
         <<singleton>>
-        +examinerBatiment(Batiment) String
-        +demanderEntretien(Batiment) String
-        +transfererPersonnage(...)
+        +examineBuilding(Batiment) String
+        +requestCleaning(Batiment) String
+        +transferCharacter(...)
     }
     Batiment <|-- Atelier
     Batiment <|-- BureauDePoste
@@ -235,12 +268,13 @@ classDiagram
 |---|---|
 | `Personnage` est `sealed` et n'autorise que `Humanoide` et `Creature` ; les types concrets sont `final` | Garantit qu'un personnage est soit humanoïde, soit créature, ce dont dépendent les farces et les rencontres funèbres |
 | Comportements portés par des **interfaces** (`PeutTravailler`, `PeutSeDivertir`, `EtreFantastique`) | Un lutin travaille, se divertit et est fantastique ; un elfe ne fait que travailler. L'héritage seul ne permet pas ces combinaisons. |
-| `executerActivites()` abstraite dans `Batiment` | Chaque bâtiment définit sa propre activité (polymorphisme) |
-| Règles d'accès séparées de l'ajout : `peutAccueillir` / `rejoindre` | Le Père Noël peut vérifier un transfert avant de retirer le personnage de son bâtiment ; une sous-classe (le chalet) ajoute sa règle en redéfinissant `peutAccueillir` |
+| `runActivities()` abstraite dans `Batiment` | Chaque bâtiment définit sa propre activité (polymorphisme) |
+| Règles d'accès séparées de l'ajout : `canAccept` / `join` | Le Père Noël peut vérifier un transfert avant de retirer le personnage de son bâtiment ; une sous-classe (le chalet) ajoute sa règle en redéfinissant `canAccept` |
 | Restrictions d'accès décrites par des classes (`Class<? extends Personnage>`) | Un même mécanisme couvre une catégorie (humanoïdes) ou un type précis (rennes) |
 | `PereNoel` est un **singleton** | Il n'existe qu'un Père Noël |
-| Propreté et nourritures en **énumérations** | Valeurs fixes et ordonnées ; `nettoyer()` et `salir()` se déplacent dans l'ordre de l'énumération |
+| Propreté et nourritures en **énumérations** | Valeurs fixes et ordonnées ; `clean()` et `dirty()` se déplacent dans l'ordre de l'énumération |
 | Probabilités et valeurs en **constantes nommées** | L'équilibrage se règle à un seul endroit |
+| Noms de classes, d'interfaces et de paquets en français ; méthodes et variables en anglais | Les classes reprennent le vocabulaire du sujet ; les noms de méthodes suivent les conventions Java habituelles (`getName`, `isResting`) |
 | Identifiant unique par personnage et par bâtiment | Distingue deux objets du même type dans l'affichage |
 
 ### 3.6 Déroulement d'un tour
@@ -252,6 +286,9 @@ sequenceDiagram
     participant J as Joueur
     participant P as PereNoel
     loop jusqu'à 20 tours
+        M->>V: réinitialiser, faim/fatigue, activités, saleté, nourriture, bruit
+        M->>V: rencontres funèbres
+        loop 10 actions au plus
         M->>V: réinitialiser, faim/fatigue, saleté, nourriture, bruit
         M->>V: rencontres funèbres
         loop 3 actions au plus
@@ -260,9 +297,9 @@ sequenceDiagram
             V->>P: examiner / entretenir / transférer
         end
         M->>V: magie totale (tour de l'horloge)
-        alt magie < 30
+        alt magie < 200
             M-->>J: défaite
-        else magie > 300
+        else magie > 3000
             M-->>J: victoire
         end
     end

@@ -6,20 +6,25 @@ Ce document fait le bilan du projet : ce qui a été réalisé, comment le trava
 
 L'application livrée est une simulation jouable dans le terminal :
 
+- **8 types de personnages** (4 humanoïdes, 4 créatures) et **12 types de bâtiments** (dont l'extérieur), avec leurs règles propres ;
+- un village de départ de **16 bâtiments et 40 personnages** répartis au hasard ;
+- une **boucle de jeu** de 20 tours où chaque bâtiment fait réaliser son activité à ses occupants, avec 6 types d'événements aléatoires, dont les rencontres funèbres ;
+- un **menu** de 4 actions (10 par tour) pour le Père Noël et des **conditions de victoire et de défaite** fondées sur la magie totale ;
+- un affichage en couleurs avec un identifiant par personnage et par bâtiment.
+
+Côté qualité, le projet compte **190 tests** automatisés (1 désactivé volontairement), une **couverture de 92 % des lignes et 91 % des branches**, une analyse statique PMD et SpotBugs sans erreur, et une intégration continue qui vérifie tout à chaque push. La documentation comprend un README, un guide d'utilisation, une procédure de validation, la Javadoc du code et ce dossier.
+
+| Indicateur | Valeur |
+|---|---|
+| Fichiers source | 40 (environ 2 200 lignes) |
+| Fichiers de test | 22 |
+| Tests | 189 réussis, 1 désactivé |
+| Couverture | 92 % des lignes, 91 % des branches (minimum 90 % et 85 %) |
 - **8 types de personnages** (4 humanoïdes, 4 créatures) et **11 types de bâtiments**, avec leurs règles propres ;
 - une **boucle de jeu** de 20 tours avec 6 types d'événements aléatoires, dont les rencontres funèbres ;
 - un **menu** de 4 actions pour le Père Noël et des **conditions de victoire et de défaite** fondées sur la magie totale ;
 - un affichage en couleurs avec un identifiant par personnage et par bâtiment.
 
-Côté qualité, le projet compte **182 tests** automatisés (1 désactivé volontairement), une **couverture de 92 % des lignes et 93 % des branches**, une analyse statique PMD et SpotBugs sans erreur, et une intégration continue qui vérifie tout à chaque push. La documentation comprend un README, un guide d'utilisation, une procédure de validation, la Javadoc du code et ce dossier.
-
-| Indicateur | Valeur |
-|---|---|
-| Fichiers source | 39 (environ 2 000 lignes) |
-| Fichiers de test | 21 |
-| Tests | 182 réussis, 1 désactivé |
-| Couverture | 92 % des lignes, 93 % des branches (minimum 90 % et 85 %) |
-| Durée | Du 13 novembre au 10 décembre 2026 |
 
 ## 2. Déroulement
 

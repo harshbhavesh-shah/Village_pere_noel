@@ -1,21 +1,21 @@
 # Village du Père Noël
 
-Simulation en Java d'un village du Père Noël, jouée dans le terminal. Le village contient des bâtiments, des personnages et des réserves de nourriture. À chaque tour, des événements aléatoires modifient leur état, puis le joueur, dans le rôle du Père Noël, dispose de quelques actions pour s'occuper du village.
+Simulation en Java d'un village du Père Noël, jouée dans le terminal. Le village contient des bâtiments, des personnages et des réserves de nourriture. À chaque tour, les personnages vivent leurs activités et des événements aléatoires modifient leur état, puis le joueur, dans le rôle du Père Noël, dispose de quelques actions pour s'occuper du village.
 
 ## Règles du jeu
 
-La partie dure au plus **20 tours**, avec une pause d'une seconde entre chaque tour.
+Au début de la partie, **40 personnages** sont répartis au hasard dans les bâtiments qui les acceptent. La partie dure au plus **20 tours**, avec une pause d'une seconde entre chaque tour.
 
 À chaque tour, le village :
 
 1. réinitialise les états temporaires (les personnages ne sont plus bruyants) ;
-2. affame et fatigue certains personnages au hasard ;
+2. augmente au hasard la faim et la fatigue de certains personnages (sauf la faim à la confiserie et la fatigue de ceux qui se reposent), puis fait réaliser à chaque bâtiment son activité ;
 3. salit certains bâtiments ;
 4. remplit certaines réserves de nourriture ;
 5. fait émettre des sons à certains personnages ;
-6. provoque parfois des **rencontres funèbres** : une créature peut dévorer un humanoïde, surtout s'il se repose ou, dans une moindre mesure, s'il est bruyant. Les humanoïdes témoins perdent alors beaucoup de magie.
+6. provoque parfois des **rencontres funèbres** : une créature peut dévorer un humanoïde, surtout s'il se repose ou, dans une moindre mesure, s'il est bruyant. Les humanoïdes témoins perdent alors 50 points de magie chacun.
 
-Le Père Noël a ensuite **3 actions** par tour :
+Le Père Noël a ensuite **10 actions** par tour :
 
 | Choix | Action |
 |---|---|
@@ -25,7 +25,7 @@ Le Père Noël a ensuite **3 actions** par tour :
 | `4` | Consulter la tour de l'horloge (magie totale du village) |
 | `0` | Finir le tour |
 
-**Fin de partie :** si la magie totale du village descend sous 30, la partie est perdue ; si elle dépasse 300, elle est gagnée.
+**Fin de partie :** si la magie totale du village descend sous 200, la partie est perdue ; si elle dépasse 3 000, elle est gagnée.
 
 ## Contenu du village
 
@@ -48,6 +48,7 @@ Quelques règles propres à certains personnages :
 
 | Bâtiment | Activité |
 |---|---|
+| Extérieur | Accueille tout le monde ; aucune activité ; ne peut pas être nettoyé |
 | Atelier | Les lutins et les fées travaillent |
 | Bureau de poste | Les elfes travaillent |
 | Boutique | Les personnages se divertissent |
@@ -62,6 +63,8 @@ Quelques règles propres à certains personnages :
 
 Chaque bâtiment a une superficie, une capacité et un degré de propreté (`terrible`, `mauvais`, `correct`, `bon`, `excellent`). Il peut limiter qui y entre par catégorie (par exemple les humanoïdes) et par type de personnage ; une restriction non définie ne bloque personne.
 
+Le village de départ compte 16 bâtiments : l'extérieur, deux chalets (masculin et féminin), quatre enclos (rennes, esprits, bonshommes de neige, lycanthropes) et un exemplaire de chacun des autres.
+
 ## Structure du projet
 
 ```text
@@ -73,9 +76,12 @@ src/
 ├── village/       Village (boucle de jeu, menu) et Père Noël
 └── _systeme/      Couleurs pour l'affichage dans le terminal
 test/              Tests JUnit 5, organisés selon les mêmes paquets
+docs/              Étude de conception et clôture du projet
 config/            Règles PMD et exclusions SpotBugs
 lib/               JUnit 5 (console standalone)
 ```
+
+Les noms de classes, d'interfaces et de paquets sont en français ; les noms de méthodes et de variables sont en anglais.
 
 ## Prérequis
 
@@ -134,6 +140,7 @@ rm -rf out
 
 ## Documentation
 
+- [Guide d'utilisation](guide_utilisation.md) : comment jouer.
 - [Étude de conception](docs/etude_de_conception.md) : spécification fonctionnelle et technique, diagrammes de classes.
 - [Clôture du projet](docs/cloture_du_projet.md) : synthèse, bilan technique, problèmes rencontrés et améliorations.
 
