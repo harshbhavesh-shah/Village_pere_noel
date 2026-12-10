@@ -1,0 +1,26 @@
+package personnages;
+
+import _systeme.Color;
+
+public final class Spirit extends Creature implements IsFantastic {
+    /**
+     * Construit un esprit.
+     *
+     * @param name le nom du personnage
+     * @param sex le sexe du personnage
+     * @param age l'âge du personnage
+     */
+    public Spirit(String name, String sex, int age) {
+        super(name, sex, age, 0, 0, 10);
+    }
+
+    /**
+     * Fait se manifester l'esprit et augmente sa magie.
+     */
+    @Override
+    public void beFantastic() {
+        becomeActive();
+        increaseMagic(2);
+        System.out.println(Color.ANSI_WHITE + getName() + " se manifeste en être fantastique." + Color.ANSI_RESET);
+    }
+}

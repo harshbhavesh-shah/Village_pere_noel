@@ -35,7 +35,7 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 | 13 nov. | Lancement du projet en séance en ligne |
 | 20 nov. | Création du dépôt ; premiers personnages et nourritures |
 | 27 nov. | Bâtiments ; mise en place des tests JUnit, de JaCoCo, PMD, SpotBugs et de l'intégration continue |
-| 28 nov. | Règles des bâtiments (entretien, accès, chalet non mixte) ; rencontres funèbres ; Père Noël en singleton ; boucle de simulation et menu |
+| 28 nov. | Règles des bâtiments (entretien, accès, cottage non mixte) ; rencontres funèbres ; Père Noël en singleton ; boucle de simulation et menu |
 | 1er–5 déc. | Refonte des personnages (états de repos, bruit, fatigue) |
 | 8 déc. | Mise à jour des tests et seuils de couverture ; correction des bogues d'accès et des jauges négatives ; Javadoc ; début des meutes ; simulation jouable (couleurs, horloge, victoire/défaite) |
 | 9 déc. | `sealed`/`final` sur les personnages ; renommage des interfaces ; script `validation.sh` |
@@ -63,16 +63,16 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 
 - La simulation n'appelle jamais `executerActivites()` : les bâtiments ne font pas travailler, divertir ou reposer leurs occupants pendant une partie. La magie ne peut donc presque que baisser, et la victoire (plus de 300) est très difficile à atteindre.
 - Après le choix d'une action, le menu affiche « Entrez un nombre » à tort, et une lettre tapée au menu des actions arrête le programme (voir 4.3).
-- Le paquet `meutes` est inachevé et sa classe `Lycanthrope` est distincte de celle des personnages.
+- Le paquet `meutes` est inachevé et sa classe `Werewolf` est distincte de celle des personnages.
 - La méthode `main` n'est pas testée automatiquement : une partie complète dure jusqu'à 20 secondes à cause de la pause entre les tours.
 
 ## 4. Problèmes rencontrés
 
 ### 4.1 Aucun personnage ne pouvait entrer dans un bâtiment
 
-`peutAccueillir` refusait tout personnage quand la catégorie ou les types autorisés n'étaient pas définis. Or aucun bâtiment ne définissait les deux : en pratique, **personne ne pouvait entrer nulle part**. Les tests sur l'enclos et l'atelier l'ont révélé.
+`peutAccueillir` refusait tout personnage quand la catégorie ou les types autorisés n'étaient pas définis. Or aucun bâtiment ne définissait les deux : en pratique, **personne ne pouvait entrer nulle part**. Les tests sur l'enclosure et l'atelier l'ont révélé.
 
-Une première correction définissait les restrictions manquantes dans l'atelier et l'enclos seulement. Elle a été remplacée par une **règle générale** dans `Batiment` : une restriction non définie ne bloque personne. Les tests ont été adaptés à cette nouvelle règle.
+Une première correction définissait les restrictions manquantes dans l'atelier et l'enclosure seulement. Elle a été remplacée par une **règle générale** dans `Building` : une restriction non définie ne bloque personne. Les tests ont été adaptés à cette nouvelle règle.
 
 ### 4.2 Faim et fatigue négatives
 
@@ -112,7 +112,7 @@ Les membres de l'équipe travaillent avec des environnements différents (Intell
 
 1. Appeler `executerActivites()` de chaque bâtiment à chaque tour, puis rééquilibrer les seuils de victoire et de défaite.
 2. Corriger la lecture du menu en lisant toutes les saisies avec `nextLine()`, et gérer les saisies non numériques ; puis réactiver le test désactivé.
-3. Unifier les deux classes `Lycanthrope` et terminer les meutes et colonies.
+3. Unifier les deux classes `Werewolf` et terminer les meutes et colonies.
 4. Supprimer le code mort (`trouverBatimentDePersonnage`, ancienne version commentée du singleton).
 5. Rendre la pause entre les tours configurable, pour pouvoir tester une partie complète.
 

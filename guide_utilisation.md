@@ -13,7 +13,7 @@ javac -d out/production/TD3 $(find src -name "*.java")
 Puis lancer le jeu :
 
 ```bash
-java -cp out/production/TD3 village.VillagePereNoel
+java -cp out/production/TD3 village.SantaVillage
 ```
 
 Le jeu utilise des couleurs : utilisez un terminal qui les affiche (Terminal de macOS, terminal d'IntelliJ, etc.).
@@ -56,7 +56,7 @@ Les numéros sont ceux à taper quand le jeu demande un bâtiment.
 Chaque tour commence par un bandeau `===>> Tour N/20 <<===` et le nombre de personnages présents. Le village évolue alors tout seul :
 
 - certains personnages ont plus faim et sont plus fatigués (de 1 à 9 points) ; on n'a pas plus faim à la confiserie, et on ne se fatigue pas quand on se repose ;
-- chaque bâtiment fait réaliser son activité à ses occupants : les lutins et les fées travaillent à l'atelier, les elfes au bureau de poste, on se repose au chalet et dans les enclos, etc. Ces activités font gagner de la magie ;
+- chaque bâtiment fait réaliser son activité à ses occupants : les lutins et les fées travaillent à l'atelier, les elfes au bureau de poste, on se repose au cottage et dans les enclosure, etc. Ces activités font gagner de la magie ;
 - certains bâtiments se salissent ;
 - les réserves reçoivent de la nourriture ;
 - certains personnages font du bruit (message `… emmets un son...`) ;
@@ -109,8 +109,8 @@ Le jeu demande, dans l'ordre :
 Le transfert est refusé (`access interdit`) si la destination est pleine, si le personnage y est déjà, ou s'il ne respecte pas ses règles d'accès. Par exemple :
 
 - l'atelier, la boutique et le bureau de poste n'accueillent que des humanoïdes ;
-- chaque enclos n'accueille que son type de créature ;
-- chaque chalet n'accueille que des personnages de son sexe ;
+- chaque enclosure n'accueille que son type de créature ;
+- chaque cottage n'accueille que des personnages de son sexe ;
 - la maison du Père Noël, la réserve et la tour de l'horloge n'accueillent personne ;
 - l'extérieur accueille tout le monde.
 
@@ -118,7 +118,7 @@ Transferts utiles :
 
 - éloigner un humanoïde d'un bâtiment où se trouve une créature, pour éviter qu'il soit dévoré (le lycanthrope est la créature la plus dangereuse) ;
 - envoyer les lutins et les fées à l'atelier, et les elfes au bureau de poste, pour qu'ils travaillent et gagnent de la magie ;
-- envoyer un humanoïde fatigué au chalet pour qu'il se repose ;
+- envoyer un humanoïde fatigué au cottage pour qu'il se repose ;
 - envoyer un personnage affamé à la confiserie : il y mange la nourriture de la réserve du village (si elle n'est pas vide), et n'y a pas plus faim.
 
 ### 4) Interagir avec l'horloge

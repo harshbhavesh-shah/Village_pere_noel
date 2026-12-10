@@ -1,0 +1,79 @@
+package village;
+
+import batiments.Building;
+import batiments.Outside;
+import personnages.Character;
+
+public final class Santa {
+
+    private static final Santa SINGLE_INSTANCE= new Santa();
+
+    /**
+     * Constructeur privé : il n'existe qu'un seul Père Noël.
+     */
+    private Santa(){
+    }
+
+    /**
+     * Donne l'unique instance du Père Noël.
+     *
+     * @return le Père Noël
+     */
+    public static Santa getInstance() {
+        return SINGLE_INSTANCE;
+    }
+    
+//    private static village.PereNoel single_instance_pere = null;
+//
+//    public static synchronized village.PereNoel getInstance(){
+//        if(single_instance_pere == null){
+//            single_instance_pere = new village.PereNoel();
+//        }
+//        return single_instance_pere;
+//    }
+
+
+    /**
+     * Examine un bâtiment (en affichant les caractéristiques du bâtiment ainsi ses personnages).
+     *
+     * @param building le bâtiment à examiner
+     * @return la description du bâtiment et de ses personnages
+     */
+    public String examineBuilding(Building building){
+        return building.getStats();
+    }
+
+    /**
+     * Demande l’entretien d’un bâtiment.
+     *
+     * @param building le bâtiment à entretenir
+     * @return un message indiquant si le bâtiment a été nettoyé
+     */
+    public String requestCleaning(Building building){
+        if (building instanceof Outside){
+            return "L'extérieur ne peut pas se nettoyer !";
+        }
+        if (building.getCleaned()){
+            //augmente la propreté par le degréDePropreté suivant dans l'enum
+            // et return true si le bâtiment était nettoyé
+            return "Le batiment " + building + " a été nettoyé !";
+        }
+        return "Le batiment " + building + " n'est pas sale ou est vide";
+    }
+
+    /**
+     * Transfère un personnage d'un bâtiment à un autre, s'il y est admis.
+     *
+     * @param p le personnage à transférer
+     * @param source le bâtiment de départ
+     * @param destination le bâtiment d'arrivée
+     */
+    public void transferCharacter(Character p, Building source, Building destination) {
+        if (destination.canAccept(p)) {
+            source.removeCharacter(p);
+            destination.join(p);
+        } else {
+            System.out.println(destination + " : access interdit pour " + p);
+        }
+    }
+}
