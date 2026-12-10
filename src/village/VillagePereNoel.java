@@ -106,7 +106,7 @@ public class VillagePereNoel {
      */
     private void modifierProprete() {
         for (Batiment b : batimentsActuels) {
-            if (random.nextDouble() < PROBABILITE_SALIR_BATIMENT) {
+            if (random.nextDouble() < PROBABILITE_SALIR_BATIMENT && !(b instanceof Exterieur)) {
                 b.augmenterSalete();
             }
         }
@@ -311,8 +311,9 @@ public class VillagePereNoel {
      * @throws InterruptedException si la pause entre deux tours est interrompue
      */
     public static void main(String[] args) throws InterruptedException {
-        VillagePereNoel village = new VillagePereNoel(1000, 50);
+        VillagePereNoel village = new VillagePereNoel(3000, 100);
 
+        Exterieur exterieur = new Exterieur(3000,100);
         Chalet chalet = new Chalet(200,10,"M");
         Enclos enclos = new Enclos(100,5, Renne.class);
         Confiserie confiserie = new Confiserie(50,5);
@@ -325,7 +326,7 @@ public class VillagePereNoel {
         MaisonPN maisonPN = new MaisonPN(50);
         TourHorloge horloge = new TourHorloge(20);
 
-        for (Batiment b : List.of(chalet, enclos, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
+        for (Batiment b : List.of(exterieur, chalet, enclos, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
             village.ajouterBatiment(b);
         }
 

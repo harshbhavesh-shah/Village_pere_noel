@@ -2,6 +2,7 @@ package village;
 
 import _systeme.Couleur;
 import batiments.Batiment;
+import batiments.Exterieur;
 import personnages.Personnage;
 
 public final class PereNoel {
@@ -50,6 +51,9 @@ public final class PereNoel {
      * @return un message indiquant si le bâtiment a été nettoyé
      */
     public String demanderEntretien(Batiment batiment){
+        if (batiment instanceof Exterieur){
+            return "L'extérieur ne peut pas se nettoyer !";
+        }
         if (batiment.seEntretenir()){
             //augmente la propreté par le degréDePropreté suivant dans l'enum
             // et return true si le bâtiment était nettoyé
