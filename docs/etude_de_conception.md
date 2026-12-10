@@ -267,7 +267,7 @@ classDiagram
 | Choix | Justification |
 |---|---|
 | `Character` est `sealed` et n'autorise que `Humanoid` et `Creature` ; les types concrets sont `final` | Garantit qu'un personnage est soit humanoïde, soit créature, ce dont dépendent les farces et les rencontres funèbres |
-| Comportements portés par des **interfaces** (`Worker`, `Entertainable`, `isFantastic`) | Un imp travaille, se divertit et est fantastique ; un elf ne fait que travailler. L'héritage seul ne permet pas ces combinaisons. |
+| Comportements portés par des **interfaces** (`Worker`, `Entertainable`, `IsFantastic`) | Un imp travaille, se divertit et est fantastique ; un elf ne fait que travailler. L'héritage seul ne permet pas ces combinaisons. |
 | `runActivities()` abstraite dans `Building` | Chaque bâtiment définit sa propre activité (polymorphisme) |
 | Règles d'accès séparées de l'ajout : `canAccept` / `join` | Le Père Noël peut vérifier un transfert avant de retirer le personnage de son bâtiment ; une sous-classe (le cottage) ajoute sa règle en redéfinissant `canAccept` |
 | Restrictions d'accès décrites par des classes (`Class<? extends Personnage>`) | Un même mécanisme couvre une catégorie (humanoïdes) ou un type précis (rennes) |

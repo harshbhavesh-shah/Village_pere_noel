@@ -5,7 +5,7 @@ import _systeme.Color;
 import java.util.ArrayList;
 import java.util.Random;
 
-public final class Imp extends Humanoid implements isFantastic, Entertainable, Worker {
+public final class Imp extends Humanoid implements IsFantastic, Entertainable, Worker {
 
     private static final double PRANK_PROBABILITY = 0.1;
     private static final Random RANDOM = new Random();

@@ -114,7 +114,7 @@ class HumanoidTest {
             Elf elf = new Elf("Bernard", "M", 350);
             assertInstanceOf(Worker.class, elf);
             assertFalse(Entertainable.class.isInstance(elf));
-            assertFalse(isFantastic.class.isInstance(elf));
+            assertFalse(IsFantastic.class.isInstance(elf));
         }
 
         @Test
@@ -137,7 +137,7 @@ class HumanoidTest {
             Imp imp = new Imp("Fizzy", "M", 80);
             assertInstanceOf(Worker.class, imp);
             assertInstanceOf(Entertainable.class, imp);
-            assertInstanceOf(isFantastic.class, imp);
+            assertInstanceOf(IsFantastic.class, imp);
         }
 
         @Test
@@ -233,7 +233,7 @@ class HumanoidTest {
         void testInterfaces() {
             Fairy fairy = new Fairy("Clochette", "F", 120);
             assertInstanceOf(Worker.class, fairy);
-            assertInstanceOf(isFantastic.class, fairy);
+            assertInstanceOf(IsFantastic.class, fairy);
             assertFalse(Entertainable.class.isInstance(fairy));
         }
 
@@ -265,7 +265,7 @@ class HumanoidTest {
             Children children = new Children("Léa", "F", 8);
             assertInstanceOf(Entertainable.class, children);
             assertFalse(Worker.class.isInstance(children));
-            assertFalse(isFantastic.class.isInstance(children));
+            assertFalse(IsFantastic.class.isInstance(children));
         }
 
         @Test

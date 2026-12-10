@@ -2,7 +2,7 @@ package personnages;
 
 import _systeme.Color;
 
-public final class Fairy extends Humanoid implements isFantastic, Worker {
+public final class Fairy extends Humanoid implements IsFantastic, Worker {
 
     /**
      * Construit une fée.

@@ -51,7 +51,7 @@ class CreatureTest {
     @DisplayName("Un renne n'est ni fantastique, ni travailleur, ni divertissable")
     void testRenneSansInterface() {
         Reindeer reindeer = new Reindeer("Rodolphe", "M", 5);
-        assertFalse(isFantastic.class.isInstance(reindeer));
+        assertFalse(IsFantastic.class.isInstance(reindeer));
         assertFalse(Worker.class.isInstance(reindeer));
         assertFalse(Entertainable.class.isInstance(reindeer));
     }
@@ -60,8 +60,8 @@ class CreatureTest {
     @MethodSource("creaturesFantastiques")
     @DisplayName("etreFantastique augmente la magie de 2")
     void testEtreFantastique(String type, Creature creature) {
-        assertInstanceOf(isFantastic.class, creature);
-        ((isFantastic) creature).beFantastic();
+        assertInstanceOf(IsFantastic.class, creature);
+        ((IsFantastic) creature).beFantastic();
         assertEquals(12, creature.getMagic());
     }
 

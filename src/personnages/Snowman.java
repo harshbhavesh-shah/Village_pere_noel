@@ -3,7 +3,7 @@ package personnages;
 import _systeme.Color;
 import nourritures.Food;
 
-public final class Snowman extends Creature implements isFantastic {
+public final class Snowman extends Creature implements IsFantastic {
     /**
      * Construit un bonhomme de neige.
      *

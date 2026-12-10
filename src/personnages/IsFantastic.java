@@ -1,6 +1,6 @@
 package personnages;
 
-public interface isFantastic {
+public interface IsFantastic {
     /**
      * Fait agir le personnage en être fantastique.
      */

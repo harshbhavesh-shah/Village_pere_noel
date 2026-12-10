@@ -2,7 +2,7 @@ package personnages;
 
 import _systeme.Color;
 
-public final class Werewolf extends Creature implements isFantastic {
+public final class Werewolf extends Creature implements IsFantastic {
     /**
      * Construit un lycanthrope.
      *

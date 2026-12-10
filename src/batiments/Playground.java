@@ -1,6 +1,6 @@
 package batiments;
 
-import personnages.isFantastic;
+import personnages.IsFantastic;
 import personnages.Character;
 import personnages.Entertainable;
 
@@ -24,7 +24,7 @@ public class Playground extends Building {
             if (character instanceof Entertainable funCharacter){
                 funCharacter.haveFun();
             }
-            if (character instanceof isFantastic fantasticCharacter){
+            if (character instanceof IsFantastic fantasticCharacter){
                 fantasticCharacter.beFantastic();
             }
         }
