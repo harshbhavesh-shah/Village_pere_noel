@@ -32,7 +32,7 @@ import static support.Peuplement.installer;
 import static support.Peuplement.ouvrir;
 
 @DisplayName("Tests unitaires pour le village du Père Noël")
-class VillageSantaTest {
+class SantaVillageTest {
 
     // Les événements sont aléatoires : on les répète assez pour qu'ils se produisent
     // à coup sûr (probabilité d'échec négligeable).

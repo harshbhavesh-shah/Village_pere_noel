@@ -10,7 +10,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests de la méthode executerActivites de chaque bâtiment")
-class ActivitesBatimentsTest {
+class BuildingActivitiesTest {
 
     // Les personnages sont ajoutés sans setBuilding : un lutin ne peut alors pas
     // déclencher de farce aléatoire, les valeurs de magie restent prévisibles.

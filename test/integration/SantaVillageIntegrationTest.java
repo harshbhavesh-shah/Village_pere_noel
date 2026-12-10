@@ -25,7 +25,7 @@ import static support.Console.capturer;
 import static support.Peuplement.ouvrir;
 
 @DisplayName("Tests d'intégration du Village du Père Noël")
-class VillageSantaIntegrationTest {
+class SantaVillageIntegrationTest {
 
     @Test
     @DisplayName("Une journée de travail : les travailleurs ne sont plus sensibles aux farces")

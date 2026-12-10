@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests unitaires pour l'énumération Farces")
-class FarcesTest {
+class PranksTest {
 
     @Test
     @DisplayName("L'énumération contient exactement les quatre farces prévues")

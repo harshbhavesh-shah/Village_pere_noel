@@ -9,7 +9,7 @@ import personnages.Reindeer;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests de construction des différents bâtiments")
-class ConstructionBatimentsTest {
+class BuildingCreationTest {
 
     @Test
     @DisplayName("Atelier, Boutique et Bureau de poste sont réservés aux humanoïdes")
