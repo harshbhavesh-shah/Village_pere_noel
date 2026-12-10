@@ -7,68 +7,68 @@ public final class BonshommeDeNeige extends Creature implements EtreFantastique{
     /**
      * Construit un bonhomme de neige.
      *
-     * @param nom le nom du personnage
-     * @param sexe le sexe du personnage
+     * @param name le nom du personnage
+     * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public BonshommeDeNeige(String nom, String sexe, int age) {
-        super(nom, sexe, age, 0, 0, 10);
+    public BonshommeDeNeige(String name, String sex, int age) {
+        super(name, sex, age, 0, 0, 10);
     }
-    private int vie = 5;
+    private int life = 5;
 
     /**
      * Donne les points de vie restants.
      *
      * @return les points de vie
      */
-    public int getVie() { return vie; }
+    public int getLife() { return life; }
 
     /**
      * Indique si le bonhomme de neige a fondu.
      *
      * @return {@code true} s'il n'a plus de points de vie
      */
-    public boolean estFondu() { return vie <= 0; }
+    public boolean isMelted() { return life <= 0; }
 
     /**
      * Fait fondre le bonhomme de neige ; une fois fondu, il perd sa magie.
      *
-     * @param valeur le nombre de points de vie perdus
+     * @param amount le nombre de points de vie perdus
      */
-    public void fondre(int valeur) {
-        if (estFondu()) return;
-        vie = Math.max(0, vie - valeur);
-        System.out.println(Couleur.ANSI_WHITE + getNom() + " fond un peu... (vie=" + vie + ")" + Couleur.ANSI_RESET);
-        if (estFondu()) {
-            baisserMagie(getMagie());
-            System.out.println(Couleur.ANSI_RED + getNom() + " n'est plus qu'une flaque d'eau et un chapeau..." + Couleur.ANSI_RESET);
+    public void melt(int amount) {
+        if (isMelted()) return;
+        life = Math.max(0, life - amount);
+        System.out.println(Couleur.ANSI_WHITE + getName() + " fond un peu... (vie=" + life + ")" + Couleur.ANSI_RESET);
+        if (isMelted()) {
+            decreaseMagic(getMagic());
+            System.out.println(Couleur.ANSI_RED + getName() + " n'est plus qu'une flaque d'eau et un chapeau..." + Couleur.ANSI_RESET);
         }
     }
 
     /**
      * Fait manger le bonhomme de neige, ce qui le fait aussi fondre d'un point.
      *
-     * @param nourriture la nourriture consommée
+     * @param food la nourriture consommée
      */
     @Override
-    public void seRestaurer(Nourritures nourriture) {
-        if (getFaim() > 0) {
-            diminuerFaim(nourriture.getNutrition());
+    public void eat(Nourritures food) {
+        if (getHunger() > 0) {
+            decreaseHunger(food.getNutrition());
         }
-        fondre(1);
+        melt(1);
     }
 
     /**
      * Anime le bonhomme de neige et augmente sa magie, s'il n'est pas fondu.
      */
     @Override
-    public void etreFantastique() {
-        if (estFondu()) {
-            System.out.println(Couleur.ANSI_WHITE + getNom() + " est fondu : plus de magie possible." + Couleur.ANSI_RESET);
+    public void beFantastic() {
+        if (isMelted()) {
+            System.out.println(Couleur.ANSI_WHITE + getName() + " est fondu : plus de magie possible." + Couleur.ANSI_RESET);
             return;
         }
-        seMettreEnActivite();
-        augmenterMagie(2);
-        System.out.println(Couleur.ANSI_WHITE + getNom() + " s'anime en être fantastique." + Couleur.ANSI_RESET);
+        becomeActive();
+        increaseMagic(2);
+        System.out.println(Couleur.ANSI_WHITE + getName() + " s'anime en être fantastique." + Couleur.ANSI_RESET);
     }
 }

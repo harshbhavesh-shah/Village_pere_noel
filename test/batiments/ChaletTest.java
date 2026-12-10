@@ -27,41 +27,41 @@ class ChaletTest {
     @Test
     @DisplayName("Le constructeur enregistre le sexe des occupants du chalet")
     void testConstructeur() {
-        assertEquals("M", chaletMasculin.getSexe());
-        assertEquals("F", new Chalet(120, 6, "F").getSexe());
-        assertEquals(120, chaletMasculin.getSuperficie());
-        assertEquals(6, chaletMasculin.getCapacite());
+        assertEquals("M", chaletMasculin.getSex());
+        assertEquals("F", new Chalet(120, 6, "F").getSex());
+        assertEquals(120, chaletMasculin.getArea());
+        assertEquals(6, chaletMasculin.getCapacity());
     }
 
     @Test
     @DisplayName("Un personnage autorisé et du même sexe rejoint le chalet")
     void testMemeSexe() {
-        assertTrue(chaletMasculin.rejoindre(elfeMasculin));
-        assertTrue(chaletMasculin.getPersonnages().contains(elfeMasculin));
-        assertSame(chaletMasculin, elfeMasculin.getBatiment());
+        assertTrue(chaletMasculin.join(elfeMasculin));
+        assertTrue(chaletMasculin.getCharacters().contains(elfeMasculin));
+        assertSame(chaletMasculin, elfeMasculin.getBuilding());
     }
 
     @Test
     @DisplayName("Un personnage autorisé mais de l'autre sexe est refusé")
     void testAutreSexe() {
-        assertFalse(chaletMasculin.peutAccueillir(elfeFeminin));
-        assertFalse(chaletMasculin.rejoindre(elfeFeminin));
-        assertTrue(chaletMasculin.getPersonnages().isEmpty());
-        assertNull(elfeFeminin.getBatiment());
+        assertFalse(chaletMasculin.canAccept(elfeFeminin));
+        assertFalse(chaletMasculin.join(elfeFeminin));
+        assertTrue(chaletMasculin.getCharacters().isEmpty());
+        assertNull(elfeFeminin.getBuilding());
     }
 
     @Test
     @DisplayName("Les règles d'accès communes s'appliquent aussi au chalet")
     void testReglesCommunes() {
-        assertFalse(chaletMasculin.rejoindre(new Lutin("Fizzy", "M", 80)));
-        assertTrue(chaletMasculin.getPersonnages().isEmpty());
+        assertFalse(chaletMasculin.join(new Lutin("Fizzy", "M", 80)));
+        assertTrue(chaletMasculin.getCharacters().isEmpty());
     }
 
     @Test
     @DisplayName("Sans restriction définie, seul le sexe est vérifié")
     void testSansRestriction() {
         Chalet chalet = new Chalet(120, 6, "M");
-        assertFalse(chalet.rejoindre(elfeFeminin));
-        assertTrue(chalet.rejoindre(elfeMasculin));
+        assertFalse(chalet.join(elfeFeminin));
+        assertTrue(chalet.join(elfeMasculin));
     }
 }

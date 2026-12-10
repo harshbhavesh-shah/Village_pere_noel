@@ -8,29 +8,29 @@ import java.util.Random;
 
 public class Confiserie extends Batiment{
 
-    private Reserve reserve;
+    private Reserve storehouse;
     private static final Random RANDOM = new Random();
     
     /**
      * Construit une confiserie sans réserve associée.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
      */
-    public Confiserie(int superficie, int capacite) {
-    super(superficie, capacite, Proprete.bon);
+    public Confiserie(int area, int capacity) {
+    super(area, capacity, Proprete.bon);
 }
 
     /**
      * Construit une confiserie approvisionnée par une réserve.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
-     * @param reserve la réserve de nourriture utilisée
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
+     * @param storehouse la réserve de nourriture utilisée
      */
-    public Confiserie(int superficie, int capacite, Reserve reserve) {
-        super(superficie, capacite, Proprete.bon);
-        this.reserve = reserve;
+    public Confiserie(int area, int capacity, Reserve storehouse) {
+        super(area, capacity, Proprete.bon);
+        this.storehouse = storehouse;
     }
 
     /**
@@ -38,17 +38,17 @@ public class Confiserie extends Batiment{
      *
      * @return la réserve, ou {@code null} s'il n'y en a pas
      */
-    public Reserve getReserve() {
-        return reserve;
+    public Reserve getStorehouse() {
+        return storehouse;
     }
 
     /**
      * Modifie la réserve qui approvisionne la confiserie.
      *
-     * @param reserve la nouvelle réserve
+     * @param storehouse la nouvelle réserve
      */
-    public void setReserve(Reserve reserve) {
-        this.reserve = reserve;
+    public void setStorehouse(Reserve storehouse) {
+        this.storehouse = storehouse;
     }
 
     /**
@@ -56,8 +56,8 @@ public class Confiserie extends Batiment{
      *
      * @return la nourriture choisie, ou {@code null} si la réserve est vide
      */
-    private Nourritures choisirNourriture() {
-        List<Nourritures> stock = reserve.getStockDeNourriture();
+    private Nourritures pickFood() {
+        List<Nourritures> stock = storehouse.getFoodStock();
         if (stock.isEmpty()) {
             return null;
         }
@@ -68,20 +68,20 @@ public class Confiserie extends Batiment{
      * Nourrit les occupants qui ont faim avec la nourriture de la réserve.
      */
     @Override
-    public void executerActivites() {
-        for (Personnage personnage : getPersonnages()) {
-            if (reserve == null) {
+    public void runActivities() {
+        for (Personnage character : getCharacters()) {
+            if (storehouse == null) {
                 continue;
             }
-            if (personnage.getFaim() <= 0) {
+            if (character.getHunger() <= 0) {
                 continue;
             }
-            Nourritures nourriture = choisirNourriture();
-            if (nourriture == null) {
-                System.out.println(personnage.getNom() + " : la réserve est vide, rien à manger !");
+            Nourritures food = pickFood();
+            if (food == null) {
+                System.out.println(character.getName() + " : la réserve est vide, rien à manger !");
             } else {
-                reserve.removeNourriture(nourriture);
-                personnage.seRestaurer(nourriture);
+                storehouse.removeFood(food);
+                character.eat(food);
             }
         }
     }

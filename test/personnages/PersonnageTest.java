@@ -15,11 +15,11 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Tests unitaires pour la classe Personnage")
 class PersonnageTest {
 
-    private Personnage personnage;
+    private Personnage character;
 
     @BeforeEach
     void setUp() {
-        personnage = new Renne("Tornade", "F", 7);
+        character = new Renne("Tornade", "F", 7);
     }
 
     static Stream<Arguments> tousLesPersonnages() {
@@ -38,116 +38,116 @@ class PersonnageTest {
     @Test
     @DisplayName("Le constructeur enregistre le nom, le sexe et l'âge")
     void testConstructeur() {
-        assertEquals("Tornade", personnage.getNom());
-        assertEquals("F", personnage.getSexe());
-        assertEquals(7, personnage.getAge());
+        assertEquals("Tornade", character.getName());
+        assertEquals("F", character.getSex());
+        assertEquals(7, character.getAge());
     }
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("tousLesPersonnages")
     @DisplayName("Chaque personnage commence avec faim 0, fatigue 0, magie 10 et sans bâtiment")
     void testValeursInitiales(String type, Personnage p) {
-        assertEquals(0, p.getFaim());
+        assertEquals(0, p.getHunger());
         assertEquals(0, p.getFatigue());
-        assertEquals(10, p.getMagie());
-        assertNull(p.getBatiment());
-        assertFalse(p.estEnRepos());
-        assertFalse(p.estBruyant());
+        assertEquals(10, p.getMagic());
+        assertNull(p.getBuilding());
+        assertFalse(p.isResting());
+        assertFalse(p.isNoisy());
     }
 
     @Test
     @DisplayName("La magie augmente, baisse et peut devenir négative")
     void testMagie() {
-        personnage.augmenterMagie(5);
-        assertEquals(15, personnage.getMagie());
-        personnage.baisserMagie(20);
-        assertEquals(-5, personnage.getMagie());
+        character.increaseMagic(5);
+        assertEquals(15, character.getMagic());
+        character.decreaseMagic(20);
+        assertEquals(-5, character.getMagic());
     }
 
     @Test
     @DisplayName("La faim et la fatigue augmentent et diminuent")
     void testFaimEtFatigue() {
-        personnage.augmenterFaim(5);
-        personnage.augmenterFatigue(4);
-        personnage.diminuerFaim(2);
-        personnage.diminuerFatigue(1);
-        assertEquals(3, personnage.getFaim());
-        assertEquals(3, personnage.getFatigue());
+        character.increaseHunger(5);
+        character.increaseFatigue(4);
+        character.decreaseHunger(2);
+        character.decreaseFatigue(1);
+        assertEquals(3, character.getHunger());
+        assertEquals(3, character.getFatigue());
     }
 
     @Test
     @DisplayName("emettreSon rend bruyant et resetBruyant annule cet état")
     void testBruit() {
-        personnage.emettreSon();
-        assertTrue(personnage.estBruyant());
-        personnage.resetBruyant();
-        assertFalse(personnage.estBruyant());
+        character.makeNoise();
+        assertTrue(character.isNoisy());
+        character.resetNoisy();
+        assertFalse(character.isNoisy());
     }
 
     @Test
     @DisplayName("seReposer met au repos et retire 2 de fatigue")
     void testSeReposer() {
-        personnage.augmenterFatigue(5);
-        personnage.seReposer();
-        assertTrue(personnage.estEnRepos());
-        assertEquals(3, personnage.getFatigue());
+        character.increaseFatigue(5);
+        character.rest();
+        assertTrue(character.isResting());
+        assertEquals(3, character.getFatigue());
     }
 
     @Test
     @DisplayName("Se reposer sans fatigue ne rend pas la fatigue négative")
     void testSeReposerSansFatigue() {
-        personnage.seReposer();
-        assertEquals(0, personnage.getFatigue());
+        character.rest();
+        assertEquals(0, character.getFatigue());
     }
 
     @Test
     @DisplayName("La fatigue ne descend pas sous 0")
     void testFatigueMinimale() {
-        personnage.augmenterFatigue(1);
-        personnage.seReposer();
-        assertEquals(0, personnage.getFatigue());
+        character.increaseFatigue(1);
+        character.rest();
+        assertEquals(0, character.getFatigue());
     }
 
     @Test
     @DisplayName("seMettreEnActivite et seDeplacer mettent fin au repos")
     void testFinDuRepos() {
-        personnage.seReposer();
-        personnage.seMettreEnActivite();
-        assertFalse(personnage.estEnRepos());
+        character.rest();
+        character.becomeActive();
+        assertFalse(character.isResting());
 
-        personnage.seReposer();
-        personnage.seDeplacer();
-        assertFalse(personnage.estEnRepos());
+        character.rest();
+        character.move();
+        assertFalse(character.isResting());
     }
 
     @Test
     @DisplayName("seRestaurer diminue la faim selon la valeur nutritive")
     void testSeRestaurer() {
-        personnage.augmenterFaim(8);
-        personnage.seRestaurer(Nourritures.BISCUITS);
-        assertEquals(5, personnage.getFaim());
+        character.increaseHunger(8);
+        character.eat(Nourritures.BISCUITS);
+        assertEquals(5, character.getHunger());
     }
 
     @Test
     @DisplayName("Manger sans avoir faim ne change pas la faim")
     void testSeRestaurerSansFaim() {
-        personnage.seRestaurer(Nourritures.BISCUITS);
-        assertEquals(0, personnage.getFaim());
+        character.eat(Nourritures.BISCUITS);
+        assertEquals(0, character.getHunger());
     }
 
     @Test
     @DisplayName("La faim ne descend pas sous 0")
     void testFaimMinimale() {
-        personnage.augmenterFaim(1);
-        personnage.seRestaurer(Nourritures.CHOCOLATSCHAUD);
-        assertEquals(0, personnage.getFaim());
+        character.increaseHunger(1);
+        character.eat(Nourritures.CHOCOLATSCHAUD);
+        assertEquals(0, character.getHunger());
     }
 
     @Test
     @DisplayName("Chaque personnage reçoit un identifiant différent")
     void testIdentifiantsUniques() {
         Personnage autre = new Elfe("Bernard", "M", 350);
-        assertNotEquals(personnage.getId(), autre.getId());
-        assertTrue(personnage.toString().contains("(" + personnage.getId() + ")"));
+        assertNotEquals(character.getId(), autre.getId());
+        assertTrue(character.toString().contains("(" + character.getId() + ")"));
     }
 }

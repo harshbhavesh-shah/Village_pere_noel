@@ -8,7 +8,7 @@ public enum Proprete {
      *
      * @return le niveau de propreté supérieur
      */
-    public Proprete nettoyer() {
+    public Proprete clean() {
         Proprete[] v = values();
         return v[Math.min(ordinal() + 1, v.length - 1)];
     }
@@ -18,7 +18,7 @@ public enum Proprete {
      *
      * @return le niveau de propreté inférieur
      */
-    public Proprete salir() {
+    public Proprete dirty() {
         Proprete[] v = values();
         return v[Math.max(ordinal() - 1, 0)];
     }

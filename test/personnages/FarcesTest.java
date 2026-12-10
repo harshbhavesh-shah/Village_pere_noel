@@ -31,8 +31,8 @@ class FarcesTest {
     @Test
     @DisplayName("Chaque farce a une description")
     void testDescriptions() {
-        for (Farces farce : Farces.values()) {
-            assertFalse(farce.getDescription().isBlank());
+        for (Farces prank : Farces.values()) {
+            assertFalse(prank.getDescription().isBlank());
         }
     }
 }

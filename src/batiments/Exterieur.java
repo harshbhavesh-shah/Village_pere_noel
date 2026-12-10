@@ -7,18 +7,18 @@ public class Exterieur extends Batiment {
     /**
      * Construit une école.
      *
-     * @param superficie la superficie du bâtiment
-     * @param capacite le nombre maximal de personnages accueillis
+     * @param area la superficie du bâtiment
+     * @param capacity le nombre maximal de personnages accueillis
      */
-    public Exterieur(int superficie, int capacite) {
-        super(superficie, capacite, Proprete.bon);
+    public Exterieur(int area, int capacity) {
+        super(area, capacity, Proprete.bon);
     }
 
     /**
      * Vide, aucune action spéciale à executer à l'extérieur
      */
     @Override
-    public void executerActivites() {
+    public void runActivities() {
 
     }
 
@@ -32,11 +32,11 @@ public class Exterieur extends Batiment {
         StringBuilder sb = new StringBuilder("\n");
         sb.append(this);
         sb.append("\n--Propriétés");
-        sb.append(String.format("\n    Capacité : %d/%d", this.getPersonnages().size(), this.getCapacite()));
+        sb.append(String.format("\n    Capacité : %d/%d", this.getCharacters().size(), this.getCapacity()));
         sb.append("\n--Personnage présents");
         int i = 0;
-        for(Personnage p : this.getPersonnages()){
-            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d - Magie = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(), p.getFaim(), p.getMagie()));
+        for(Personnage p : this.getCharacters()){
+            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d - Magie = %d",i, p, p.getName(), p.getAge(), p.getSex(), p.getFatigue(), p.getHunger(), p.getMagic()));
             i++;
         }
         return sb.toString();
