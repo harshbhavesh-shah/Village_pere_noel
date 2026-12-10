@@ -4,5 +4,5 @@ public interface PeutTravailler{
     /**
      * Fait travailler le personnage.
      */
-    public void travailler();
+    public void work();
 }

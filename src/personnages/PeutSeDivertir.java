@@ -4,5 +4,5 @@ public interface PeutSeDivertir{
     /**
      * Fait se divertir le personnage.
      */
-    public void seDivertir();
+    public void haveFun();
 }

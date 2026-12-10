@@ -20,52 +20,52 @@ class LycanthropeMeuteTest {
     @Test
     @DisplayName("Le constructeur crée un lycanthrope solitaire sous forme de loup")
     void testConstructeur() {
-        assertEquals("Fenrir", lycanthrope.getNom());
-        assertEquals(Sexe.MALE, lycanthrope.getSexe());
-        assertEquals(CategorieAge.ADULTE, lycanthrope.getCategorieAge());
+        assertEquals("Fenrir", lycanthrope.getName());
+        assertEquals(Sexe.MALE, lycanthrope.getSex());
+        assertEquals(CategorieAge.ADULTE, lycanthrope.getAgeCategory());
         assertEquals(8, lycanthrope.getForce());
-        assertEquals(3, lycanthrope.getFacteurImpetuosite());
-        assertEquals(0, lycanthrope.getFacteurDomination());
-        assertNull(lycanthrope.getRang());
-        assertNull(lycanthrope.getMeute());
-        assertEquals(Forme.LOUP, lycanthrope.getForme());
-        assertTrue(lycanthrope.estSolitaire());
+        assertEquals(3, lycanthrope.getImpetuosityFactor());
+        assertEquals(0, lycanthrope.getDominanceFactor());
+        assertNull(lycanthrope.getRank());
+        assertNull(lycanthrope.getPack());
+        assertEquals(Forme.LOUP, lycanthrope.getForm());
+        assertTrue(lycanthrope.isLoner());
     }
 
     @Test
     @DisplayName("La catégorie d'âge peut changer")
     void testCategorieAge() {
-        lycanthrope.setCategorieAge(CategorieAge.VIEUX);
-        assertEquals(CategorieAge.VIEUX, lycanthrope.getCategorieAge());
+        lycanthrope.setAgeCategory(CategorieAge.VIEUX);
+        assertEquals(CategorieAge.VIEUX, lycanthrope.getAgeCategory());
     }
 
     @Test
     @DisplayName("Rejoindre puis quitter une meute")
     void testMeute() {
-        Meute meute = new Meute();
-        lycanthrope.setMeute(meute);
-        assertSame(meute, lycanthrope.getMeute());
-        assertFalse(lycanthrope.estSolitaire());
+        Meute pack = new Meute();
+        lycanthrope.setPack(pack);
+        assertSame(pack, lycanthrope.getPack());
+        assertFalse(lycanthrope.isLoner());
 
-        String sortie = capturer(lycanthrope::seSeparerMeute);
+        String sortie = capturer(lycanthrope::leavePack);
 
         assertTrue(sortie.contains("Fenrir se sépare de "));
-        assertTrue(lycanthrope.estSolitaire());
+        assertTrue(lycanthrope.isLoner());
     }
 
     @Test
     @DisplayName("seTransforme alterne entre la forme de loup et la forme humaine")
     void testTransformation() {
-        lycanthrope.seTransforme();
-        assertEquals(Forme.HUMAIN, lycanthrope.getForme());
-        lycanthrope.seTransforme();
-        assertEquals(Forme.LOUP, lycanthrope.getForme());
+        lycanthrope.transform();
+        assertEquals(Forme.HUMAIN, lycanthrope.getForm());
+        lycanthrope.transform();
+        assertEquals(Forme.LOUP, lycanthrope.getForm());
     }
 
     @Test
     @DisplayName("afficherCarac indique les caractéristiques d'un solitaire")
     void testAfficherSolitaire() {
-        String sortie = capturer(lycanthrope::afficherCarac);
+        String sortie = capturer(lycanthrope::displayStats);
 
         assertTrue(sortie.contains("Nom : Fenrir"));
         assertTrue(sortie.contains("Force : 8"));
@@ -75,30 +75,30 @@ class LycanthropeMeuteTest {
     @Test
     @DisplayName("afficherCarac indique la meute d'un lycanthrope qui en a une")
     void testAfficherAvecMeute() {
-        Meute meute = new Meute();
-        lycanthrope.setMeute(meute);
+        Meute pack = new Meute();
+        lycanthrope.setPack(pack);
 
-        String sortie = capturer(lycanthrope::afficherCarac);
+        String sortie = capturer(lycanthrope::displayStats);
 
-        assertTrue(sortie.contains("Meute : " + meute));
+        assertTrue(sortie.contains("Meute : " + pack));
         assertFalse(sortie.contains("Solitaire"));
     }
 
     @Test
     @DisplayName("hurler et entendreHurler (à compléter) ne changent rien")
     void testHurlements() {
-        lycanthrope.hurler();
-        lycanthrope.entendreHurler();
-        assertTrue(lycanthrope.estSolitaire());
-        assertEquals(Forme.LOUP, lycanthrope.getForme());
+        lycanthrope.howl();
+        lycanthrope.hearHowl();
+        assertTrue(lycanthrope.isLoner());
+        assertEquals(Forme.LOUP, lycanthrope.getForm());
     }
 
     @Test
     @DisplayName("Les rangs vont d'alpha à oméga avec leur lettre grecque")
     void testRangs() {
         assertEquals(24, Rang.values().length);
-        assertEquals('α', Rang.ALPHA.getRang());
-        assertEquals('ω', Rang.OMEGA.getRang());
+        assertEquals('α', Rang.ALPHA.getRank());
+        assertEquals('ω', Rang.OMEGA.getRank());
     }
 
     @Test

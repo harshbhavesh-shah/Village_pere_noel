@@ -43,8 +43,8 @@ class CreatureTest {
     @DisplayName("Une farce baisse la magie d'une créature de 1")
     void testPercevoirFarce() {
         Renne renne = new Renne("Rodolphe", "M", 5);
-        renne.percevoirFarce();
-        assertEquals(9, renne.getMagie());
+        renne.perceivePrank();
+        assertEquals(9, renne.getMagic());
     }
 
     @Test
@@ -61,17 +61,17 @@ class CreatureTest {
     @DisplayName("etreFantastique augmente la magie de 2")
     void testEtreFantastique(String type, Creature creature) {
         assertInstanceOf(EtreFantastique.class, creature);
-        ((EtreFantastique) creature).etreFantastique();
-        assertEquals(12, creature.getMagie());
+        ((EtreFantastique) creature).beFantastic();
+        assertEquals(12, creature.getMagic());
     }
 
     @Test
     @DisplayName("Le lycanthrope est plus dangereux que les autres créatures")
     void testDangerosite() {
-        assertEquals(1.5, new Lycanthrope("Garou", "M", 40).getDangerosite());
-        assertEquals(1.0, new Renne("Rodolphe", "M", 5).getDangerosite());
-        assertEquals(1.0, new Esprit("Noël", "M", 500).getDangerosite());
-        assertEquals(1.0, new BonshommeDeNeige("Olaf", "M", 3).getDangerosite());
+        assertEquals(1.5, new Lycanthrope("Garou", "M", 40).getDangerousness());
+        assertEquals(1.0, new Renne("Rodolphe", "M", 5).getDangerousness());
+        assertEquals(1.0, new Esprit("Noël", "M", 500).getDangerousness());
+        assertEquals(1.0, new BonshommeDeNeige("Olaf", "M", 3).getDangerousness());
     }
 
     @Test
@@ -79,19 +79,20 @@ class CreatureTest {
     void testDevorer() {
         Lycanthrope garou = new Lycanthrope("Garou", "M", 40);
         Renne renne = new Renne("Rodolphe", "M", 5);
-        Elfe victime = new Elfe("Bernard", "M", 350);
-        Elfe temoin = new Elfe("Buddy", "M", 30);
+        Elfe victim = new Elfe("Bernard", "M", 350);
+        Elfe witness = new Elfe("Buddy", "M", 30);
         Enfant enfant = new Enfant("Léa", "F", 8);
-        Ecole ecole = installer(new Ecole(300, 40), garou, renne, victime, temoin, enfant);
+        Ecole school = installer(new Ecole(300, 40), garou, renne, victim, witness, enfant);
 
-        garou.devorer(victime, ecole);
+        garou.devour(victim, school);
 
-        assertEquals(List.of(garou, renne, temoin, enfant), ecole.getPersonnages());
-        assertNull(victime.getBatiment());
-        assertEquals(10, victime.getMagie());
-        assertEquals(5, temoin.getMagie());
-        assertEquals(5, enfant.getMagie());
-        assertEquals(10, garou.getMagie());
-        assertEquals(10, renne.getMagie());
+        assertEquals(List.of(garou, renne, witness, enfant), school.getCharacters());
+        assertNull(victim.getBuilding());
+        assertEquals(10, victim.getMagic());
+        // chaque humanoïde témoin perd 50 de magie
+        assertEquals(10 - 50, witness.getMagic());
+        assertEquals(10 - 50, enfant.getMagic());
+        assertEquals(10, garou.getMagic());
+        assertEquals(10, renne.getMagic());
     }
 }

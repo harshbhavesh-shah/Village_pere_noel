@@ -1,53 +1,55 @@
 package personnages;
 
+import _systeme.Couleur;
+
 import java.util.ArrayList;
 import java.util.Random;
 
 public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDivertir, PeutTravailler{
 
-    private static final double PROBABILITE_FARCE = 0.1;
+    private static final double PRANK_PROBABILITY = 0.1;
     private static final Random RANDOM = new Random();
 
     /**
      * Construit un lutin.
      *
-     * @param nom le nom du personnage
-     * @param sexe le sexe du personnage
+     * @param name le nom du personnage
+     * @param sex le sexe du personnage
      * @param age l'âge du personnage
      */
-    public Lutin(String nom, String sexe, int age) {
-        super(nom, sexe, age, 0, 0, 10);
+    public Lutin(String name, String sex, int age) {
+        super(name, sex, age, 0, 0, 10);
     }
 
     /**
      * Fait se divertir le lutin, qui peut en profiter pour faire une farce.
      */
     @Override
-    public void seDivertir() {
-        seMettreEnActivite();
-        setTravail(false);
-        augmenterMagie(2);
-        faireFarce();
+    public void haveFun() {
+        becomeActive();
+        setWorking(false);
+        increaseMagic(2);
+        playPrank();
     }
 
     /**
      * Fait travailler le lutin, s'il n'est pas trop fatigué.
      */
     @Override
-    public void travailler() {
-        executerTravail();
+    public void work() {
+        doWork();
     }
 
     /**
      * Fait agir le lutin en être fantastique, avec une farce possible.
      */
     @Override
-    public void etreFantastique() {
-        seMettreEnActivite();
-        setTravail(false);
-        augmenterMagie(2);
-        System.out.println(getNom() + " se comporte en être fantastique.");
-        faireFarce();
+    public void beFantastic() {
+        becomeActive();
+        setWorking(false);
+        increaseMagic(2);
+        System.out.println(Couleur.ANSI_WHITE + getName() + " se comporte en être fantastique." + Couleur.ANSI_RESET);
+        playPrank();
     }
     
     /**
@@ -55,29 +57,29 @@ public final class Lutin extends Humanoide implements EtreFantastique, PeutSeDiv
      *
      * @return la farce faite, ou {@code null} si aucune n'a eu lieu
      */
-    public Farces faireFarce() {
-        if (getBatiment() == null || RANDOM.nextDouble() >= PROBABILITE_FARCE) {
+    public Farces playPrank() {
+        if (getBuilding() == null || RANDOM.nextDouble() >= PRANK_PROBABILITY) {
             return null;
         }
-        return faireFarce(Farces.values()[RANDOM.nextInt(Farces.values().length)]);
+        return playPrank(Farces.values()[RANDOM.nextInt(Farces.values().length)]);
     }
 
     /**
      * Fait une farce donnée aux autres occupants du bâtiment.
      *
-     * @param farce la farce à faire
+     * @param prank la farce à faire
      * @return la farce faite, ou {@code null} si le lutin n'est dans aucun bâtiment
      */
-    public Farces faireFarce(Farces farce) {
-        if (getBatiment() == null) {
+    public Farces playPrank(Farces prank) {
+        if (getBuilding() == null) {
             return null;
         }
-        System.out.println(getNom() + " est un lutin farceur : " + farce.getDescription());
-        for (Personnage cible : new ArrayList<>(getBatiment().getPersonnages())) {
-            if (cible != this) {
-                cible.percevoirFarce();
+        System.out.println(Couleur.ANSI_WHITE + getName() + " est un lutin farceur : " + prank.getDescription() + Couleur.ANSI_RESET);
+        for (Personnage target : new ArrayList<>(getBuilding().getCharacters())) {
+            if (target != this) {
+                target.perceivePrank();
             }
         }
-        return farce;
+        return prank;
     }
 }
