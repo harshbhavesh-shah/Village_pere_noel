@@ -1,5 +1,6 @@
 package batiments;
 
+import _systeme.Couleur;
 import personnages.Personnage;
 
 public class Enclos extends Batiment{
@@ -24,5 +25,10 @@ public class Enclos extends Batiment{
         for (Personnage personnage : getPersonnages()) {
             personnage.seReposer();
         }
+    }
+
+    @Override
+    public String toString(){
+        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + " (" + this.typesAutorise[0].getSimpleName() + ") " + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
     }
 }

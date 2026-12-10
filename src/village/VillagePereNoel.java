@@ -29,12 +29,18 @@ public class VillagePereNoel {
     private static final double CHANCE_DEVORER_BRUYANT = 0.2;
 
     // Variations d'état
-    private static final int VARIATION_DE_FAIM = 2;
-    private static final int VARIATION_DE_FATIGUE = 3;
+    private static final int VARIATION_DE_FAIM_MIN = 1;
+    private static final int VARIATION_DE_FAIM_MAX = 10;
+    private static final int VARIATION_DE_FATIGUE_MIN = 1;
+    private static final int VARIATION_DE_FATIGUE_MAX = 10;
 
     // Simulation de tour
     private static final int NB_TOURS = 20;
-    private static final int ACTIONS_PAR_TOUR = 3;
+    private static final int ACTIONS_PAR_TOUR = 10;
+
+    // Conditions de victoire
+    private static final int QT_MAGIE_DEFAITE = 200;
+    private static final int QT_MAGIE_VICTOIRE = 3000;
 
     private static final Random random = new Random();
 
@@ -88,16 +94,21 @@ public class VillagePereNoel {
     }
 
     /**
-     *  Modifier aléatoirement l’état de certains personnages (les affamer, les fatiguer, etc.) ;
+     *  Modifier aléatoirement l’état de certains personnages (les affamer, les fatiguer, etc.)
+     *  et faire effectuer leurs activités propres (se divertir, travailler, se comporter en être fantastique).
+     *  Chaque activité augmente la magie de Noël du personnage.
      */
     private void modifierEtatPersonnages() {
         for (Batiment b : batimentsActuels) {
             for (Personnage p : b.getPersonnages()) {
-                if (random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) {
-                    p.augmenterFaim(VARIATION_DE_FAIM);
-                    p.augmenterFatigue(VARIATION_DE_FATIGUE);
+                if (!(b instanceof Confiserie) && random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FAIM
+                    p.augmenterFaim(random.nextInt(VARIATION_DE_FAIM_MAX - VARIATION_DE_FAIM_MIN) + VARIATION_DE_FAIM_MIN);
+                }
+                if (!(p.estEnRepos()) && random.nextDouble() < PROBABILITE_CHANGE_ETAT_PERSONNAGE) { // FATIGUE
+                    p.augmenterFatigue(random.nextInt(VARIATION_DE_FATIGUE_MAX - VARIATION_DE_FATIGUE_MIN) + VARIATION_DE_FATIGUE_MIN);
                 }
             }
+            b.executerActivites();
         }
     }
 
@@ -106,7 +117,7 @@ public class VillagePereNoel {
      */
     private void modifierProprete() {
         for (Batiment b : batimentsActuels) {
-            if (random.nextDouble() < PROBABILITE_SALIR_BATIMENT) {
+            if (random.nextDouble() < PROBABILITE_SALIR_BATIMENT && !(b instanceof Exterieur)) {
                 b.augmenterSalete();
             }
         }
@@ -256,6 +267,72 @@ public class VillagePereNoel {
         }
         return b.getPersonnages().get(choix);
     }
+
+    /**
+     * Instancie une liste prédéfinie de personnages et les ajoute de manière aléatoire dans les bâtiments
+     */
+    public void ajouterPersonnages(){
+        ArrayList<Personnage> personnages = new ArrayList<>();
+        // Lutins
+        personnages.add(new Lutin("Pixel", "M", 120));
+        personnages.add(new Lutin("Grelot", "M", 85));
+        personnages.add(new Lutin("Flocon", "F", 110));
+        personnages.add(new Lutin("Praline", "F", 95));
+        personnages.add(new Lutin("Zéphyr", "M", 130));
+        // Elfes
+        personnages.add(new Elfe("Elwen", "F", 200));
+        personnages.add(new Elfe("Galadriel", "F", 350));
+        personnages.add(new Elfe("Legolas", "M", 280));
+        personnages.add(new Elfe("Thranduil", "M", 400));
+        personnages.add(new Elfe("Arwen", "F", 250));
+        // Fees
+        personnages.add(new Fee("Aurora", "F", 90));
+        personnages.add(new Fee("Clochette", "F", 50));
+        personnages.add(new Fee("Flora", "F", 120));
+        personnages.add(new Fee("Stella", "F", 80));
+        personnages.add(new Fee("Azura", "F", 110));
+        // Enfants
+        personnages.add(new Enfant("Léo", "M", 8));
+        personnages.add(new Enfant("Emma", "F", 7));
+        personnages.add(new Enfant("Hugo", "M", 10));
+        personnages.add(new Enfant("Chloé", "F", 9));
+        personnages.add(new Enfant("Alice", "F", 6));
+        // Rennes
+        personnages.add(new Renne("Rudolph", "M", 6));
+        personnages.add(new Renne("Tornado", "M", 4));
+        personnages.add(new Renne("Comète", "F", 5));
+        personnages.add(new Renne("Cupidon", "F", 3));
+        personnages.add(new Renne("Éclair", "M", 7));
+        // Lycanthropes
+        personnages.add(new Lycanthrope("Fenrir", "M", 40));
+        personnages.add(new Lycanthrope("Remus", "M", 35));
+        personnages.add(new Lycanthrope("Lupa", "F", 38));
+        personnages.add(new Lycanthrope("Sirius", "M", 42));
+        personnages.add(new Lycanthrope("Silas", "M", 25));
+        // Bonshommes de neige
+        personnages.add(new BonshommeDeNeige("Olaf", "M", 2));
+        personnages.add(new BonshommeDeNeige("Frosty", "M", 3));
+        personnages.add(new BonshommeDeNeige("Crystal", "F", 1));
+        personnages.add(new BonshommeDeNeige("Neigeux", "M", 2));
+        personnages.add(new BonshommeDeNeige("Glacé", "M", 1));
+        // Esprits
+        personnages.add(new Esprit("Boreas", "M", 500));
+        personnages.add(new Esprit("Gaia", "F", 1000));
+        personnages.add(new Esprit("Ether", "M", 800));
+        personnages.add(new Esprit("Notos", "M", 450));
+        personnages.add(new Esprit("Euros", "M", 600));
+
+        // Ajout des personnages aux bâtiments, de manière aléatoire
+        for (Personnage p : personnages){
+            int index = random.nextInt(this.batimentsActuels.size());
+            while (!this.batimentsActuels.get(index).peutAccueillir(p)){ // tant que le personnage ne peut rejoindre la batiment, on change de batiment
+                index = random.nextInt(this.batimentsActuels.size());
+            }
+            this.batimentsActuels.get(index).rejoindre(p);
+        }
+    }
+
+
     // Méthodes associées au menu/IHM
 
     /**
@@ -311,10 +388,15 @@ public class VillagePereNoel {
      * @throws InterruptedException si la pause entre deux tours est interrompue
      */
     public static void main(String[] args) throws InterruptedException {
-        VillagePereNoel village = new VillagePereNoel(1000, 50);
+        VillagePereNoel village = new VillagePereNoel(3000, 100);
 
-        Chalet chalet = new Chalet(200,10,"M");
-        Enclos enclos = new Enclos(100,5, Renne.class);
+        Exterieur exterieur = new Exterieur(3000,100);
+        Chalet chaletM = new Chalet(200,10,"M");
+        Chalet chaletF = new Chalet(200,10,"F");
+        Enclos enclosR = new Enclos(100,3, Renne.class);
+        Enclos enclosE = new Enclos(100,3, Esprit.class);
+        Enclos enclosB = new Enclos(100,3, BonshommeDeNeige.class);
+        Enclos enclosL = new Enclos(100,3, Lycanthrope.class);
         Confiserie confiserie = new Confiserie(50,5);
         Atelier atelier = new Atelier(50,10);
         BureauDePoste poste = new BureauDePoste(30,3);
@@ -325,23 +407,14 @@ public class VillagePereNoel {
         MaisonPN maisonPN = new MaisonPN(50);
         TourHorloge horloge = new TourHorloge(20);
 
-        for (Batiment b : List.of(chalet, enclos, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
+        for (Batiment b : List.of(exterieur, chaletM, chaletF, enclosR, enclosE, enclosB, enclosL, confiserie, atelier, poste, ecole, boutique, aire, reserve, maisonPN, horloge)) {
             village.ajouterBatiment(b);
         }
 
-        // --- Personnages (nom, sexe, age) ---
-        atelier.rejoindre(new Lutin("Pixel", "M", 120));
-        poste.rejoindre(new Elfe("Elwen", "F", 200));
-        atelier.rejoindre(new Fee("Aurora", "F", 90));
-        aire.rejoindre(new Enfant("Léo", "M", 8));
+        village.ajouterPersonnages();
 
-        enclos.rejoindre(new Renne("Rudolph", "M", 6));
-        ecole.rejoindre(new Lycanthrope("Fenrir", "M", 40));
-        aire.rejoindre(new BonshommeDeNeige("Olaf", "M", 2));
-        ecole.rejoindre(new Esprit("Boreas", "M", 500));
-
-        for (int tour = 1; tour <= NB_TOURS; tour++) {
-            System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + " <<===" + Couleur.ANSI_RESET);
+        for(int tour = 1; tour < NB_TOURS; tour++) {
+            System.out.println(Couleur.ANSI_YELLOW_BACKGROUND + "===>> Tour " + tour + "/" + NB_TOURS + " <<===" + Couleur.ANSI_RESET);
 
             village.afficherNombrePersonnages();
             village.reinitialiserEtatsTemporaires();
@@ -357,11 +430,12 @@ public class VillagePereNoel {
 
             // Check victoire / défaite
             int magieTotale = horloge.compterMagie(village.batimentsActuels);
-            if(magieTotale < 30){
-                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + magieTotale + "<30) - Vous avez Perdu !"); break;
-            } else if(magieTotale > 300){
-                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + magieTotale + ">300) - Vous avez Gagné !"); break;
+            if(magieTotale < QT_MAGIE_DEFAITE){
+                System.out.println(Couleur.ANSI_RED + "Magie du village trop basse ! (" + magieTotale + "<" + QT_MAGIE_DEFAITE + ") - Vous avez Perdu !"); break;
+            } else if(magieTotale > QT_MAGIE_VICTOIRE){
+                System.out.println(Couleur.ANSI_CYAN + "Magie du village très élevée ! (" + magieTotale + ">" + QT_MAGIE_VICTOIRE + ") - Vous avez Gagné !"); break;
             }
         }
+        System.out.println(Couleur.ANSI_RED + "Nombre de tours dépassé ! ("+ NB_TOURS + ") - Fin de partie !");
     }
 }

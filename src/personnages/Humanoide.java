@@ -1,5 +1,7 @@
 package personnages;
 
+import _systeme.Couleur;
+
 public abstract non-sealed class Humanoide extends Personnage{
     private boolean auTravail;
     public static final int FATIGUEMAX = 3;
@@ -46,9 +48,9 @@ public abstract non-sealed class Humanoide extends Personnage{
     public void percevoirFarce() {
         if (!estAuTravail()) {
             augmenterMagie(2);
-            System.out.println(getNom() + " perçoit une farce et rit : la magie augmente !");
+            System.out.println(Couleur.ANSI_WHITE + getNom() + " perçoit une farce et rit : la magie augmente !" + Couleur.ANSI_RESET);
         } else {
-            System.out.println(getNom() + " perçoit une farce mais est au travail.");
+            System.out.println(Couleur.ANSI_WHITE + getNom() + " perçoit une farce mais est au travail." + Couleur.ANSI_RESET);
         }
     }
     
@@ -60,14 +62,14 @@ public abstract non-sealed class Humanoide extends Personnage{
     protected boolean executerTravail() {
         if (getFatigue() > FATIGUEMAX) {
             setTravail(false);
-            System.out.println(getNom() + " est trop fatigué pour travailler.");
+            System.out.println(Couleur.ANSI_WHITE + getNom() + " est trop fatigué pour travailler." + Couleur.ANSI_RESET);
             return false;
         }
         seMettreEnActivite();
         setTravail(true);
         augmenterMagie(GAINM);
         augmenterFatigue(FATIGUEGAIN);
-        System.out.println(getNom() + " travaille.");
+        System.out.println(Couleur.ANSI_WHITE + getNom() + " travaille." + Couleur.ANSI_RESET);
         return true;
     }
 

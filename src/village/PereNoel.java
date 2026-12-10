@@ -2,6 +2,7 @@ package village;
 
 import _systeme.Couleur;
 import batiments.Batiment;
+import batiments.Exterieur;
 import personnages.Personnage;
 
 public final class PereNoel {
@@ -40,19 +41,7 @@ public final class PereNoel {
      * @return la description du bâtiment et de ses personnages
      */
     public String examinerBatiment(Batiment batiment){
-        StringBuilder sb = new StringBuilder();
-        sb.append("\nBatiment : ");
-        sb.append(batiment);
-        sb.append("\n--Propriétés");
-        sb.append(String.format("\n    Capacité : %d/%d", batiment.getPersonnages().size(), batiment.getCapacite()));
-        sb.append("\n    Propreté : " + batiment.getDegreProprete());
-        sb.append("\n--Personnage présents");
-        int i = 0;
-        for(Personnage p : batiment.getPersonnages()){
-            sb.append(String.format("\n    %d) %s (%s, %d ans, %s) - Fatigue = %d - Faim = %d",i, p, p.getNom(), p.getAge(), p.getSexe(), p.getFatigue(),p.getFaim()));
-            i++;
-        }
-        return sb.toString();
+        return batiment.getStats();
     }
 
     /**
@@ -62,6 +51,9 @@ public final class PereNoel {
      * @return un message indiquant si le bâtiment a été nettoyé
      */
     public String demanderEntretien(Batiment batiment){
+        if (batiment instanceof Exterieur){
+            return "L'extérieur ne peut pas se nettoyer !";
+        }
         if (batiment.seEntretenir()){
             //augmente la propreté par le degréDePropreté suivant dans l'enum
             // et return true si le bâtiment était nettoyé

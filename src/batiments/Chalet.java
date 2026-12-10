@@ -1,5 +1,6 @@
 package batiments;
 
+import _systeme.Couleur;
 import personnages.Humanoide;
 import personnages.Personnage;
 
@@ -51,5 +52,10 @@ public class Chalet extends Batiment{
                 personnage.seReposer();
             }
         }
+    }
+
+    @Override
+    public String toString(){
+        return Couleur.ANSI_YELLOW + this.getClass().getSimpleName() + " (" + this.getSexe() + ") " + Couleur.ANSI_WHITE + " (" + this.id + ")" + Couleur.ANSI_RESET;
     }
 }
