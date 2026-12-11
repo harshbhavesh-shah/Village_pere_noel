@@ -72,7 +72,7 @@ src/
 ├── batiments/     Bâtiments, propreté et réserve
 ├── personnages/   Personnages, farces et interfaces de comportement
 ├── nourritures/   Nourritures et leur valeur nutritive
-├── meutes/        Lycanthropes en meute (en cours de développement)
+├── meutes/        Lycanthropes en pack (en cours de développement)
 ├── village/       Village (boucle de jeu, menu) et Père Noël
 └── _systeme/      Couleurs pour l'affichage dans le terminal
 test/              Tests JUnit 5, organisés selon les mêmes paquets

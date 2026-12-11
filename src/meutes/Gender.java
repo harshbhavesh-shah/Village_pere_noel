@@ -1,3 +1,3 @@
 package meutes;
 
-enum Gender { MALE, FEMELLE }
+enum Gender { MALE, FEMALE}

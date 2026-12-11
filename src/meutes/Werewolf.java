@@ -1,6 +1,7 @@
 package meutes;
 
 import java.util.List;
+import java.util.Random;
 
 class Werewolf {
     private final String name;
@@ -11,7 +12,8 @@ class Werewolf {
     private Rank rank;
     private int impetuosityFactor;
     private Pack pack;
-    private Shape form = Shape.LOUP;
+    private Shape form = Shape.WOLF;
+    private static final double PROBA_DEPART_PAR_NIVEAU = 0.1;
 
     public Werewolf(String name, Gender sex, AgeCategory ageCategory, int force, int impetuosityFactor) {
         this.name = name;
@@ -28,6 +30,7 @@ class Werewolf {
     public int getForce() { return force; }
     public int getDominanceFactor() { return dominanceFactor; }
     public Rank getRank() { return rank; }
+    public void setRank(Rank rank) { this.rank = rank;}
     public int getImpetuosityFactor() { return impetuosityFactor; }
     public Pack getPack() { return pack; }
     public void setPack(Pack m) { this.pack = m;}
@@ -66,10 +69,6 @@ class Werewolf {
         dominanceFactor--;
     }
 
-    public void setRank(Rank rank) {
-        this.rank = rank;
-    }
-
     public void exchangeRank(Werewolf other) {
         Rank temp = this.rank;
         this.rank = other.rank;
@@ -77,7 +76,7 @@ class Werewolf {
     }
 
     public void howl(HowlType type, Werewolf target, List<Werewolf> all, boolean response) {
-        if (form != Shape.LOUP) {
+        if (form != Shape.WOLF) {
             return;
         }
         Howl howl = new Howl(type, this, target, response);
@@ -90,7 +89,7 @@ class Werewolf {
     }
 
     public void hearHowl(Howl howl, List<Werewolf> all) {
-        if (form != Shape.LOUP) {
+        if (form != Shape.WOLF) {
             return;
         }
         Werewolf howler = howl.getHowler();
@@ -139,11 +138,52 @@ class Werewolf {
         rank = null;
     }
 
-    public void transform() {
-        if (this.form == Shape.LOUP) {
-            this.form = Shape.HUMAIN;
-        } else {
-            this.form = Shape.LOUP;
+    private boolean failChallenge = false;   // vrai après un défi perdu contre le mâle α
+
+    /** Vrai si ce lycanthrope a perdu un conflit pour devenir mâle α. */
+    public boolean hasFailedChallenge() {
+        return failChallenge;
+    }
+
+    /** Enregistre l'échec d'un défi contre le mâle α. */
+    public void marquerEchecDefi() {
+        this.failChallenge = true;
+    }
+
+    /** Devient solitaire : plus de rang, et l'échec du défi est oublié. */
+    public void becomeLoner() {
+        this.rank = null;
+        this.failChallenge = false;
+    }
+
+    /** Change de forme (entre loup et humain).
+     * @param random source d'aléatoire
+     * @return true si le lycanthrope, devenu humain, quitte sa meute et son enclos */
+    public boolean transform(Random random) {
+        if (this.form == Shape.WOLF) {
+            this.form = Shape.HUMAN;
+            return random.nextDouble() < probabiliteDeDepart();
         }
+        this.form = Shape.WOLF;     // retour à la forme de loup : il reste
+        return false;
+    }
+
+    private double probabiliteDeDepart() {
+        return Math.min(1.0, getLevel() * PROBA_DEPART_PAR_NIVEAU);
+    }
+
+    public boolean estMale(){
+        return this.sex == Gender.MALE;
+    }
+
+    public boolean estFemelle(){
+        return this.sex == Gender.FEMALE;
+    }
+
+    public boolean estAdulte(){
+        return this.ageCategory == AgeCategory.ADULTE;
+    }
+
+    public void decreaseRank() { //TODO ??
     }
 }
