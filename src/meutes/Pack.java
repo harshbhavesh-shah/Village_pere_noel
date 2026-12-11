@@ -6,37 +6,41 @@ import java.util.stream.Stream;
 
 public final class Pack {
 
-    // TODO : le Rank des déchus dépend du résultat du conflit (règles à valider)
     private static final Rank Rank_DECHU = Rank.BETA;
 
     private CoupleAlpha couple;   // pas final : remplacé par un nouvel objet quand un nouveau couple se forme
     private final List<Werewolf> Werewolfs = new ArrayList<>();
 
-    private Pack() { }           // création uniquement via createPack
+    private Pack() { } // création uniquement via createPack
 
-    // ---------- Fondation ----------
-    /** Vrai si le groupe contient au moins un mâle adulte et une femelle adulte. */
-    public static boolean contientCoupleFondateur(List<Werewolf> groupe) {
-        return adultes(groupe, true).findAny().isPresent()
-                && adultes(groupe, false).findAny().isPresent();
+    /** Vrai si le groupe contains au moins un mâle adulte et une femelle adulte.
+     * @param group le groupe à tester
+     * @return true si une meute peut être fondée */
+    public static boolean hasFoundingCouple(List<Werewolf> group) {
+        return genreAdultes(group, true).findAny().isPresent()
+                && genreAdultes(group, false).findAny().isPresent();
     }
 
     /** Crée une meute : le plus fort mâle adulte devient α, sa compagne est la plus forte femelle adulte,
-     *  les autres reçoivent un Rank selon leur force. Le groupe est copié. */
-    public static Pack createPack(List<Werewolf> groupe) {
-        if (!contientCoupleFondateur(groupe)) {
-            throw new IllegalArgumentException("Il faut au moins un mâle et une femelle adultes");
+     *  les autres reçoivent un rang selon leur force. Le groupe est copié.
+     * @param group les lycanthropes fondateurs
+     * @return la nouvelle meute
+     * @throws IllegalArgumentException s'il n'y a pas un mâle et une femelle genreAdultes */
+    public static Pack createPack(List<Werewolf> group) {
+        if (!hasFoundingCouple(group)) {
+            throw new IllegalArgumentException("Il faut au moins un mâle et une femelle genreAdultes");
         }
         Pack pack = new Pack();
-        pack.Werewolfs.addAll(groupe);
-        pack.constituerCouple(pack.plusFortAdulte(true).orElseThrow());
-        pack.attribuerRanksAuxAutres();
+        pack.Werewolfs.addAll(group);
+        pack.formCouple(pack.strongestAdult(true).orElseThrow());
+        pack.assignRanksToOthers();
         return pack;
     }
 
-    private void attribuerRanksAuxAutres() {
+    /** Attribue un rang décroissant selon leur force aux lycanthropes hors couple α (β, γ, ... borné à ω). */
+    private void assignRanksToOthers() {
         List<Werewolf> autres = Werewolfs.stream()
-                .filter(l -> !estDuCouple(l))
+                .filter(l -> !isInCouple(l))
                 .sorted(Comparator.comparingInt(Werewolf::getForce).reversed())
                 .toList();
         for (int i = 0; i < autres.size(); i++) {
@@ -45,47 +49,62 @@ public final class Pack {
         }
     }
 
-    /** Constitue un nouveau couple autour d'un mâle α et déchoit l'éventuel ancien couple. */
-    public void constituerCouple(Werewolf nouveauMaleAlpha) {
-        if (!Werewolfs.contains(nouveauMaleAlpha)) throw new IllegalArgumentException("Hors meute");
-        if (!nouveauMaleAlpha.estMale() || !nouveauMaleAlpha.estAdulte())
+    /** Constitue un nouveau couple autour d'un mâle α et déchoit l'éventuel ancien couple.
+     * @param newAlphaMale le mâle adulte de la meute qui devient α
+     * @throws IllegalArgumentException s'il n'appartient pas à la meute ou n'est pas un mâle adulte
+     * @throws IllegalStateException s'il n'y a aucune femelle adulte */
+    public void formCouple(Werewolf newAlphaMale) {
+        if (!Werewolfs.contains(newAlphaMale)) throw new IllegalArgumentException("Hors meute");
+        if (!newAlphaMale.estMale() || !newAlphaMale.estAdulte())
             throw new IllegalArgumentException("Le mâle α doit être un mâle adulte");
 
         // trouver la femelle aavnt de modifier quoi que ce soit donc un échec laisse la meute intacte
-        Werewolf femelle = plusFortAdulte(false)
+        Werewolf femelle = strongestAdult(false)
                 .orElseThrow(() -> new IllegalStateException("Aucune femelle adulte"));
 
         // déchoir l'ancien couple (la femelle prend le Rank de son ancien conjoint)
         if (couple != null) {
             couple.getMale().setRank(Rank_DECHU);
-            couple.getFemelle().setRank(couple.getMale().getRank());
+            couple.getFemale().setRank(couple.getMale().getRank());
         }
 
         // promouvoir puis remplacer l'objet
-        nouveauMaleAlpha.setRank(Rank.ALPHA);
+        newAlphaMale.setRank(Rank.ALPHA);
         femelle.setRank(Rank.ALPHA);
-        this.couple = new CoupleAlpha(nouveauMaleAlpha, femelle);
+        this.couple = new CoupleAlpha(newAlphaMale, femelle);
     }
 
-    private boolean estDuCouple(Werewolf l) {
-        return couple != null && (l == couple.getMale() || l == couple.getFemelle());
+    /** Indique si un lycanthrope fait partie du couple α.
+     * @param w le lycanthrope à tester
+     * @return true s'il est le mâle ou la femelle α */
+    private boolean isInCouple(Werewolf w) {
+        return couple != null && (w == couple.getMale() || w == couple.getFemale());
     }
 
-    public void ajouter(Werewolf l) { Werewolfs.add(l); }
+    /** Ajoute un lycanthrope à la meute.
+     * @param w le lycanthrope à ajouter */
+    public void add(Werewolf w) { Werewolfs.add(w); }
 
-    public boolean contient(Werewolf l) { return Werewolfs.contains(l); }
 
+    /** Indique si un lycanthrope appartient à la meute.
+     * @param w le lycanthrope à tester
+     * @return true s'il est dans la meute */
+    public boolean contains(Werewolf w) { return Werewolfs.contains(w); }
+
+    /** Renvoie les lycanthropes de la meute, en lecture seule.
+     * @return une vue non modifiable de la liste */
     public List<Werewolf> getWerewolfs() { return Collections.unmodifiableList(Werewolfs); }
 
-    /** Retire un lycanthrope ; si le couple α est touché, un nouveau couple est reconstitué si possible. */
-    public void retirerWerewolf(Werewolf l) {
-        boolean etaitDuCouple = estDuCouple(l);
-        Werewolfs.remove(l);
+    /** Retire un lycanthrope ; si le couple α est touché, un nouveau couple est reconstitué si possible.
+     * @param w le lycanthrope à retirer */
+    public void removeWerewolf(Werewolf w) {
+        boolean etaitDuCouple = isInCouple(w);
+        Werewolfs.remove(w);
         if (!etaitDuCouple) return;
 
-        Optional<Werewolf> male = plusFortAdulte(true);
-        if (male.isPresent() && plusFortAdulte(false).isPresent()) {
-            constituerCouple(male.get());
+        Optional<Werewolf> male = strongestAdult(true);
+        if (male.isPresent() && strongestAdult(false).isPresent()) {
+            formCouple(male.get());
         } else {
             couple = null;
         }
@@ -95,17 +114,17 @@ public final class Pack {
     /** Fait décroître naturellement le Rank des lycanthropes (hors couple α). */
     public void decreaseRanks() {
         for (Werewolf l : Werewolfs) {
-            if (!estDuCouple(l)) l.decreaseRank();
+            if (!isInCouple(l)) l.decreaseRank();
         }
     }
 
     /** Déclare ω le lycanthrope le plus faible de la meute (hors couple α), s'il n'y en a pas déjà un. */
-    public void declarerOmegas() {
+    public void declareOmegas() {
         boolean omegaPresent = Werewolfs.stream().anyMatch(l -> l.getRank() == Rank.OMEGA);
         if (omegaPresent) return;
 
         Werewolfs.stream()
-                .filter(l -> !estDuCouple(l))
+                .filter(l -> !isInCouple(l))
                 .min(Comparator.comparingInt(Werewolf::getForce))
                 .ifPresent(l -> l.setRank(Rank.OMEGA));
     }
@@ -113,24 +132,24 @@ public final class Pack {
     /** Lance une reproduction du couple α ; les jeunes rejoignent la meute et sont renvoyés.
      * @param random source d'aléatoire
      * @return les jeunes nés */
-    public List<Werewolf> lancerReproduction(Random random) {
+    public List<Werewolf> startReproduction(Random random) {
         if (couple == null) return List.of();
         boolean betaPresent = Werewolfs.stream().anyMatch(l -> l.getRank() == Rank.BETA);
-        Rank RankJeunes = betaPresent ? Rank.GAMMA : Rank.BETA;   // γ, ou β s'il n'y en a pas encore
-        List<Werewolf> jeunes = couple.seReproduire(random, RankJeunes);
+        Rank rankJeunes = betaPresent ? Rank.GAMMA : Rank.BETA;   // γ, ou β s'il n'y en a pas encore
+        List<Werewolf> jeunes = couple.seReproduire(random, rankJeunes);
         Werewolfs.addAll(jeunes);
         return jeunes;
     }
 
     /** Un mâle adulte défie le mâle α : s'il est plus fort, il devient α ; sinon il échoue.
      * @return true si le défi est gagné */
-    public boolean defierMaleAlpha(Werewolf challenger) {
-        if (couple == null || !contient(challenger) || !challenger.estMale()
-                || !challenger.estAdulte() || estDuCouple(challenger)) {
+    public boolean challengeMaleAlpha(Werewolf challenger) {
+        if (couple == null || !contains(challenger) || !challenger.estMale()
+                || !challenger.estAdulte() || isInCouple(challenger)) {
             return false;
         }
         if (challenger.getForce() > couple.getMale().getForce()) {
-            constituerCouple(challenger);
+            formCouple(challenger);
             return true;
         }
         challenger.marquerEchecDefi();
@@ -142,17 +161,26 @@ public final class Pack {
         return "Meute[couple α=" + couple + ", effectif=" + Werewolfs.size() + "]";
     }
 
-    public String afficherWerewolfs() {
+    /** Renvoie la liste des lycanthropes sous forme de texte, un par ligne.
+     * @return le texte à afficher */
+    public String displayWerewolves() {
         return Werewolfs.stream().map(Werewolf::toString).collect(Collectors.joining("\n"));
     }
 
-    private static Stream<Werewolf> adultes(List<Werewolf> groupe, boolean male) {
-        return groupe.stream()
+    /** Filtre les genreAdultes d'un groupe selon leur sexe.
+     * @param group le groupe de lycanthropes
+     * @param male true pour les mâles, false pour les femelles
+     * @return le flux des genreAdultes correspondants */
+    private static Stream<Werewolf> genreAdultes(List<Werewolf> group, boolean male) {
+        return group.stream()
                 .filter(l -> l.estAdulte() && (male ? l.estMale() : l.estFemelle()));
     }
 
-    private Optional<Werewolf> plusFortAdulte(boolean male) {
-        return adultes(Werewolfs, male).max(Comparator.comparingInt(Werewolf::getForce));
+    /** Renvoie le plus fort adulte du sexe demandé dans la meute.
+     * @param male true pour les mâles, false pour les femelles
+     * @return le plus fort adulte, ou vide s'il n'y en a pas */
+    private Optional<Werewolf> strongestAdult(boolean male) {
+        return genreAdultes(Werewolfs, male).max(Comparator.comparingInt(Werewolf::getForce));
     }
 }
 
@@ -162,7 +190,7 @@ public final class Pack {
 ////
 ////Elle doit permettre :
 ////− d'afficher ses caractéristiques ;
-////− d'afficher les caractéristiques des lycanthropes qu'elle contient ;
+////− d'afficher les caractéristiques des lycanthropes qu'elle contains ;
 ////- de créer une nouvelle hiérarchie de meute avec un ensemble de lycanthropes ;
 ////− de constituer un couple α en fonction d’un mâle α (et de déchoir l’éventuel ancien couple) ;
 ////− de lancer une reproduction de lycanthropes ;

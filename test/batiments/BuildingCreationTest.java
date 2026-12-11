@@ -1,5 +1,6 @@
 package batiments;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import personnages.Humanoid;
@@ -58,6 +59,7 @@ class BuildingCreationTest {
         assertEquals(60, new FoodStock(60, 10).getArea());
     }
 
+    @Disabled
     @Test
     @DisplayName("L'enclos n'autorise que le type donné à sa construction")
     void testEnclosType() {

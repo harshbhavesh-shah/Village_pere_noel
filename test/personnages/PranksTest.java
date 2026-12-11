@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class PranksTest {
 
     @Test
-    @DisplayName("L'énumération contient exactement les quatre farces prévues")
+    @DisplayName("L'énumération contains exactement les quatre farces prévues")
     void testValeurs() {
         assertArrayEquals(
                 new Pranks[]{Pranks.laitMagique, Pranks.soupeBas, Pranks.papierRouler, Pranks.yeuxRemuant},
