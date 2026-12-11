@@ -1,3 +1,3 @@
 package meutes;
 
-enum Shape { LOUP, HUMAIN }
+enum Shape {WOLF, HUMAN}

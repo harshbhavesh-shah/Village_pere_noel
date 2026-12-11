@@ -55,7 +55,7 @@ Le travail s'est fait sur GitHub, avec une branche et une pull request par fonct
 **Ce qui fonctionne bien**
 
 - La hiérarchie `sealed` des personnages et les interfaces de comportement rendent les règles faciles à lire et à étendre.
-- La séparation `peutAccueillir` / `rejoindre` a permis de corriger les règles d'accès à un seul endroit pour tous les bâtiments.
+- La séparation `peutAccueillir` / `rejoindre` a permis de corriger les règles d'accès à un seul location pour tous les bâtiments.
 - Les outils qualité, en place dès la deuxième semaine, ont révélé plusieurs bogues avant la livraison (voir la section 4).
 - La boucle de jeu est entièrement paramétrée par des constantes nommées.
 

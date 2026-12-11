@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static support.Console.capturer;
@@ -14,9 +15,14 @@ class HowlTest {
     private static Werewolf wolf(String name, int force) {
         return new Werewolf(name, Gender.MALE, AgeCategory.ADULTE, force, 1);
     }
-
+    private final Random random = new Random(42);
     private static int howlCount(String output) {
         return output.split("a fait un hurlement", -1).length - 1;
+    }
+    private Pack aPack() {
+        return Pack.createPack(List.of(
+                new Werewolf("Alpha", Gender.MALE, AgeCategory.ADULTE, 8, 4),
+                new Werewolf("Luna", Gender.FEMALE, AgeCategory.JEUNE, 3, 6)));
     }
 
     @Test
@@ -66,7 +72,7 @@ class HowlTest {
     @DisplayName("Quitter la meute fait perdre son rang")
     void testLeavingPackResetsRank() {
         Werewolf werewolf = wolf("Fenrir", 8);
-        werewolf.setPack(new Pack());
+        werewolf.setPack(aPack());
         werewolf.setRank(Rank.GAMMA);
         capturer(werewolf::leavePack);
         assertTrue(werewolf.isLoner());
@@ -91,7 +97,7 @@ class HowlTest {
     void testHumanDoesNotHowl() {
         Werewolf first = wolf("A", 20);
         Werewolf second = wolf("B", 5);
-        first.transform();
+        first.transform(random);
         String output = capturer(() -> first.howl(HowlType.DOMINATION, second, List.of(first, second), false));
         assertEquals(0, howlCount(output));
         assertEquals(0, first.getDominanceFactor());
@@ -103,7 +109,7 @@ class HowlTest {
     void testHumanDoesNotHearHowl() {
         Werewolf first = wolf("A", 20);
         Werewolf second = wolf("B", 5);
-        second.transform();
+        second.transform(random);
         String output = capturer(() -> first.howl(HowlType.DOMINATION, second, List.of(first, second), false));
         assertEquals(1, howlCount(output));
         assertEquals(0, first.getDominanceFactor());
@@ -149,7 +155,7 @@ class HowlTest {
     @Test
     @DisplayName("Dans une même meute, la soumission échange les rangs")
     void testSubmissionExchangesRanks() {
-        Pack pack = new Pack();
+        Pack pack = aPack();
         Werewolf strong = wolf("Fort", 40);
         Werewolf leader = wolf("Chef", 1);
         strong.setPack(pack);
@@ -176,7 +182,7 @@ class HowlTest {
     @Test
     @DisplayName("Un appel reçoit la réponse de la meute, pas celle des solitaires")
     void testCallAnsweredByPack() {
-        Pack pack = new Pack();
+        Pack pack = aPack();
         Werewolf first = wolf("A", 5);
         Werewolf second = wolf("B", 5);
         Werewolf loner = wolf("Solitaire", 5);
@@ -192,7 +198,7 @@ class HowlTest {
     @Test
     @DisplayName("Personne ne répond à une réponse")
     void testResponseDoesNotPropagate() {
-        Pack pack = new Pack();
+        Pack pack = aPack();
         Werewolf first = wolf("A", 5);
         Werewolf second = wolf("B", 5);
         first.setPack(pack);
@@ -207,8 +213,8 @@ class HowlTest {
     void testOtherPackMayAnswer() {
         Werewolf first = wolf("A", 5);
         Werewolf otherPackMember = wolf("Autre", 5);
-        first.setPack(new Pack());
-        otherPackMember.setPack(new Pack());
+        first.setPack(aPack());
+        otherPackMember.setPack(aPack());
         int responses = 0;
         int attempts = 300;
         for (int i = 0; i < attempts; i++) {

@@ -273,7 +273,7 @@ classDiagram
 | Restrictions d'accès décrites par des classes (`Class<? extends Personnage>`) | Un même mécanisme couvre une catégorie (humanoïdes) ou un type précis (rennes) |
 | `Santa` est un **singleton** | Il n'existe qu'un Père Noël |
 | Propreté et nourritures en **énumérations** | Valeurs fixes et ordonnées ; `clean()` et `dirty()` se déplacent dans l'ordre de l'énumération |
-| Probabilités et valeurs en **constantes nommées** | L'équilibrage se règle à un seul endroit |
+| Probabilités et valeurs en **constantes nommées** | L'équilibrage se règle à un seul location |
 | Noms de classes, d'interfaces et de paquets en français ; méthodes et variables en anglais | Les classes reprennent le vocabulaire du sujet ; les noms de méthodes suivent les conventions Java habituelles (`getName`, `isResting`) |
 | Identifiant unique par personnage et par bâtiment | Distingue deux objets du même type dans l'affichage |
 
