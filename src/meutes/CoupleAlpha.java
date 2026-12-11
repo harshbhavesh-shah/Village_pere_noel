@@ -25,7 +25,7 @@ public final class CoupleAlpha {
     }
 
     public Werewolf getMale()    { return male; }
-    public Werewolf getFemelle() { return femelle; }
+    public Werewolf getFemale() { return femelle; }
 
     /** Réalise une reproduction : une portée de 1 à 7 jeunes du rang donné.
      * @param random source d'aléatoire (injectée pour pouvoir tester)

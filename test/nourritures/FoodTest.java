@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class FoodTest {
 
     @Test
-    @DisplayName("L'énumération contient exactement cinq nourritures")
+    @DisplayName("L'énumération contains exactement cinq nourritures")
     void testNombreDeValeurs() {
         assertEquals(5, Food.values().length);
     }
